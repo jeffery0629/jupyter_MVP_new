@@ -1,0 +1,10 @@
+python lab.py 910001 --trace
+C > S {"jsonrpc": "2.0", "method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": {"name": "course-client", "version": "1.0.0"}}, "id": 1}
+S > C {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{}},"serverInfo":{"name":"class-movies","version":"1.0.0"}}}
+C > S {"jsonrpc": "2.0", "method": "notifications/initialized", "params": {}}
+C > S {"jsonrpc": "2.0", "method": "tools/list", "params": {}, "id": 2}
+S > C {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"lookup_movie","description":"以整數電影編號查詢本機虛構電影快照，回傳片名與影城代號。","inputSchema":{"type":"object","properties":{"movie_id":{"type":"integer","minimum":1}},"required":["movie_id"],"additionalProperties":false},"annotations":{"readOnlyHint":true,"openWorldHint":false}}]}}
+C > S {"jsonrpc": "2.0", "method": "tools/call", "params": {"name": "lookup_movie", "arguments": {"movie_id": 910001}}, "id": 3}
+S > C {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"{\"id\":910001,\"title\":\"星際郵差\",\"sources\":[\"showtimes\",\"miramar\"]}"}],"isError":false}}
+本機虛構快照 910001 星際郵差 showtimes / miramar
+PASS 2 個影城來源符合預期

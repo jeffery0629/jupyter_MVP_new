@@ -1,71 +1,44 @@
-# 電影整合系統：Notebook 課堂版
+# AI 軟體工程實作課程
 
-用六份 Jupyter Notebook，逐段學習影城資料、TMDB 查詢、資料整合、AI 對話，最後做出本機網頁。
+使用一份課程專案，從讀懂電影網站，到自己開發分享與 CSV 匯出，最後把兩份作品整合成一個網站。共 21 小時，分七堂課。Windows 使用 Python 3.12 64 位元、VS Code 與 GitHub Copilot。電影 demo 使用虛構資料與固定聊天回應，無須電影或付費 API 金鑰。
 
-**第一次上課請用 demo 模式：不需要 API Key。** 三部電影是虛構範例，聊天是固定程式回應，畫面會標示「示範」。套件安裝需要網路；安裝完成後，demo 的課堂練習不需要外部 API。
+## 首次上課
 
-## 從 GitHub 下載並開始上課
+1. 使用講師提供的課程版本，執行一次 `git clone <課程倉庫網址> aisaclass`。使用同版 GitHub ZIP 的同學解壓一次即可。路徑建議 `C:\AI\aisaclass`。
+2. 雙擊 [第一次使用.html](第一次使用.html)。執行 `ready.cmd`，若缺 Python，先依圖完成安裝。第一次顯示未安裝 JupyterLab 是預期情形。
+3. 執行 `setup.cmd`，下載套件至根目錄的 `.venv` 並註冊課堂核心。安裝完成後再跑 `ready.cmd`。四個模組共用此環境，無須啟動 Activate.ps1 或另外下載實作包。Node.js 用於部分前端測試，缺少時須記錄跳過的項目。
+4. 執行 `classroom.cmd`，選 1～4。它會開啟該模組的操作頁和練習資料夾。VS Code 只開啟當前練習的資料夾。存好舊工作後，可在選單按 V 並輸入模組編號或 todo，沿用同一視窗。Copilot 對話需要網路、GitHub 登入及可用額度。課程不會代為登入。
 
-以下以 **Windows PowerShell、Git、Python 3.12** 為準。先安裝 Git 與 Python 3.12，再在你想放教材的資料夾開啟 PowerShell，逐行執行：
+## 每堂課從這裡開始
+
+| 堂次 | 選項與練習區 | 操作與成果 |
+|---|---|---|
+| 1、2 | 1　workspace/MovieLab | start.cmd 開電影網站，start-notebooks.cmd 開兩本練習筆記。完成 SDLC、MVC、AI 讀碼與驗證。 |
+| 3、4 | 2　workspace/PromptLab | 在 movie 開發分享。第 39 頁改開獨立的 workspace/Todo，從空白完成個人系統。 |
+| 5、6 | 3　workspace/ContextLab | 在另一份 movie 開發匯出、檢查 CSV、重現異常。第 43 頁進行整合。 |
+| 7 | 4　workspace/AgentLab | AI 只開 B，保留 A、驗收工具及重播教材，留下實作方式與測試結果。 |
+
+電影網站僅在自己的電腦上執行。各副本的 `start.cmd` 依序使用 8008、8010、8031。每次看清網址再測試，各埠的收藏清單不共用。關閉網站請在該終端機按 Ctrl+C。JupyterLab 先存檔再從 File 選 Shut Down。
+
+### 先分開開發，再整合
+
+- 每個模組只在自己的 `workspace` 副本工作。再選同一模組會沿用作業。請勿直接修改根目錄的六本原稿或 `modules` 範本。
+- 分享與匯出都改各自的 `movie/notebooks/05_接成服務.ipynb` 來源格。把 `server/static` 當成建置產物，單改它會在重建時被覆蓋。
+- 依各模組操作頁檢查範圍，人工審閱後重建，再按各自的 `check.cmd`。在 movie 內可用 `..\py.cmd build_modules.py` 重建，`..\py.cmd build_modules.py --check` 只核對。從練習區呼叫 Python 請使用 `.\py.cmd`。
+- 第六堂回到課程根目錄，在 PowerShell 執行以下兩行。預覽差異，審查後再輸入 YES。
 
 ```powershell
-git clone https://github.com/fadingfire18256/jupyter_MVP_new.git aisaclass
-cd aisaclass
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-classroom.txt
-.\.venv\Scripts\python.exe -m jupyter lab notebooks
+.\classroom.cmd merge --preview
+.\classroom.cmd merge
 ```
 
-若沒有 `py` 指令，但 `python --version` 顯示 Python 3.12，可用 `python -m venv .venv` 取代第三行。後面的指令都使用專案內的 Python，無須執行 Activate.ps1。
+整合會讀取本機兩份核對通過的作品，以第 05 本的原始版本逐格比對。若同一段程式有衝突，先保存兩份作品，依訊息比較及修正，再各自重建和測試。若已有不同的整合成果，先將舊 Final_Movie 更名保存。選單第 7 項也能執行整合。
 
-瀏覽器開啟 JupyterLab 後：
+成功後依序執行 `workspace\Final_Movie\check.cmd`、`start.cmd`，開啟 [整合網站](http://127.0.0.1:8040/)。只收藏《雨天練習曲》，再搜尋「星際」。分享應為《雨天練習曲》，CSV 應只有《星際郵差》8.2。再測零筆、提示清除及移除收藏。若使用離線備援，請標明是範例驗收。
 
-1. 雙擊 `00_環境設定.ipynb`，選擇 **Python 3 (ipykernel)**。
-2. 從第一格開始，按 **Shift+Enter** 逐格執行；收合成橫條的程式格也要執行。
-3. 保持每本開頭的 `MODE = "demo"`，依序完成 **00 → 01 → 02 → 03 → 04 → 05**。
-4. 第 05 章啟動服務後開啟 [本機電影系統](http://127.0.0.1:8008)，做完執行「關閉服務」格。
+## 保留作業
 
-看到 `Writing`／`Overwriting` 是產生程式檔成功；`assert` 沒有報錯就是該格驗證通過。GitHub 上的 Notebook 預覽只能閱讀，執行請使用本機 JupyterLab。
+學生作品在 `workspace/`，不會自動提交到 Git。交作業時另存練習與紀錄，請勿交付 .env、.venv 或個人帳號資料。學期中保留相同課程版本。重練請先完整備份並更名原練習資料夾，再由選單建立新副本。若選單提示範本或原稿已變動，先保存個人作業再向講師確認版本。
 
-下次上課只要在 `aisaclass` 資料夾執行最後一行啟動 JupyterLab，不必重新安裝。
+[維護四個模組](docs/classroom.md) · [電影網站的進階操作](docs/student-guide.md)
 
-## 六章學習路線
-
-| 章節 | 學習內容 | 完成時可觀察到的成果 |
-|---|---|---|
-| 00 環境設定 | 環境、模式、共用工具 | 環境檢查通過、示範資料可用 |
-| 01 影城 API | JSON、資料定位、清理去重 | 兩家影城的片名清單 |
-| 02 TMDB | 查詢、名稱比對、快取、平行查詢 | 片名配對到電影資料 |
-| 03 資料整合 | 共同 id、合併、篩選排序 | 三部虛構電影與各自的影城來源 |
-| 04 Gemini 對話 | 片單、提示、回應與錯誤 | 明確標示未呼叫 AI 的示範回答 |
-| 05 接成服務 | API、前端、服務啟停 | 可篩選電影與聊天的本機網頁 |
-
-## 專案裡的其他檔案做什麼用？
-
-```text
-aisaclass/
-├─ notebooks/                  # 上課主線：00–05，程式的維護來源
-├─ movieapp/                   # Notebook 產生的共用 Python 模組
-├─ server/                     # Notebook 產生的 Django 與網頁程式
-├─ docs/                       # 學生操作、講師維護、舊版指南封存
-├─ tests/                      # 功能與前端回歸測試
-├─ tools/                      # 整套 Notebook 的離線驗證工具
-├─ .github/workflows/          # GitHub 自動檢查
-├─ requirements.txt            # 應用程式需要的套件
-├─ requirements-classroom.txt  # 上課環境：應用程式 + JupyterLab
-├─ requirements-dev.txt        # 講師環境：上課環境 + 驗證工具
-├─ build_modules.py            # 從 Notebook 同步產生程式檔
-├─ .env.example                # 空白金鑰範本
-└─ AGENTS.md                   # OpenCode 修改教材時的規則
-```
-
-學生先專注 `notebooks/`。完整產出檔也保留在 GitHub，方便對照與直接看完成品。
-**程式修改要回到 Notebook 的來源格**，再重建對應檔案；只改 `movieapp/` 或 `server/` 會在重跑講義時被覆蓋。
-
-## 進一步操作
-
-- [學生操作指南](docs/student-guide.md)：確認 kernel、直接看完成品、切換 live、常見錯誤、保留作業後更新。
-- [講師維護與發布指南](docs/maintainer-guide.md)：同步產出、測試、乾淨 clone 驗證、發布分支與版本。
-- [OpenCode 修改規則](AGENTS.md)：讓 AI 修改時保留 Notebook 作為來源。
-
-課堂 demo 已納入離線驗證；live 需要個人金鑰與外部服務，本版未使用真實金鑰驗證。

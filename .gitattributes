@@ -9,3 +9,9 @@
 *.txt text eol=lf
 *.yml text eol=lf
 *.docx binary
+
+*.cmd text eol=crlf
+*.json text eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary

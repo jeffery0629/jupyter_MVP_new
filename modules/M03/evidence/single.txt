@@ -1,0 +1,3 @@
+python lab.py 910003
+本機虛構快照 910003 雨天練習曲 miramar
+PASS 1 個影城來源符合預期

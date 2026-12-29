@@ -1,0 +1,194 @@
+{
+  ".env.example": {
+    "sha256": "163a0ee70dd7333f79b11a95b80a6dce985ca1f47fe56a624d1e274742f52e09",
+    "eol": "lf"
+  },
+  ".gitignore": {
+    "sha256": "940005c82c771a700a4db3080f16fb4a51c85a90e9a7817e45b490d58ad77e40",
+    "eol": "crlf"
+  },
+  "AGENTS.md": {
+    "sha256": "4a4ba17d280f2a3c29213fdcbfcd8a8eb2857801e861d8136ce8cd0ebda0f6ea",
+    "eol": "lf"
+  },
+  "README.md": {
+    "sha256": "5058709750c5cb7b72da2ffa5509634fdb07f2916eb51339ef6d38bb56f33d70",
+    "eol": "lf"
+  },
+  "build_modules.py": {
+    "sha256": "b1474f7111037d320d1838eef0bbdcfcddf1cf32dd98b386226391c558976585",
+    "eol": "lf"
+  },
+  "docs/maintainer-guide.md": {
+    "sha256": "a624d8f304c1d346bdd88a99ad6b0f1a92159c658f77a5de0b3c0943c5325306",
+    "eol": "lf"
+  },
+  "docs/student-guide.md": {
+    "sha256": "aae3a2b358986116386cf5f531fa9c9929c2955d9aeb43c9b85fb3c754d48641",
+    "eol": "lf"
+  },
+  "movieapp/__init__.py": {
+    "sha256": "6da2c32edac1966a5102caa1a829bfefadc8477d28ceaf5411e6065a57463fed",
+    "eol": "lf"
+  },
+  "movieapp/config.py": {
+    "sha256": "cabd4298d26916c91199863600e2b2a2bcdcc75d62aeacc187a1db5368b77191",
+    "eol": "lf"
+  },
+  "movieapp/demo.py": {
+    "sha256": "f9f1f43305089928200c6dfa705020872afaec20bb9ba3f046f06d332dadf566",
+    "eol": "lf"
+  },
+  "movieapp/gemini.py": {
+    "sha256": "cd9a6e05bedbb186416148e892d9bba34dfffdae10de54ba31985a7acb1b326c",
+    "eol": "lf"
+  },
+  "movieapp/http.py": {
+    "sha256": "b9a63ce02cf65af1ae80c07efd0fe940764d8cece6970771f0e7aa8bfbe7562b",
+    "eol": "lf"
+  },
+  "movieapp/merge.py": {
+    "sha256": "b327075e194d205e88247b8d46d7b25841f3416b6bec3fa725edbdedcea3823c",
+    "eol": "lf"
+  },
+  "movieapp/service.py": {
+    "sha256": "5d3e3e570d8baa587fa8babfaef7124f4bec733a119e501b4f489020b733498a",
+    "eol": "lf"
+  },
+  "movieapp/sources.py": {
+    "sha256": "8a3b8364e5a014322ca5c7b36c283c98ff5f48afc0c0af81225b38f35d06ff39",
+    "eol": "lf"
+  },
+  "movieapp/tmdb.py": {
+    "sha256": "69f5c2a10199a1549ad860fd99aac54f5e87e998a1825ca004121ad2dec2706a",
+    "eol": "lf"
+  },
+  "notebooks/00_環境設定.ipynb": {
+    "sha256": "bcee1895505499a31ee0c2c4bc2dd307be96e747775c425a79e0d41785264a7d",
+    "eol": "lf"
+  },
+  "notebooks/01_影城API.ipynb": {
+    "sha256": "d5ff004ecae2fc4317d0634ebd62817d7d037d3ef5fc394c3c03329fbeab7b8a",
+    "eol": "lf"
+  },
+  "notebooks/02_TMDB.ipynb": {
+    "sha256": "d74c735ba4b0535c87aeb47b051c36f91cbdb199804f57804589671077606c35",
+    "eol": "lf"
+  },
+  "notebooks/03_資料整合.ipynb": {
+    "sha256": "b2ed6e50797fcf5c9468099a612828ed2c8f24d3f66755a830f33d84b064d6e0",
+    "eol": "lf"
+  },
+  "notebooks/04_Gemini對話.ipynb": {
+    "sha256": "c8afb3f72eb41d5cde91c60560be3c9672d870e4b09e851c2844195c0168d92e",
+    "eol": "lf"
+  },
+  "notebooks/05_接成服務.ipynb": {
+    "sha256": "f91b7f590b9772f0e8c5a1fa0967dd2e5ba67c76f9636d28fa48eed30bb4efb9",
+    "eol": "lf"
+  },
+  "requirements-classroom.txt": {
+    "sha256": "87bb1b2438ac798936286ad42276e0973478061210f55379166ee03f99794c58",
+    "eol": "lf"
+  },
+  "requirements-dev.txt": {
+    "sha256": "b8b1698852fbc40095c3b64d310ca8bea1238434ea60871087f621e244df635d",
+    "eol": "lf"
+  },
+  "requirements.txt": {
+    "sha256": "ad0539a79768a3e9f811ad3c40790e1c1d73a68f602c443aa257878768394b40",
+    "eol": "lf"
+  },
+  "server/cinema/__init__.py": {
+    "sha256": "9a697dfed04b62db29d89dc3821da5130d0d32ef4fab9b2c8fd7b0f28dc5a183",
+    "eol": "lf"
+  },
+  "server/cinema/apps.py": {
+    "sha256": "ee894d23409d68bfb2c23de259293fdd8d07f2b3d49e506a29a2d3fcbbea7366",
+    "eol": "lf"
+  },
+  "server/cinema/payloads.py": {
+    "sha256": "36514f66bcbd00eaf0401ef2e0fbf772fbdf473c79ea77dccf9d315a93c9ff7f",
+    "eol": "lf"
+  },
+  "server/cinema/urls.py": {
+    "sha256": "e61947e1b51edbfe47d5a16ff5b26bdb909c5ad5c8b19522c30ae7d5cdbc7806",
+    "eol": "lf"
+  },
+  "server/cinema/views.py": {
+    "sha256": "4eaa25c576fbe4a8c16bac6c562374a7d0ec3e08d0388b8e9ea9db0c39c4b5e8",
+    "eol": "lf"
+  },
+  "server/config/__init__.py": {
+    "sha256": "9a2d2d4e84791d684f410f004b8f9331165acec7a0084b24d5eaa06b23161467",
+    "eol": "lf"
+  },
+  "server/config/settings.py": {
+    "sha256": "c2e81f2b3dc90ec33822c1a3929b62fdafff996e834ab4beb993c44ee32f58dd",
+    "eol": "lf"
+  },
+  "server/config/urls.py": {
+    "sha256": "2b3f5c95699560f6e20cc7371d19211ec7ea231010be28aa21af8e51013a4a84",
+    "eol": "lf"
+  },
+  "server/config/wsgi.py": {
+    "sha256": "abda53943c65880740917cda78a206801483e65a0d4cd5cd3378d4e5d08ff118",
+    "eol": "lf"
+  },
+  "server/manage.py": {
+    "sha256": "05c1e1e51d8317b962c4800a4f6a443a6c3ac00bfbeb67cc72ed884fad3e728d",
+    "eol": "lf"
+  },
+  "server/static/actions.js": {
+    "sha256": "7abed679ffbd96399e85651d0ee1da72c0275bd26dcb08a9248bc156f1c52a2a",
+    "eol": "lf"
+  },
+  "server/static/app.js": {
+    "sha256": "b103e5cb3b7710199f77e5ea8223ed1bdb76b4ee1f4dd9cdc3de5548237bbe22",
+    "eol": "lf"
+  },
+  "server/static/data.js": {
+    "sha256": "a94a2f01cd226b64457b89eb557fe59e4deca5e39ae89ea26546fb7b2adf4749",
+    "eol": "lf"
+  },
+  "server/static/index.html": {
+    "sha256": "e5e3be7480f1106befa1cf269e81f6e6445904b84a054a8f35477c4ea01afb58",
+    "eol": "lf"
+  },
+  "server/static/keys.js": {
+    "sha256": "2ee75b1e8506cc4d3169f218b779a2c403369c1a36701c6e1738e63897753d30",
+    "eol": "lf"
+  },
+  "server/static/render.js": {
+    "sha256": "00b9bfb43a79baa73ecc4ade2e04f997f60726ffc0885a4933c45ad416d1e8f8",
+    "eol": "lf"
+  },
+  "server/static/state.js": {
+    "sha256": "6d8192d5a9ebc92acf58d8c058be517140998fcada32aa1feba16568da42d997",
+    "eol": "lf"
+  },
+  "server/static/styles.css": {
+    "sha256": "c361020b1f1b7d9e11da3f118d7f749397b3ca9831dc8837e61ec9b882e3fbe6",
+    "eol": "lf"
+  },
+  "tests/frontend_loading.cjs": {
+    "sha256": "5d0dea29979c768f5ba9dbe2ff30338ab7060d0fbe19433e9e75eb15f6227ff1",
+    "eol": "lf"
+  },
+  "tests/test_classroom.py": {
+    "sha256": "4c409e0856f5b4fa175cde1dc883b9178219dec5c985e146f112c02074ed88d1",
+    "eol": "lf"
+  },
+  "tests/test_release.py": {
+    "sha256": "79917ae4e9c19aeac549a249964b6ae252cd4ef337f10340b58f8d8779630d76",
+    "eol": "lf"
+  },
+  "tests/test_service.py": {
+    "sha256": "19839d36a9d44751da7157e97cbe7377c1fa712e10a0f37ad5b6f3e63257adb3",
+    "eol": "lf"
+  },
+  "tools/verify_notebooks.py": {
+    "sha256": "67204fa8ab98111b90021533fe4c222286c02936e730c4cec8b896a5fc2f961d",
+    "eol": "lf"
+  }
+}

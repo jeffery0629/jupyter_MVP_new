@@ -1,0 +1,1 @@
+請回到課程根目錄，執行 classroom.cmd 1，再開啟 workspace\MovieLab。

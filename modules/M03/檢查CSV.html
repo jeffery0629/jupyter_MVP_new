@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模組三　電影片單 CSV 檢查</title>
+<style>
+:root{--ink:#103351;--blue:#105db4;--orange:#9d4a00;--purple:#6434af;--green:#006f64;--line:#cbdeec;--bg:#f2f7fa;font:18px/1.48 "Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:850px;margin:0 auto;padding:26px 21px}
+header,p,h1,h2{margin:0}
+header{padding-bottom:17px}
+h1{font-weight:800;letter-spacing:.02em;font-size:clamp(24px,4vw,36px)}
+header p{font-size:17px;color:var(--blue);font-weight:700}
+form{display:flex;flex-wrap:wrap;align-items:center;gap:13px 18px;padding:17px 0;border-top:2px solid var(--line)}
+button,select{font:inherit;font-weight:bold;border:1px solid var(--blue);color:var(--blue);background:white;max-width:100%;padding:.42em .66em;border-radius:6px;cursor:pointer}
+button{background:var(--blue);color:#fff}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:4px solid #f1a129;outline-offset:3px}
+label{font-weight:700}
+select{margin-left:9px;color:var(--ink);border-color:#7095af}
+.note{font-size:17px;color:#284e70;margin:0 0 16px}
+#sheet,details{background:#fff}
+#sheet{border:1px solid var(--line);border-radius:5px;overflow:hidden}
+#summary{display:flex;justify-content:space-between;gap:5px 20px;align-items:center;flex-wrap:wrap;padding:14px 20px;color:white;background:var(--ink);font-size:22px;font-weight:700}
+#name{font-size:24px;overflow-wrap:anywhere}
+table{width:100%;border-spacing:0;text-align:left;table-layout:fixed}
+th,td{padding:12px 20px;border-bottom:1px solid var(--line);font-weight:700;font-size:25px;overflow-wrap:anywhere;white-space:pre-wrap}
+th{font-size:21px;color:var(--blue);background:#eaf3ff}
+th:first-child,td:first-child{width:17%}
+th:last-child,td:last-child{width:25%;text-align:right}
+td:last-child{color:var(--orange);font-variant-numeric:tabular-nums}
+td:first-child{font-weight:500;color:var(--blue)}
+tr:nth-child(even){background:#f5f9fc}
+#judge{padding:13px 20px;background:#e3f5f1;font-size:20px;color:var(--green);font-weight:700}
+#judge.bad{background:#fff0de;color:#933d00}
+#judge.neutral{background:#f2ecff;color:var(--purple)}
+#facts{display:flex;gap:5px 22px;flex-wrap:wrap;padding:13px 20px;color:#234a6a;font-weight:700;font-size:18px}
+#facts b{color:var(--green)}
+#facts b.fail{color:#933d00}
+details{padding:12px 20px;margin-top:14px;border-left:4px solid var(--purple);font-size:17px}
+summary{font-size:19px;font-weight:700;cursor:pointer;color:var(--purple)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:20px/1.55 Consolas,"Microsoft JhengHei",monospace;margin:11px 0 0}
+#guide{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+h2{font-size:20px;color:var(--ink)}
+ol{padding-left:26px;margin:9px 0}
+li{padding-bottom:9px}
+#drag{padding:23px 15px;font-weight:700;color:var(--blue);background:#eaf3ff;text-align:center;border:2px dashed #7095af}
+[hidden]{display:none!important}
+body.dragging #drag,body.dragging #sheet{outline:4px solid var(--green)}
+@media(max-width:560px){main{padding:15px 12px}th,td{padding:10px 8px;font-size:19px}th{font-size:17px}#name,#summary{font-size:19px}label{display:flex;flex-direction:column}select{margin:6px 0}#facts,#summary,#judge{padding:10px}#judge{font-size:18px}#facts{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p>模組三　上下文設計</p>
+<h1>電影片單 CSV 檢查</h1>
+</header>
+<form>
+<input type="file" id="file" accept=".csv,text/csv" hidden>
+<button id="pick" type="button">選擇 CSV 檔案</button>
+<label for="mode">驗收情境<select id="mode">
+<option value="search">搜尋「星際」</option>
+<option value="asc">劇情片評分由低到高</option>
+<option value="desc">劇情片評分由高到低</option>
+<option value="all">三部示範電影，預設順序</option>
+<option value="raw">只檢查格式與資料列數</option>
+</select></label>
+</form>
+<p class="note">在這個瀏覽器內讀取檔案，不會上傳。請選剛下載的檔案，並核對上方情境。</p>
+<div id="drag">也可將下載的 movies.csv 拖到這裡</div>
+<section id="sheet" hidden aria-label="檔案檢查結果">
+<div id="summary"><span id="name"></span><span id="count"></span></div>
+<table id="grid" aria-label="本次匯出的資料列"><thead><tr><th scope="col">列次</th><th scope="col">片名</th><th scope="col">評分</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="judge" role="status"></p>
+<p id="facts"></p>
+</section>
+<details id="source" hidden>
+<summary>核對 CSV 原文</summary>
+<pre id="raw"></pre>
+</details>
+<section id="guide">
+<h2>請用同一個網站分頁逐次下載並比對</h2>
+<ol>
+<li>只收藏《雨天練習曲》，搜尋「星際」。按「匯出片單」，確認檔案只列出《星際郵差》。</li>
+<li>清空搜尋，點「類型」選「劇情」並保持選單展開。在預設狀態按兩次「評分」，看到「低→高」後重新匯出。</li>
+<li>再按兩次「評分」，看到「高→低」後重新匯出。兩份檔案應含相同兩部電影，順序相反。</li>
+<li>搜尋「找不到這部電影」後按匯出。應提示「目前沒有可匯出的電影」且沒有新下載。這項請直接核對瀏覽器。</li>
+</ol>
+<p class="note">每次請選最新下載。重複下載時，瀏覽器可能自動加上編號。檢查頁會核對所選檔案，無法代替你確認按下匯出當時的網站畫面、請求和收藏。</p>
+</section>
+</main>
+<script>
+"use strict";
+const node=id=>document.getElementById(id);
+const observed={
+ search:[["星際郵差","8.2"]],
+ asc:[["雨天練習曲","6.8"],["午後的書店","7.6"]],
+ desc:[["午後的書店","7.6"],["雨天練習曲","6.8"]],
+ all:[["星際郵差","8.2"],["午後的書店","7.6"],["雨天練習曲","6.8"]]
+};
+let loaded=null,seq=0;
+function parseCSV(text){
+ let rows=[],row=[],cell="",quoted=false,end=false,crlf=true,newline=0;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(quoted){
+   if(c==='"'){
+    if(text[i+1]==='"'){cell+='"';i++}
+    else{quoted=false;end=true}
+   }else cell+=c;
+  }else if(c===','){row.push(cell);cell='';end=false}
+  else if(c==='\n'||c==='\r'){
+   newline++;
+   if(c==='\r'&&text[i+1]==='\n')i++;
+   else crlf=false;
+   row.push(cell);rows.push(row);row=[];cell="";end=false
+  }else if(end){throw Error('引號結尾之後出現多餘字元。')}
+  else if(c==='"'){
+   if(cell)throw Error('欄位中的引號應成對跳脫。');
+   quoted=true
+  }else cell+=c;
+ }
+ if(quoted)throw Error('有一個欄位的引號沒有結束。');
+ if(cell||row.length||end)rows.push([...row,cell]);
+ return {rows,crlf:crlf&&newline>0};
+}
+function message(s,style){
+ node('judge').className=style;
+ node('judge').textContent=s;
+}
+function render(){
+ if(!loaded)return;
+ const {name,bytes}=loaded;
+ node('drag').hidden=true;node('sheet').hidden=false;
+ node('name').textContent=name;
+ node('rows').replaceChildren();node('facts').replaceChildren();
+ node('count').textContent='';node('raw').textContent='';
+ node('source').hidden=true;node('grid').hidden=true;
+ try{
+  const bom=bytes[0]===239&&bytes[1]===187&&bytes[2]===191;
+  const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+  node('raw').textContent=text;node('source').hidden=false;
+  const file=parseCSV(text),[header,...list]=file.rows;
+  const checks=[
+   ['UTF-8 BOM',bom],['CRLF 換行',file.crlf],
+   ['表頭',JSON.stringify(header)===JSON.stringify(['片名','評分'])],
+   ['兩欄格式',list.length>0&&list.every(row=>row.length===2&&row[0].trim()!==''&&(row[1]===''||/^\d+\.\d$/.test(row[1])))]
+  ];
+  for(let [name,passed] of checks){
+   let b=document.createElement('b');
+   b.textContent=name+(passed?' ✓':' ✕');if(!passed)b.className='fail';node('facts').append(b)
+  }
+  node('count').textContent=list.length+' 筆資料';
+  if(!checks[2][1])throw Error('請確認首列依序為「片名」和「評分」。');
+  if(list.some(row=>row.length!==2))throw Error('欄數不一致。請核對含有逗號的片名是否用雙引號包覆。');
+  node('grid').hidden=false;
+  list.forEach((row,index)=>{
+   const tr=document.createElement('tr');
+   for(const value of [index+1,...row]){const td=document.createElement('td');td.textContent=value;tr.append(td)}
+   node('rows').append(tr);
+  });
+  if(!checks[0][1])throw Error('檔案缺少 UTF-8 BOM。');
+  if(!list.length)throw Error('檔案沒有電影資料。空片單應直接提示並停止下載。');
+  if(!checks[1][1])throw Error('資料列請使用 CRLF 換行。');
+  if(!checks[3][1])throw Error('請確認每列都有片名，評分顯示一位小數，缺值則留空。');
+  const want=observed[node('mode').value];
+  if(!want){message('格式符合。請回到網站逐列核對片名、評分和順序。','neutral');return}
+  if(list.length!==want.length)throw Error('所選情境應有 '+want.length+' 筆。請核對搜尋與篩選條件，確認選對檔案。');
+  const first=want.findIndex((row,i)=>row.some((v,j)=>v!==list[i][j]));
+  if(first!==-1)throw Error('第 '+(first+1)+' 筆應為《'+want[first][0]+'》'+want[first][1]+' 分。請核對所選情境和排序。');
+  const label={search:'搜尋「星際」',asc:'劇情片評分由低到高',desc:'劇情片評分由高到低',all:'預設片單'}[node('mode').value];
+  message(label+'　'+(list.length===1?'片名與評分符合預期':'片名、評分與順序符合預期'),'');
+ }catch(e){message(e instanceof TypeError?'檔案無法以 UTF-8 解碼。請選擇原始 CSV。':e.message,'bad')}
+}
+async function load(file){
+ if(!file)return;
+ const id=++seq;
+ try{
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  if(seq!==id)return;
+  loaded={name:file.name,bytes};render();
+ }catch(e){
+  if(seq!==id)return;
+  loaded=null; node("sheet").hidden=true;node('source').hidden=true;
+  node('drag').hidden=false;node('drag').textContent='檔案讀取失敗，請重新選擇。'
+ }
+}
+node('pick').addEventListener('click',()=>{node('file').value='';node('file').click()});
+node('file').addEventListener('change',event=>load(event.target.files[0]));
+node('mode').addEventListener('change',render);
+window.addEventListener('dragover',event=>{event.preventDefault();document.body.classList.add('dragging')});
+window.addEventListener('drop',event=>{event.preventDefault();document.body.classList.remove('dragging');load(event.dataTransfer.files[0])});
+window.addEventListener('dragleave',()=>document.body.classList.remove('dragging'));
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>PromptLab｜模組二．提示設計</title>
+<style>
+:root{--ink:#103351;--blue:#105DB4;--green:#006F64;--purple:#6434AF;--orange:#9D4A00;--line:#c6dbee;--soft:#f2f8ff}
+*{box-sizing:border-box}
+body{font:18px/1.65 "Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);margin:0;background:#fff}
+main,header>div,footer>div{max-width:1040px;margin:auto;padding:26px clamp(16px,4vw,48px)}
+header{background:var(--ink);color:#fff;border-bottom:6px solid #21ae99}
+header strong{font-size:16px;color:#8fe4d4;letter-spacing:.12em}
+h1{font-size:clamp(1.7rem,5vw,2.45rem);line-height:1.35;margin:.3em 0 .1em}
+h2{color:var(--blue);line-height:1.4;margin:0 0 12px;font-size:1.44rem}
+h3{font-size:1.08rem;color:var(--ink);margin:16px 0 6px;line-height:1.5}
+p{margin:8px 0}
+b,strong{font-weight:700}
+header p{margin:.4em 0}
+a,button{color:var(--blue);font-weight:700;text-underline-offset:4px}
+:focus-visible{outline:4px solid #edab16;outline-offset:3px}
+nav{display:flex;gap:8px 22px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}
+section{padding:26px 0 10px;scroll-margin-top:10px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 16px}
+.roles p,.tip{margin:0;padding:12px 16px;background:var(--soft);border-left:4px solid var(--blue)}
+.roles p+p{background:#F2ECFF;border-left-color:var(--purple)}
+.roles strong{display:block;color:var(--blue)}
+.roles p+p strong{color:var(--purple)}
+.tip{border-left-color:var(--green);background:#E3F5F1;margin:12px 0}
+em{font-weight:700;font-style:normal;color:var(--orange)}
+code,pre{font:16px/1.63 Consolas,"Microsoft JhengHei",monospace;overflow-wrap:anywhere}
+code{background:var(--soft);padding:2px;color:var(--blue)}
+pre{margin:0;white-space:pre-wrap;flex:1;min-width:0}
+ol,ul{padding-left:1.55em}
+details{padding:9px 0;border-bottom:1px solid var(--line)}
+summary{font-weight:700;cursor:pointer;color:var(--green);padding:6px 0}
+details[open] summary{color:var(--purple)}
+.copy{display:flex;align-items:flex-start;gap:10px;margin:6px 0;padding:10px 12px;background:var(--soft)}
+.copy button{background:var(--blue);border:0;color:#fff;font:700 15px/1.4 "Microsoft JhengHei",sans-serif;border-radius:5px;padding:7px 12px;cursor:pointer}
+.copy button:hover{background:var(--ink)}
+.copy button.done{background:var(--green)}
+footer{background:var(--soft)}
+@media(max-width:680px){.roles{grid-template-columns:1fr}.copy{display:block}.copy button{margin-top:8px}body{font-size:17px}}
+@media print{body{font-size:11pt}button,nav{display:none}.copy{break-inside:avoid}}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:.6rem}td,th{text-align:left;padding:.35rem .65rem;border-bottom:1px solid #D5E8F0}th{background:#123454;color:#fff}td:not(:last-child){white-space:nowrap;font-variant-numeric:tabular-nums}tbody tr:nth-child(even){background:#F3F8FE}</style>
+</head>
+<body id="top">
+<header><div>
+<strong>PromptLab　／　模組二　提示設計</strong>
+<h1>先完成電影分享，再從零開發 Todo</h1>
+<p>用兩堂課把一句需求寫成同學也能重做的驗收。從 <code>aisaclass</code> 執行 <code>.\classroom.cmd 2</code>，在 <code>workspace\PromptLab</code> 繼續。</p>
+</div></header>
+<main>
+<nav aria-label="課程進度">
+<a href="#first">1–15 排課</a><a href="#open">16–17 啟動</a><a href="#plan">18–26 查來源</a><a href="#edit">27–33 改程式</a><a href="#test">34–38 驗收</a><a href="#lab">39–46 Todo</a>
+</nav>
+<section id="timeline"><h2>第三堂和第四堂分別做什麼？</h2><p>模組二共 46 頁。第三堂第 1–28 頁，講解 110 分鐘、練習 50 分鐘。第四堂第 29–46 頁，講解 63 分鐘、練習 97 分鐘。每堂從 00:00 計時，00:50–01:00 和 01:50–02:00 各休息 10 分鐘。全程 6 小時，講解與示範 173 分鐘、練習 147 分鐘、休息 40 分鐘。</p><p><a href="SDLC與MVC.md">SDLC 及 MVC 紀錄</a>　第四堂請先<a href="#resume">重啟電影服務</a>。第 39 頁改用<a href="Todo實作.html">Todo 實作手冊</a>。</p><details><summary>十三段課間練習與頁碼</summary><div class="scroll"><table><thead><tr><th>堂次</th><th>頁</th><th>堂內時間</th><th>分鐘</th><th>練習</th></tr></thead><tbody><tr><td>3</td><td>10</td><td>00:34–00:39</td><td>5</td><td>課間練習 01　先填好三個人的出席表</td></tr><tr><td>3</td><td>13</td><td>01:00–01:10</td><td>10</td><td>課間練習 02　只加一句規則，重問排課題</td></tr><tr><td>3</td><td>17</td><td>01:29–01:37</td><td>8</td><td>課間練習 03　啟動電影網站，確認起始版本</td></tr><tr><td>3</td><td>20</td><td>02:00–02:09</td><td>9</td><td>課間練習 04　查證 AI 選的三個來源格</td></tr><tr><td>3</td><td>23</td><td>02:21–02:30</td><td>9</td><td>課間練習 05　把「幫我分享」寫成可測試的規格</td></tr><tr><td>3</td><td>25</td><td>02:35–02:44</td><td>9</td><td>課間練習 06　用兩份提示檢查 AI 的計畫</td></tr><tr><td>4</td><td>32</td><td>00:17–00:42</td><td>25</td><td>課間練習 07　審查分享功能，再重建網站</td></tr><tr><td>4</td><td>35</td><td>01:06–01:21</td><td>15</td><td>課間練習 08　連續分享三次，核對每一行</td></tr><tr><td>4</td><td>40</td><td>01:40–01:50</td><td>10</td><td>課間練習 09　先畫出 MVC 分工，再寫驗收條件</td></tr><tr><td>4</td><td>42</td><td>02:08–02:25</td><td>17</td><td>課間練習 10　從空白資料夾建立第一版</td></tr><tr><td>4</td><td>43</td><td>02:25–02:36</td><td>11</td><td>課間練習 11　加上篩選和本機儲存</td></tr><tr><td>4</td><td>44</td><td>02:36–02:45</td><td>9</td><td>課間練習 12　用兩筆任務驗證狀態</td></tr><tr><td>4</td><td>45</td><td>02:45–02:55</td><td>10</td><td>課間練習 13　交換驗收，修正後重測</td></tr></tbody></table></div></details><details><summary>兩堂課的時間安排</summary><div class="scroll"><table><thead><tr><th>堂次</th><th>頁碼</th><th>時間</th><th>任務與紀錄</th></tr></thead><tbody><tr><td>3</td><td>1–12</td><td>00:00–00:50</td><td>沿 SDLC 拆解需求，以排課原話填六格，準備兩份提示。</td></tr><tr><td>3</td><td>13–19</td><td>01:00–01:50</td><td>比較兩次原答，啟動電影網站，查找分享需要的資料。</td></tr><tr><td>3</td><td>20–28</td><td>02:00–03:00</td><td>用 MVC 追蹤移除操作，寫規格，評 A、B 計畫。暫不改檔。</td></tr><tr><td>4</td><td>29–33</td><td>00:00–00:50</td><td>重啟電影網站，審查來源差異，執行五行命令。</td></tr><tr><td>4</td><td>34–38</td><td>01:00–01:35</td><td>核對三次分享與重整回歸。保留操作證據。</td></tr><tr><td>4</td><td>39–40</td><td>01:35–01:50</td><td>開啟空白 Todo 資料夾，規劃 MVC 與驗收。</td></tr><tr><td>4</td><td>41–46</td><td>02:00–03:00</td><td>講師示範、個人開發、同儕驗收、交接至模組三。</td></tr></tbody></table></div></details></section>
+<section id="open">
+<h2>先打開同一份課堂副本</h2>
+<div class="roles">
+<p><strong>學員用 GitHub Copilot Free</strong>在 VS Code 開 Chat，用自己的 GitHub 帳號登入。先選 Ask 和 Auto。第 27 頁先確認授權，第四堂練習 07 才用 Agent 編輯。</p>
+<p><strong>講師用 Claude Code</strong>在 VS Code 的 Claude Code 擴充套件用 Plan 讀檔與提案，再手動核准編輯（Manual）。學員跟做相同任務，不必訂閱 Claude。</p>
+</div>
+<p><b>第三堂第 17 頁</b>　在 <code>workspace\PromptLab</code> 雙擊 <code>start.cmd</code>，等待啟動後開啟 <a href="http://127.0.0.1:8010/" target="_blank" rel="noreferrer">電影網站 8010</a>。VS Code 只開本堂的 <code>movie</code>。模組一與模組二的收藏分開。</p><p>本頁使用課程共用的 Python 3.12。若投影片顯示另一個啟動路徑或埠號，請依本頁的指令和網址操作。</p>
+<details><summary>手動啟動起始版　｜　若已執行 start.cmd，請跳過</summary>
+<p>在 <code>PromptLab</code> 檔案總管的網址列輸入 <code>powershell</code>。逐行執行，遇錯就停。已在 <code>movie</code> 就略過第一行。</p>
+<div class="copy"><pre>Set-Location -LiteralPath .\movie</pre><button type="button">複製</button></div>
+<div class="copy"><pre>..\py.cmd ..\核對修改.py --start</pre><button type="button">複製</button></div>
+<div class="copy"><pre>..\py.cmd build_modules.py --check</pre><button type="button">複製</button></div>
+<div class="copy"><pre>$env:MOVIEAPP_MODE = &quot;demo&quot;</pre><button type="button">複製</button></div>
+<div class="copy"><pre>..\py.cmd server/manage.py runserver 127.0.0.1:8010 --noreload</pre><button type="button">複製</button></div>
+<p>瀏覽 <a href="http://127.0.0.1:8010/" target="_blank" rel="noreferrer">本機電影網站</a>。應看到三張虛構電影卡、可以加入和移除，還沒有分享按鈕。保留這個服務視窗，結束才按 Ctrl+C。網站內的聊天只有固定示範回答。</p>
+</details>
+<details><summary>開啟 VS Code　｜　確認資料夾與聊天選項</summary>
+<ol><li>「檔案 → 開啟資料夾」只選 <code>movie</code>。確認檔案總管第一層有 <code>AGENTS.md</code>、<code>notebooks</code> 和 <code>build_modules.py</code>。</li><li>開啟 Chat，新增對話。若可選執行位置，選「本機」（Local）。預設連線失敗時也可切回本機重試。這個選項決定在哪裡操作檔案，AI 服務仍需要網路。</li><li>選 Ask 與 Auto。只提供允許用於上課的內容。請勿提供金鑰、環境檔或私人紀錄。</li><li>要填紀錄時，用文字編輯器開啟外層的 Markdown 檔案，自行另存，勿把整個教材資料夾提供給 AI。下方按鈕只會複製文字，請先看清楚再送出。</li></ol>
+</details>
+<p class="tip">找不到 <code>..\py.cmd</code> 時，先核對是否在 <code>workspace\PromptLab\movie</code>。環境有異常則回到 <code>aisaclass</code> 執行 <code>.\ready.cmd</code>。若無連線或編輯額度，請參考 <a href="使用說明.md">使用說明</a> 的手動做法。</p>
+</section>
+<section id="first">
+<h2>第 1–15 頁　從一句話找出缺少的資料</h2>
+<p>第三堂 00:00–01:25　含 10 分鐘休息。開啟 <a href="排課紀錄.md">排課紀錄</a>，先寫自己的判斷。兩輪比較請用同一工具各開新對話，不帶入上一輪答案。模型未顯示就記「未知」。</p>
+<details><summary>第 5 頁　先列待辦，還是先問負責人？</summary><p>一、二段各開新對話。第三段補回前兩次的原對話。第四段換成電影題。</p><div class="copy"><pre>會議紀錄「週五前寄出報告。」只用紀錄，列出事項、期限、負責人。缺負責人時，先列待辦，負責人填「待確認」。</pre><button type="button">複製</button></div><div class="copy"><pre>會議紀錄「週五前寄出報告。」只用紀錄，列出事項、期限、負責人。缺負責人時，先問誰負責，等回答後再列待辦。</pre><button type="button">複製</button></div><div class="copy"><pre>由小林負責。請依最新紀錄列出事項、期限、負責人。</pre><button type="button">複製</button></div><div class="copy"><pre>同事只說「幫我把電影片單分享給朋友」。先列出兩種會做出不同功能的解讀。只問一個能讓對方選擇的問題，收到回覆前先停下。這一輪只討論規格。</pre><button type="button">複製</button></div></details><details><summary>第 6 頁　從本次清單擷取片名</summary><div class="copy"><pre>只讀取本次待看清單，保留加入順序，每行輸出一個片名。範例只示範格式。
+
+範例待看清單  [{&quot;title&quot;:&quot;星際郵差&quot;},{&quot;title&quot;:&quot;雨天練習曲&quot;}]
+範例輸出
+星際郵差
+雨天練習曲
+
+本次待看清單  [{&quot;title&quot;:&quot;午後的書店&quot;}]
+本次輸出</pre><button type="button">複製</button></div></details><details><summary>第 6–8 頁　零個、一個和兩個範例</summary><p>各貼一段。第 8 頁回到排課紀錄，口頭指出需要退回的操作。</p><div class="copy"><pre>若有範例，範例僅示範格式。這次請只依本次原文填寫「事項／負責人」。原文未提到的負責人請填「待確認」。本次原文「週五前寄出報告。」</pre><button type="button">複製</button></div><div class="copy"><pre>示範原文「小陳寄信。」示範結果「寄信／小陳」。
+若有範例，範例僅示範格式。這次請只依本次原文填寫「事項／負責人」。原文未提到的負責人請填「待確認」。本次原文「週五前寄出報告。」</pre><button type="button">複製</button></div><div class="copy"><pre>示範原文「小陳寄信。」示範結果「寄信／小陳」。
+示範原文「訂會議室。」示範結果「訂會議室／待確認」。
+若有範例，範例僅示範格式。這次請只依本次原文填寫「事項／負責人」。原文未提到的負責人請填「待確認」。本次原文「週五前寄出報告。」</pre><button type="button">複製</button></div></details><details><summary>第 9–13 頁　排課初版、修正版</summary><p>先填出席矩陣，再比較兩輪的狀態與追問。</p><div class="copy"><pre>請依三位同學的回覆協助排課。小安可週二或週四，阿哲只可週四，怡君未回覆。三人都確認能到，才標為「確定」。請分四欄輸出候選日、狀態、要問誰、追問內容。</pre><button type="button">複製</button></div><div class="copy"><pre>請依三位同學的回覆協助排課。小安可週二或週四，阿哲只可週四，怡君未回覆。三人都確認能到，才標為「確定」。若有人未回覆，請標為「待確認」，並向該同學提出一個具體問題。請分四欄輸出候選日、狀態、要問誰、追問內容。</pre><button type="button">複製</button></div></details><details><summary>第 14–15 頁　答應、拒絕、未回覆、調換順序</summary><p>每輪各開新對話。最後想一想，換成電影案例要測什麼？</p><div class="copy"><pre>請依三位同學的回覆協助排課。小安可週二或週四，阿哲只可週四，怡君表示週四可以。三人都確認能到，才標為「確定」。若有人未回覆，請標為「待確認」，並向該同學提出一個具體問題。請分四欄輸出候選日、狀態、要問誰、追問內容。</pre><button type="button">複製</button></div><div class="copy"><pre>請依三位同學的回覆協助排課。小安可週二或週四，阿哲只可週四，怡君表示週四不行。三人都確認能到，才標為「確定」。若有人未回覆，請標為「待確認」，並向該同學提出一個具體問題。請分四欄輸出候選日、狀態、要問誰、追問內容。</pre><button type="button">複製</button></div><div class="copy"><pre>請依三位同學的回覆協助排課。小安可週二或週四，阿哲只可週四，怡君未回覆。三人都確認能到，才標為「確定」。若有人未回覆，請標為「待確認」，並向該同學提出一個具體問題。請分四欄輸出候選日、狀態、要問誰、追問內容。</pre><button type="button">複製</button></div><div class="copy"><pre>請依三位同學的回覆協助排課。怡君未回覆，小安可週二或週四，阿哲只可週四。三人都確認能到，才標為「確定」。若有人未回覆，請標為「待確認」，並向該同學提出一個具體問題。請分四欄輸出候選日、狀態、要問誰、追問內容。</pre><button type="button">複製</button></div></details>
+</section>
+<section id="plan"><p class="tip">第 21 頁請用 MVC 說明移除電影後的改變。第 23 頁交換分享規格。第 25 頁比較兩份計畫。請將設計及授權寫入 <a href="SDLC與MVC.md">課堂紀錄</a>。</p>
+<h2>第 18–26 頁　先分清收藏和搜尋結果</h2>
+<p>第三堂 01:37–02:50　用 <a href="分享規格.md">分享規格</a> 記下四個問題。只收藏《雨天練習曲》，再搜尋「星際」。哪份清單應該拿來分享？</p>
+<p>學生用 Ask，講師用 Plan。先附上 <code>AGENTS.md</code> 與 Notebook 05，再問第 19 頁的題目。若只給了文字而 Chat 沒有讀到 Notebook，請把 <code>notebooks/05_接成服務.ipynb</code> 拖到原對話輸入框，看到附件後再送補問。需要時也附上 <code>AGENTS.md</code>。先看回答，再查 <a href="來源對照.md">來源對照</a>。讀不到檔案時，親自選取必要的原文附上，記錄補了哪些內容。</p>
+<details><summary>第 19 頁　查來源與格號</summary><div class="copy"><pre>先讀 AGENTS.md 和 notebooks/05_接成服務.ipynb，查待看清單與搜尋結果。只讀檔、不改檔、不執行命令、不讀環境檔。用繁中簡短列出兩份清單的變數或函式，確認現有分享按鈕是否存在。用三列「儲存格編號、寫入目標、用途」指出新增分享需改的三格。格次從 1 起算，含說明格。</pre><button type="button">複製</button></div></details><details><summary>第 19 頁　未讀到檔案才補問</summary><p>請先拖曳 Notebook，確認輸入框出現正確檔名。</p><div class="copy"><pre>請依附件回答上題，從第一個說明格算第 1 格，請勿猜測。</pre><button type="button">複製</button></div></details><details><summary>第 19 頁　對照課堂回覆，哪一項應退回？</summary><p>兩份回覆怎麼評？ 本次 GitHub Copilot Free 與 Claude Code（Claude Opus 5.6）都指出第 27、33、35 格，但各自多做一項假設。Copilot 建議 navigator.share()，會叫出系統分享介面。Claude Code 推測兩區的每部電影都要加按鈕。這兩項都不在本次需求中。請先說出「只在待看區設一個按鈕，按下時把整份當前收藏顯示為本機可複製文字」，再核准。兩份回答只能作為本次個案，不能據此判斷哪個模型整體較好。</p></details><details><summary>第 24–26 頁　A 版計畫</summary><p>開新對話。兩輪各附相同的 AGENTS.md 和 Notebook 05。</p><div class="copy"><pre>只讀檔案，列出計畫，等我確認後再修改。請幫我新增電影分享功能。</pre><button type="button">複製</button></div></details><details><summary>第 24–26 頁　B 版計畫</summary><p>另開一個新對話，保持兩輪設定與附件一致。不要貼入 A 版原答。</p><div class="copy"><pre>只讀檔案，列出計畫，等我確認後再修改。先讀 AGENTS.md 和 Notebook 05，找出待看清單的來源與需要修改的儲存格。每次按分享都讀取最新收藏，每部片名一行。清單為空時顯示「目前沒有待看電影」。保留加入和移除功能，不對外傳送片單。請列出重建、檢查和測試步驟，涵蓋兩部、一部和空片單。</pre><button type="button">複製</button></div></details>
+</section>
+<section id="resume"><h2>第四堂重新啟動</h2><p>回到 workspace\PromptLab，保留第三堂的紀錄和原有的 movie。雙擊 start.cmd，或從 movie 手動逐行啟動。--start 只檢查尚未編輯的起始版。若已開發功能，保留修改並依第 31 頁檢查。</p><details><summary>第 29 頁　展開指令，從 movie 逐行執行</summary><div class="copy"><pre>..\py.cmd ..\核對修改.py --start</pre><button type="button">複製</button></div><div class="copy"><pre>..\py.cmd build_modules.py --check</pre><button type="button">複製</button></div><div class="copy"><pre>$env:MOVIEAPP_MODE = &quot;demo&quot;</pre><button type="button">複製</button></div><div class="copy"><pre>..\py.cmd server/manage.py runserver 127.0.0.1:8010 --noreload</pre><button type="button">複製</button></div></details><p>打開 <a href="http://127.0.0.1:8010/" target="_blank">本機電影網站</a>。確認網址與第三堂相同。</p></section>
+<section id="edit">
+<h2>第 27–33 頁　核准範圍，逐格看差異</h2>
+<p>第三堂第 27 頁確認授權。第四堂第 29 頁重新啟動後再改程式。　先將 Notebook 05 備份到 <code>movie</code> 外。核對第 27、33、35 格的 <code>%%writefile</code> 目標，再看相鄰說明。學生先審查再選 Agent，講師退出 Plan 後手動核准編輯（Manual）。</p>
+<p><em>只准改指定來源與說明。</em>若牽涉其他檔案、終端命令、外部服務或自動核准，請停下來。親自檢閱差異後存檔。</p>
+<details><summary>第 30、32 頁　核准後才貼這一段</summary><div class="copy"><pre>只在此課堂副本實作「分享片單」。只核准編輯 notebooks/05_接成服務.ipynb 對應 styles.css、actions.js、render.js 的三個 %%writefile 來源格和相鄰說明。保留所有格次、id、metadata、其他內容與加入、移除、儲存功能。待看區即使為空也顯示「分享片單」按鈕。點擊才由 showWatchlistShare() 呼叫 watchlistShareText()，讀取當下 state.watchlist，依加入順序每個 title 一行，空清單顯示「目前沒有待看電影」。用含唯讀 textarea 和「關閉」按鈕的本機對話框，可選取複製，不傳送。不要直接改產生檔、測試、後端，不讀環境檔，不執行命令或外連，不用額外工具服務。用編輯器的檔案或筆記本編輯工具完成。列出實際差異與未驗證事項，等我自己重建測試。</pre><button type="button">複製</button></div></details><details><summary>若只有 Ask　請它提出文字差異，自己修改</summary><p>先提供核准的需求與範圍，以 Notebook 編輯器逐段貼回現有格。保留第一行，不增刪或執行儲存格。沒有連線時，另開老師發的乾淨完成副本作對照，保留自己的作品。</p><div class="copy"><pre>只看我提供的課堂程式、需求及已核准的範圍，別動檔案或執行命令。請依三個 %%writefile 目標分段列出原始短片段、替換後的文字、如何修改相鄰說明。不要回傳整份 Notebook 或改動每格第一行。若不知道目前的原文，先問我要相關儲存格。</pre><button type="button">複製</button></div></details>
+<details><summary>第 31 頁　五行命令，逐項核對、重建並測試</summary>
+<p>另開第二個 PowerShell，從含有 <code>build_modules.py</code> 的同一份 <code>movie</code> 開始。這次不要切換目錄。若第一步發現範圍有異，先回頭查看 Notebook 和差異。每一行都要自己執行。重建後可在外層 <code>PromptLab</code> 以 <code>check.cmd</code> 複驗。</p>
+<div class="copy"><pre>..\py.cmd ..\核對修改.py</pre><button type="button">複製</button></div>
+<div class="copy"><pre>..\py.cmd build_modules.py</pre><button type="button">複製</button></div>
+<div class="copy"><pre>..\py.cmd ..\核對修改.py --after</pre><button type="button">複製</button></div>
+<div class="copy"><pre>..\py.cmd build_modules.py --check</pre><button type="button">複製</button></div>
+<div class="copy"><pre>..\py.cmd -m unittest discover -s tests -v</pre><button type="button">複製</button></div>
+<p>重建後記下不同步、測試失敗、錯誤及跳過數。既有測試沒有替你按分享，仍須到網站驗收。若畫面仍是舊版，先確認網址和啟動目錄，再按 Ctrl+F5。</p>
+</details>
+<details><summary>第 33 頁　切回 Ask 或 Plan，核對取值時機</summary><div class="copy"><pre>僅閱讀這份副本的程式。先說明按鈕建立時綁定了哪個函式，再說明使用者點擊後哪一行取得最新片名，如何組合並顯示文字。每一步附函式和檔案位置。若沒有分享功能，請停在實際查到的位置。不要改檔或執行命令。</pre><button type="button">複製</button></div></details>
+</section>
+<section id="test">
+<h2>第 34–38 頁　同一網頁連按三次分享</h2>
+<p>第四堂 01:00–01:35　先清空收藏與搜尋，還原預設篩選。將實際全文和截圖位置記入 <a href="分享規格.md">分享規格</a>。</p>
+<ol><li>依序加入《星際郵差》和《雨天練習曲》，按分享。檢查每部一行，片名可選取複製但不可直接修改。</li>
+<li>關閉後只移除第二部，再按分享。確認內容只剩第一部。</li>
+<li>再關閉，移除最後一部。空清單時仍應能按分享並看到「目前沒有待看電影」。</li></ol>
+<p class="tip">前三步都不重整。接著重新加入兩部，移除第二部，再重整同一網址，檢查第一部仍在。開啟瀏覽器開發者工具的 Network，清空紀錄後按分享，查看是否產生外傳片單的請求。</p>
+<details><summary>第 34 頁　假設舊片名仍在，如何追查？</summary><p>只適合真的遇到相同狀況時使用。已成功就保留證據，不虛構錯誤。</p><div class="copy"><pre>先收藏《星際郵差》和《雨天練習曲》，分享後關閉視窗，移除《雨天練習曲》再分享。我預期只剩《星際郵差》，畫面卻仍顯示兩部。請先只讀檢查按鈕按下時從哪裡取得片單，列出可能原因、支持的程式位置和最小修正計畫。等我核准後才改檔。之後要重測兩部、一部、空片單以及重整後的收藏。</pre><button type="button">複製</button></div></details><details><summary>第 38 頁　空陣列和缺片名的資料</summary><div class="copy"><pre>已知空陣列要顯示「目前沒有待看電影」。如果清單是 [{}]，其中有一筆沒有 title 的資料，現有規格能決定應顯示什麼嗎？指出還沒有定義的行為，列出兩種選擇各自會影響哪一種使用者操作，再向需求方問一個能決定驗收條件的問題。等待回覆，先不要修改程式。</pre><button type="button">複製</button></div></details>
+</section>
+<section id="lab">
+<h2>第 39–46 頁　從空白資料夾開發 Todo</h2>
+<p>第四堂 01:35–03:00，中間 01:50–02:00 休息。教學 75 分鐘，含 57 分鐘個人實作及同儕驗收。</p>
+<p><b>先儲存電影分享規格及截圖。</b>在電影服務視窗按 Ctrl+C。VS Code 改開 <code>workspace\Todo</code>。首次開啟應為空白，續作時保留上次的檔案。</p>
+<p class="tip"><a href="Todo實作.html"><b>開啟 Todo 實作手冊 →</b></a>　學生用 VS Code 與 GitHub Copilot Free，講師示範 Claude Code。按頁複製提示、填寫驗收並匯出紀錄。</p>
+<p><a href="Todo實作.html#p40">40　Ask 規劃</a>　<a href="Todo實作.html#p42">42　第一版</a>　<a href="Todo實作.html#p43">43　篩選和儲存</a>　<a href="Todo實作.html#p44">44　測試</a>　<a href="Todo實作.html#p45">45　同儕驗收</a>　<a href="Todo實作.html#p46">46　交付</a></p>
+<p>不使用互動手冊時，請用文字編輯器開啟 <a href="提示範本.md">提示範本</a> 和 <a href="實作紀錄.md">實作紀錄</a>。回看電影證據完成 <a href="交接.md">模組三交接</a>。</p>
+</section>
+</main>
+<footer><div><a href="#top">回到頁首</a>　　 <a href="提示範本.md">全部提示範本</a>　　 <a href="使用說明.md">六小時課表與常見問題</a></div></footer>
+<script>
+document.querySelectorAll(".copy button").forEach(btn=>btn.addEventListener("click",async()=>{
+ const text=btn.previousElementSibling;
+ try { await navigator.clipboard.writeText(text.textContent);btn.textContent="已複製";btn.classList.add("done"); }
+ catch(e){ const range=document.createRange();range.selectNodeContents(text);const s=window.getSelection();s.removeAllRanges();s.addRange(range);btn.textContent="請按 Ctrl+C"; }
+ setTimeout(()=>{btn.textContent="複製";btn.classList.remove("done");},3000);
+}));
+</script>
+</body>
+</html>

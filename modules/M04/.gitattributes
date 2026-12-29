@@ -1,0 +1,5 @@
+# Baseline verification compares exact bytes from the published AgentLab files.
+A/** -text
+B/** -text
+Replay/** -text
+grade.py -text

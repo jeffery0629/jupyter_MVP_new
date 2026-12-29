@@ -1,0 +1,3 @@
+python lab.py 910001 --missing
+教學故障案例 910001 星際郵差 showtimes
+FAIL 缺少 ['miramar'] 多出 [] 重複 False

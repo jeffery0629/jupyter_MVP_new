@@ -1,0 +1,3 @@
+python lab.py 910002
+本機虛構快照 910002 午後的書店 showtimes
+PASS 1 個影城來源符合預期

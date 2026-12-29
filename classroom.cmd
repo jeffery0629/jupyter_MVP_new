@@ -1,0 +1,37 @@
+@echo off
+setlocal EnableExtensions DisableDelayedExpansion
+chcp 65001 >nul
+set "PYTHON_MANAGER_AUTOMATIC_INSTALL=false"
+set "PYLAUNCHER_ALLOW_INSTALL="
+set "PYLAUNCHER_ALWAYS_INSTALL="
+set "ROOT=%~dp0"
+set "DRIVER=%ROOT%tools\classroom\course.py"
+set "PY312="
+set "TEST=import sys;sys.exit(0 if sys.version_info[:2]==(3,12) and sys.maxsize>2**32 else 1)"
+for %%F in ("%ROOT%.venv\Scripts\python.exe" "%LOCALAPPDATA%\Programs\Python\Python312\python.exe" "%ProgramFiles%\Python312\python.exe") do if not defined PY312 if exist "%%~fF" (
+  "%%~fF" -I -B -c "%TEST%" >nul 2>&1
+  if not errorlevel 1 set "PY312=%%~fF"
+)
+if defined PY312 goto :run
+where.exe py >nul 2>&1
+if errorlevel 1 goto :search
+py -3.12 -I -B -c "%TEST%" >nul 2>&1
+if errorlevel 1 goto :search
+py -3.12 -E -s -B -u -X utf8 "%DRIVER%" %*
+goto :done
+:search
+for /f "delims=" %%P in ('where.exe python.exe 2^>nul ^| findstr.exe /v /i /l /c:"\Microsoft\WindowsApps"') do if not defined PY312 (
+  "%%P" -I -B -c "%TEST%" >nul 2>&1
+  if not errorlevel 1 set "PY312=%%P"
+)
+if defined PY312 goto :run
+echo 找不到 Python 3.12（64 位元）。請先打開「第一次使用.html」依圖安裝，重新開啟 ready.cmd。
+set "RC=2"
+goto :return
+:run
+"%PY312%" -E -s -B -u -X utf8 "%DRIVER%" %*
+:done
+set "RC=%errorlevel%"
+:return
+if not defined CLASSROOM_HEADLESS if "%~1"=="" pause
+exit /b %RC%

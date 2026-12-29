@@ -1,0 +1,8 @@
+MovieLab   課前環境檢查
+[待辦] 找不到可用的 Python 3.12（64 位元）。
+請看講義第 3 頁，或在 MovieLab 開啟「第一次使用.html」，選「Python」。
+1. 前往 https://www.python.org/downloads/release/python-31210/
+2. 在 Files 選 Windows installer (64-bit)，按兩下下載的安裝檔。
+3. 先勾選 Add python.exe to PATH，再按 Install Now。
+4. 完成後按 Close，回到 MovieLab，再按兩下 ready.cmd。
+看到 Python 顯示「通過」，再依第 4 頁執行 setup.cmd。

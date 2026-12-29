@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src file: 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Todo 實作手冊｜模組二・第 39–46 頁</title>
+<style>
+:root{--ink:#103351;--blue:#105DB4;--green:#006F64;--purple:#6434AF;--orange:#9D4A00;--line:#cad9e6;--bg:#f3f7fb;--fg:#263e57;--color:var(--blue)}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.64 "Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--fg);background:var(--bg);overflow-wrap:anywhere}
+h1,h2,h3,p,ol,ul,pre{margin:0}h1,h2,h3,b,strong{color:var(--ink)}
+h1{font-size:clamp(1.55rem,2.5vw,2.15rem);line-height:1.32;letter-spacing:.02em}h2{font-size:1.2rem;line-height:1.45}h3{font-size:1.05rem}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.22em}
+button,select,textarea,input{font:inherit;color:var(--ink);border:1px solid #9bb2c7;border-radius:6px;background:#fff}
+textarea,input,select{padding:8px 11px;display:block;width:100%;max-width:100%;font-size:1rem}textarea{resize:vertical;line-height:1.52;min-height:74px}select{cursor:pointer}
+button,.action{display:inline-block;font-size:1rem;font-weight:700;letter-spacing:.02em;cursor:pointer;border-radius:6px;padding:.45rem .95rem;text-decoration:none;text-align:center;line-height:1.5}
+button:hover,.action:hover{box-shadow:0 0 0 3px #b8cff2}button.key,.action{background:var(--blue);color:white;border:1px solid var(--blue)}
+button.save{background:var(--green);border:1px solid var(--green);color:white}button:disabled{opacity:.5;cursor:default;box-shadow:none}
+:focus-visible{outline:3px solid #f49c20;outline-offset:3px}
+header{background:var(--ink);color:white}header a{color:white}header strong{color:#9fecdb;font-size:1.05rem}
+.wrap{max-width:1240px;margin:0 auto;padding:0 30px}.head,.row,.foot,.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.head{padding-top:14px;padding-bottom:14px}.head a{font-size:1rem}.head span{font-size:1rem}
+.workspace{display:grid;grid-template-columns:248px minmax(0,1fr);gap:30px;margin:24px auto 46px}
+aside{align-self:start;position:sticky;top:15px}aside>p{font-size:.96rem;margin-top:.22rem}
+nav{margin:1rem 0 .8rem;display:grid;gap:4px}
+nav a{display:grid;grid-template-columns:34px 1fr auto;align-items:baseline;font-weight:700;color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:7px}
+nav a i{font-size:.92rem;font-weight:500;font-style:normal}nav a b{color:var(--color);font-variant-numeric:tabular-nums}nav a:hover{background:#dfeaf6}
+nav a[aria-current=page]{background:var(--color);color:white}nav a[aria-current=page] b{color:white}
+.note{padding:10px 14px;background:#fff2df;color:#814000;border-left:4px solid var(--orange);font-size:1rem}.note b{color:inherit}
+.gap{padding:3px 10px 3px 44px;font-size:.9rem;color:var(--orange)}.small{font-size:.95rem}
+.side{padding-top:12px;border-top:1px solid var(--line);display:grid;gap:9px}.side .save{width:100%}#state{font-size:.92rem;line-height:1.5}.bad{color:#a83516}
+main{min-width:0}section{background:#fff;border-radius:10px;border:1px solid var(--line);border-top:5px solid var(--color);padding:clamp(18px,3vw,36px);display:grid;gap:18px;min-width:0}section>*{min-width:0}
+.bar{color:var(--color);font-weight:bold;font-size:1rem}.intro{font-size:1.12rem;line-height:1.64}.row{justify-content:flex-start}
+ol,ul{padding-left:1.5rem}li+li{margin-top:.45rem}li::marker{color:var(--color);font-weight:700}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.flow div{padding:11px 8px;border:1px solid var(--line);border-top:4px solid var(--color);position:relative;font-size:1rem}
+.flow div+div:before{content:"→";position:absolute;left:-22px;top:32%;font-weight:700;color:var(--ink)}.flow strong,.flow code{display:block}.flow strong{color:var(--color)}.flow code{font-size:.95rem}
+code,pre{font-family:Consolas,"Microsoft JhengHei",monospace}code{color:var(--purple);font-weight:600;font-size:1.02em}pre{white-space:pre-wrap;word-break:break-word;line-height:1.75;font-size:1rem}
+.prompt{background:#f3f7fd;border-left:4px solid var(--blue);padding:12px 17px 15px}.prompt>.bar{margin-bottom:8px;color:var(--blue)}
+.fields{display:grid;gap:13px;padding-top:17px;border-top:1px solid var(--line)}
+label{font-weight:700;display:grid;gap:4px;color:var(--ink);font-size:1rem}input,textarea,select{font-weight:400}
+.check{display:grid;grid-template-columns:1fr 132px;gap:10px;align-items:center;border-bottom:1px solid #dde6f1;padding-bottom:.8rem}
+.check span{display:block;font-weight:400}.check select{font-size:.95rem}
+details{border-top:1px solid var(--line);padding-top:12px}summary{font-weight:bold;color:var(--blue);cursor:pointer}details[open] summary{margin-bottom:10px}
+.foot{margin-top:16px}.foot span{font-size:1rem}.foot .action:last-child{margin-left:auto}footer{border-top:1px solid var(--line);padding:14px 0;margin-top:20px}footer a{display:inline-block;margin-right:1em;margin-bottom:6px}
+[hidden]{display:none!important}
+@media(max-width:930px){.wrap{padding-left:17px;padding-right:17px}.workspace{grid-template-columns:1fr;gap:14px;margin-top:14px}aside{position:static}aside>strong,aside>p,.gap{display:none}nav{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 8px}nav a{display:block;text-align:center;font-size:1rem;padding:6px 3px}nav a b{margin-right:6px}nav a i{display:none}.side{display:flex;align-items:center;gap:12px;padding-top:8px}.side .save{width:auto;flex-shrink:0}}
+@media(max-width:620px){body{font-size:16px}.head{padding-top:10px;padding-bottom:10px}.head span{display:none}.head a{font-size:.93rem}nav a{font-size:.91rem}nav a b{display:block;margin:0}.flow{grid-template-columns:1fr;gap:8px}.flow div+div:before{display:none}.flow code{display:inline-block}.check{grid-template-columns:1fr}.check select{max-width:14rem}section{gap:15px}.bar{gap:2px}.side .save{font-size:.95rem}.foot{gap:6px}.foot .action{padding:.42rem .58rem}.foot span{font-size:.93rem}.prompt .bar{gap:8px}}
+@media print{aside,header,.foot,footer,button,.action{display:none!important}body{background:white;font-size:11pt}.workspace{display:block;margin:0;padding:0}section,section[hidden]{display:block!important;border:none;page-break-before:always;padding:0}section:first-child{page-break-before:auto}section>*{margin:8pt 0}.check,label,.flow,.prompt{break-inside:avoid}.fields{display:block}.fields label{margin:.7rem 0}textarea{height:auto}}
+</style></head>
+<body>
+<header><div class="wrap head"><strong>PromptLab　／　模組二</strong><span>第四堂　Todo 系統開發　75 分鐘</span><a href="第一次使用.html#lab">回課程首頁</a></div></header>
+<div class="wrap workspace">
+<aside><strong>第 39–46 頁　實作手冊</strong><p>講解 18 分鐘　練習 57 分鐘</p>
+<nav aria-label="依投影片跳至該步驟"><a id="linkp39" href="#p39" style="--color:var(--blue)"><b>39</b>開始<i>5 分</i></a><a id="linkp40" href="#p40" style="--color:var(--blue)"><b>40</b>畫分工<i>10 分</i></a><div class="gap">01:50–02:00　休息</div><a id="linkp41" href="#p41" style="--color:var(--purple)"><b>41</b>看示範<i>8 分</i></a><a id="linkp42" href="#p42" style="--color:var(--purple)"><b>42</b>做第一版<i>17 分</i></a><a id="linkp43" href="#p43" style="--color:var(--purple)"><b>43</b>加入儲存<i>11 分</i></a><a id="linkp44" href="#p44" style="--color:var(--green)"><b>44</b>驗證<i>9 分</i></a><a id="linkp45" href="#p45" style="--color:var(--green)"><b>45</b>換手測試<i>10 分</i></a><a id="linkp46" href="#p46" style="--color:var(--orange)"><b>46</b>交付<i>5 分</i></a></nav>
+<div class="side"><button class="save" id="save">匯出實作紀錄</button><div id="state" role="status">填寫後請匯出，保留本機副本。</div></div></aside>
+<main><noscript>此手冊需要瀏覽器執行 JavaScript 才能自動暫存及匯出。如無法使用，請以文字編輯器開啟「提示範本.md」及「實作紀錄.md」。</noscript>
+<section id="p39" style="--color:var(--blue)"><div class="bar"><span>第 39 頁　全班</span><span>01:35–01:40　5 分鐘</span></div><h1>從空白資料夾做出 Todo</h1><h2>SDLC　需求與規劃</h2><p class="intro">每人做一個可直接開啟的任務清單。使用者能新增、編輯、勾選、取消完成、刪除及篩選。重新整理後，任務還在。</p>
+<h2>先留下電影專案的成果</h2>
+<ol><li>儲存電影的<a href="分享規格.md" target="_blank" rel="noopener">分享規格</a>、截圖和第 19 頁的反例。回到啟動電影服務的 PowerShell，按 Ctrl+C 停止服務。保留所有專案檔。</li>
+<li>在 <code>workspace</code> 找到和 <code>PromptLab</code> 並列的 <code>Todo</code>。第一次應是空的。若已有上次的作業，續作請沿用，從頭練習請另建空資料夾並記下名稱。不要清除舊作。</li>
+<li>在 VS Code 點「檔案 → 開啟資料夾」並選 Todo。左側應只有空的 Todo。開新對話，移除電影檔附件。這份手冊留在瀏覽器。</li></ol>
+<p class="note"><b>只在新目錄操作。</b>若仍看到 movie、notebooks 或舊檔，先停下。此題不需要 npm、Python、伺服器或起始程式。AI 聊天仍需連線。</p><details><summary>查看本次 VS Code 實拍</summary><p>只開空白 Todo 資料夾</p><a href="操作實拍/empty.png" target="_blank" rel="noopener"><img loading="lazy" src="操作實拍/empty.png" alt="只開空白 Todo 資料夾" style="max-width:100%;height:auto"></a><p>點圖可放大。這是本次 Copilot 實測範例，請依自己的操作結果填寫。</p></details><div class="fields"><h2>我的紀錄</h2><label>代號及操作來源<input id="f39_0" data-field="代號及操作來源" placeholder="例　A12，自行操作／與同學合作／講師副本"></label><label>電影證據和空資料夾<input id="f39_1" data-field="電影證據和空資料夾" placeholder="記下分享紀錄位置及空資料夾名稱，省略個人路徑。"></label></div></section>
+<section id="p40" style="--color:var(--blue)"><div class="bar"><span>第 40 頁　課間練習 09</span><span>01:40–01:50　10 分鐘</span></div><h1>先畫出 MVC 分工，再寫兩條驗收條件</h1><h2>SDLC　分析與設計</h2><p>在 VS Code 開啟 Chat，確認登入 GitHub Copilot Free，選 <b>Ask</b>，模型以帳號目前提供的選項為準。先提出規格，暫時不寫檔。</p><div class="prompt"><div class="bar"><span>Ask　規劃 MVC 和驗收</span><button class="key" data-copy="ask">複製提示</button></div><pre id="ask">只做規劃，不建立或修改檔案，不執行命令。我要從空資料夾做可直接開啟 index.html 的繁體中文 Todo。每筆有標題、優先順序、截止日、完成狀態。要能新增、編輯、刪除、切換完成、篩選及重新整理後保留。用 index.html、styles.css、model.js、view.js、controller.js 分工。請用短句列 MVC 職責、勾選完成時的資料流和兩條可操作的驗收條件。</pre></div>
+<h2>從一次勾選看 MVC</h2>
+<div class="flow"><div style="--color:var(--blue)"><strong>使用者</strong>勾選一筆任務</div><div style="--color:var(--purple)"><strong>Controller</strong>接收事件，傳入任務 ID</div><div style="--color:var(--orange)"><strong>Model</strong>更新完整清單裡的完成狀態</div><div style="--color:var(--green)"><strong>View</strong>重畫符合篩選的任務</div></div><p>實拍中的 Ask 提議由 View 先讀取勾選值和 ID，再交給 Controller。請用自己生成的檔案核對，誰接收事件、誰更新資料。</p>
+<p><code>index.html</code> 提供表單和清單位置，<code>styles.css</code> 處理呈現。請把上方路徑畫進筆記，再用自己的話寫兩條驗收條件。</p>
+<p class="note">01:50–02:00 休息。離開前先匯出紀錄，保留手冊分頁。</p><details><summary>查看本次 VS Code 實拍</summary><p>Ask 輸入</p><a href="操作實拍/askIn.png" target="_blank" rel="noopener"><img loading="lazy" src="操作實拍/askIn.png" alt="Ask 輸入" style="max-width:100%;height:auto"></a><p>Copilot 實際回覆，規劃資料流與驗收</p><a href="操作實拍/askFinal.png" target="_blank" rel="noopener"><img loading="lazy" src="操作實拍/askFinal.png" alt="Copilot 實際回覆，規劃資料流與驗收" style="max-width:100%;height:auto"></a><p>點圖可放大。這是本次 Copilot 實測範例，請依自己的操作結果填寫。</p></details><div class="fields"><h2>我的紀錄</h2><label>MVC 及勾選路徑<textarea rows="2" id="f40_0" data-field="MVC 及勾選路徑" placeholder="哪支檔案接收點擊？誰改資料？誰重畫畫面？"></textarea></label><label>兩條驗收條件<textarea rows="2" id="f40_1" data-field="兩條驗收條件" placeholder="各寫出起點、動作及預期。例外條件可測只輸入三個空格。"></textarea></label></div></section>
+<section id="p41" style="--color:var(--purple)"><div class="bar"><span>第 41 頁　講師示範</span><span>02:00–02:08　8 分鐘</span></div><h1>看講師用 Claude Code 審查修改</h1><h2>SDLC　設計審查</h2><p class="intro">講師在另一個空資料夾使用 Claude Code。你留在自己的 Copilot，先看懂哪裡需要人做決定。</p>
+<ol><li>講師用 <b>Plan</b> 問勾選時怎麼分工，對應你的 <b>Ask</b>。回答應能追到特定的檔案與資料。</li>
+<li>講師切回逐項確認修改的模式，對應你核准後使用 <b>Agent</b>。若請求執行命令、連網或建立第六個檔案，先拒絕。</li>
+<li>看實際檔案差異。從 <code>controller.js</code> 的事件找到 Model 的更新，再找 View 如何刷新清單。請指出哪一行決定任務完成了。</li></ol>
+<p class="note">即使 AI 已回覆「完成」，仍要由你打開瀏覽器操作。下一頁才開始自己的第一版。</p><details><summary>查看講師的 Claude Code 示範實拍</summary><p>講師在 Claude Code 要求先列五檔職責，再從 model.js 開始。</p><a href="操作實拍/ccmvc.png" target="_blank" rel="noopener"><img loading="lazy" src="操作實拍/ccmvc.png" alt="講師在 Claude Code 要求先列五檔職責，再從 model.js 開始。" style="max-width:100%;height:auto"></a><p>檢閱單檔修改後，第一個 Yes 僅核准這次操作。請勿選擇自動允許整個工作階段的編輯。</p><a href="操作實拍/ccChoice.png" target="_blank" rel="noopener"><img loading="lazy" src="操作實拍/ccChoice.png" alt="檢閱單檔修改後，第一個 Yes 僅核准這次操作。請勿選擇自動允許整個工作階段的編輯。" style="max-width:100%;height:auto"></a><p>點圖可放大。學生使用 Copilot Free，無須另裝講師工具。</p></details><div class="fields"><h2>我的紀錄</h2><label>我核准的範圍<textarea rows="2" id="f41_0" data-field="我核准的範圍" placeholder="允許的檔案與行為，另寫一項我會拒絕的要求。"></textarea></label></div></section>
+<section id="p42" style="--color:var(--purple)"><div class="bar"><span>第 42 頁　課間練習 10</span><span>02:08–02:25　17 分鐘</span></div><h1>從空白資料夾建立第一版</h1><h2>SDLC　開發</h2><p>確認 VS Code 左側的 Todo 仍是空的。Chat 切 <b>Agent</b>，讀完提示再送出。遇到超出五檔或要求執行命令時停止。</p><div class="prompt"><div class="bar"><span>Agent　建立五個檔案</span><button class="key" data-copy="v1">複製提示</button></div><pre id="v1">只在目前空資料夾建立 index.html、styles.css、model.js、view.js、controller.js 五個檔案。用原生 HTML、CSS、JavaScript 做繁體中文 Todo 任務清單。直接雙擊 index.html 可用，依序載入三個一般 script，不用模組、外部資源、套件或伺服器。不執行命令。Model 管資料和驗證，View 用安全的文字節點畫畫面，Controller 接事件。可新增、編輯、刪除、勾選完成及取消完成。標題去除前後空白後必填，拒絕空白時顯示原因。優先順序高、中、低，預設中，截止日期可不填。初始無任務。採白底、深藍標題、藍綠主按鈕與清晰的優先順序標籤，表單在上、清單在下。先不做篩選與持久化。完成後列出改動檔案。</pre></div>
+<h2>先驗證基本操作，再進入第二版</h2><ol><li>檢查左側只有上述五檔。查看每一份實際差異，確認 HTML 循序載入 Model、View、Controller，檢閱後保留合格變更，全部存檔。</li><li>在檔案總管雙擊 <code>index.html</code>。新增「試做」、改為「試做完成」、勾選、取消完成、刪除。最後清單應為空。</li><li>留一張檔案清單或修改畫面。這一版重新整理會清空，請在下一頁再加入儲存。</li></ol>
+<details><summary>檔案已建立，但按鈕沒有反應</summary><p>確認五檔同一層，副檔名沒有變成 .txt。比對 HTML 載入的檔名與先後順序。按 F12 在 Console 留下第一個紅色錯誤，再貼到 Ask 問原因。請勿貼私密路徑。</p></details><details><summary>查看 Copilot 回覆和網頁實拍</summary><p>第一輪 Agent 輸入</p><a href="操作實拍/v1In.png" target="_blank" rel="noopener"><img loading="lazy" src="操作實拍/v1In.png" alt="第一輪 Agent 輸入" style="max-width:100%;height:auto"></a><p>Copilot 的完成回覆，請先檢查差異</p><a href="操作實拍/v1done.png" target="_blank" rel="noopener"><img loading="lazy" src="操作實拍/v1done.png" alt="Copilot 的完成回覆，請先檢查差異" style="max-width:100%;height:auto"></a><p>圖中的五個檔案是否都有建立？</p><a href="操作實拍/v1files.png" target="_blank" rel="noopener"><img loading="lazy" src="操作實拍/v1files.png" alt="圖中的五個檔案是否都有建立？" style="max-width:100%;height:auto"></a><p>第一版的瀏覽器表單。這裡先試填一筆資料。</p><a href="操作實拍/01-input-form.png" target="_blank" rel="noopener"><img loading="lazy" src="操作實拍/01-input-form.png" alt="第一版的瀏覽器表單。這裡先試填一筆資料。" style="max-width:100%;height:auto"></a><p>點圖可放大。這是本次 Copilot 實測範例，請依自己的操作結果填寫。</p></details><div class="fields"><h2>我的紀錄</h2><label>第一版差異及測試<textarea rows="2" id="f42_0" data-field="第一版差異及測試" placeholder="實際新增的檔案、操作結果與證據檔名。若有錯留下第一個錯誤。"></textarea></label></div></section>
+<section id="p43" style="--color:var(--purple)"><div class="bar"><span>第 43 頁　課間練習 11</span><span>02:25–02:36　11 分鐘</span></div><h1>加入篩選和本機儲存</h1><h2>SDLC　開發</h2><p>先把第一版備份到 Todo 外，再回同一個專案，用 <b>Agent</b> 加入第二輪。完整資料和目前看到的項目必須分開。</p><div class="prompt"><div class="bar"><span>Agent　限定修改現有檔案</span><button class="key" data-copy="v2">複製提示</button></div><pre id="v2">只修改現有五個檔案，不新增檔案，不執行命令，不連網。保留新增、編輯、刪除、完成與取消完成。加入全部、未完成、已完成三種篩選及各自的筆數。Model 用 localStorage 鍵 promptlab.todo.v1 讀寫完整清單，所有變更都要存，重整後還原欄位及完成狀態。切換篩選只改畫面，不覆寫完整資料。儲存失敗時保留當前操作並顯示警告，不顯示儲存成功。維持直接雙擊 index.html 可用。請列出修改位置與人工驗收步驟。</pre></div>
+<ol><li>核對差異，找出讀取、儲存與篩選的位置。儲存的應是完整清單，不能只留下這次畫面上的幾筆。</li><li>全部存檔，回原分頁按 F5。看見三種篩選後，先移除自己的測試任務，讓三個筆數都回到 0。</li></ol>
+<p class="note">同一台電腦、瀏覽器、檔案路徑及分頁測試。若瀏覽器限制本機檔案儲存，應有警告且當下仍能操作。紀錄「環境受限」，持久化無法判為通過。</p><details><summary>查看 Copilot 回覆和網頁實拍</summary><p>第二輪回覆的五處修改及人工驗收建議。請用自己的網頁驗證。</p><a href="操作實拍/v2out.png" target="_blank" rel="noopener"><img loading="lazy" src="操作實拍/v2out.png" alt="第二輪回覆的五處修改及人工驗收建議。請用自己的網頁驗證。" style="max-width:100%;height:auto"></a><p>打開 model.js 看實際差異，確認第 5 行的儲存鍵和第 10 行的讀取。</p><a href="操作實拍/modelDiff.png" target="_blank" rel="noopener"><img loading="lazy" src="操作實拍/modelDiff.png" alt="打開 model.js 看實際差異，確認第 5 行的儲存鍵和第 10 行的讀取。" style="max-width:100%;height:auto"></a><p>延伸觀察。本次模擬寫入失敗時，瀏覽器保留當下的操作並顯示警告。</p><a href="操作實拍/13-write.png" target="_blank" rel="noopener"><img loading="lazy" src="操作實拍/13-write.png" alt="延伸觀察。本次模擬寫入失敗時，瀏覽器保留當下的操作並顯示警告。" style="max-width:100%;height:auto"></a><p>點圖可放大。這是本次 Copilot 實測範例，請依自己的操作結果填寫。</p></details><div class="fields"><h2>我的紀錄</h2><label>第二版修改位置<textarea rows="2" id="f43_0" data-field="第二版修改位置" placeholder="保存完整資料和篩選畫面的函式分別在哪裡？有沒有改到範圍以外？"></textarea></label></div></section>
+<section id="p44" style="--color:var(--green)"><div class="bar"><span>第 44 頁　課間練習 12</span><span>02:36–02:45　9 分鐘</span></div><h1>用兩筆任務驗證資料與畫面</h1><h2>SDLC　測試</h2><p class="intro">先完成 A 到 C，截下畫面。回到「已完成」再做 D，確認重整後兩筆資料仍能找回。</p><p class="note">若預期和畫面不同，先留下證據再修。不要為了讓結果看起來正確而手動補回遺失的任務。</p><details><summary>完成測試後，展開比對本次瀏覽器實拍</summary><p>未完成只剩「寄出週報」。</p><a href="操作實拍/06-active-list.png" target="_blank" rel="noopener"><img loading="lazy" src="操作實拍/06-active-list.png" alt="未完成只剩「寄出週報」。" style="max-width:100%;height:auto"></a><p>已完成只見「確認需求」。</p><a href="操作實拍/07-complete-list.png" target="_blank" rel="noopener"><img loading="lazy" src="操作實拍/07-complete-list.png" alt="已完成只見「確認需求」。" style="max-width:100%;height:auto"></a><p>同一分頁重整後，按全部，核對兩筆資料與狀態。</p><a href="操作實拍/08-reload-list.png" target="_blank" rel="noopener"><img loading="lazy" src="操作實拍/08-reload-list.png" alt="同一分頁重整後，按全部，核對兩筆資料與狀態。" style="max-width:100%;height:auto"></a><p>點圖可放大。這是本次 Copilot 實測範例，請依自己的操作結果填寫。</p></details><div class="fields"><h2>我的紀錄</h2><label class="check"><span><b>A　新增兩筆</b><br>第一筆「整理需求」選高，截止日 2030-06-12。第二筆「寄出週報」保留中，不填日期。全部 2 筆，未完成 2 筆。</span><select id="q44_0" data-field="A　新增兩筆" data-test="第一筆「整理需求」選高，截止日 2030-06-12。第二筆「寄出週報」保留中，不填日期。全部 2 筆，未完成 2 筆。"><option>未驗</option><option>通過</option><option>待修</option><option>環境受限</option></select></label><label class="check"><span><b>B　改名後勾選</b><br>將第一筆改成「確認需求」並勾選完成。確認仍是高、有截止日。全部 2 筆，未完成與已完成各 1 筆。</span><select id="q44_1" data-field="B　改名後勾選" data-test="將第一筆改成「確認需求」並勾選完成。確認仍是高、有截止日。全部 2 筆，未完成與已完成各 1 筆。"><option>未驗</option><option>通過</option><option>待修</option><option>環境受限</option></select></label><label class="check"><span><b>C　切換篩選</b><br>未完成只見「寄出週報」，已完成只見「確認需求」。再按全部，兩筆都在。</span><select id="q44_2" data-field="C　切換篩選" data-test="未完成只見「寄出週報」，已完成只見「確認需求」。再按全部，兩筆都在。"><option>未驗</option><option>通過</option><option>待修</option><option>環境受限</option></select></label><label class="check"><span><b>D　F5 重新整理</b><br>留在已完成，按 F5，再切回全部。應有兩筆，核對標題、優先順序、日期及完成狀態。</span><select id="q44_3" data-field="D　F5 重新整理" data-test="留在已完成，按 F5，再切回全部。應有兩筆，核對標題、優先順序、日期及完成狀態。"><option>未驗</option><option>通過</option><option>待修</option><option>環境受限</option></select></label><label>瀏覽器、實際結果與截圖<textarea rows="2" id="f44_0" data-field="瀏覽器、實際結果與截圖" placeholder="例　測試 D，實際筆數、欄位、重整前後差異，附圖檔名。"></textarea></label></div></section>
+<section id="p45" style="--color:var(--green)"><div class="bar"><span>第 45 頁　課間練習 13</span><span>02:45–02:55　10 分鐘</span></div><h1>交換驗收，修正後重測</h1><h2>SDLC　測試與修正</h2><p>交換座位，使用原機同一分頁，先請同學核對兩筆資料，再測下方 E 至 H。不必搬移檔案或交換帳號。起點不同時先記下差異。補建的資料另外記錄，先前失敗的案例繼續保留。沒有同學時，自行重做並註明「自測」。</p>
+<details><summary>真的遇到問題時，先查原因，再授權最小修改</summary><p>把方括號內的文字換成實際情況。先保留出錯前後的截圖。由作者換回自己的座位，核准後才使用第二段。修正後從相同起點重跑失敗步驟及原有操作。</p><div class="prompt"><div class="bar"><span>Ask　定位第一個差異</span><button class="key" data-copy="debug">複製提示</button></div><pre id="debug">先只讀，不改檔也不執行命令。從［初始資料與篩選］做［操作］，預期［畫面及筆數］，卻出現［實際結果］。請沿 Controller、Model、View 追查第一個差異，指出檔案、函式與支持判斷的原文，列出最小修正及回歸步驟。資料不足請先問我。</pre></div><div class="prompt"><div class="bar"><span>Agent　只改核准的檔案</span><button class="key" data-copy="fix">複製提示</button></div><pre id="fix">只修正［明確的問題］，只准改現有的［核准檔名］。不執行命令、不新增檔案、不外連，保留其他操作。列出差異與仍要人工重測的項目。</pre></div></details>
+<p class="note">全部通過時請同學加一題。例如將剩下那筆的優先順序改成低，重整後核對優先順序和日期。先寫預期，再操作。</p><details><summary>完成測試後，展開比對本次瀏覽器實拍</summary><p>送出空白時，表單指出標題不可空白。</p><a href="操作實拍/10-blank-form.png" target="_blank" rel="noopener"><img loading="lazy" src="操作實拍/10-blank-form.png" alt="送出空白時，表單指出標題不可空白。" style="max-width:100%;height:auto"></a><p>取消完成並刪除第二筆後，重新整理只剩未完成的「確認需求」。</p><a href="操作實拍/12-delete-list.png" target="_blank" rel="noopener"><img loading="lazy" src="操作實拍/12-delete-list.png" alt="取消完成並刪除第二筆後，重新整理只剩未完成的「確認需求」。" style="max-width:100%;height:auto"></a><p>點圖可放大。這是本次 Copilot 實測範例，請依自己的操作結果填寫。</p></details><div class="fields"><h2>我的紀錄</h2><label class="check"><span><b>E　同學重查</b><br>先核對兩筆的欄位與完成狀態，再切三種篩選，預期全部 2、未完成 1、已完成 1。</span><select id="q45_0" data-field="E　同學重查" data-test="先核對兩筆的欄位與完成狀態，再切三種篩選，預期全部 2、未完成 1、已完成 1。"><option>未驗</option><option>通過</option><option>待修</option><option>環境受限</option></select></label><label class="check"><span><b>F　空白防呆</b><br>回到全部，輸入三個空格並新增。應說明原因，仍有兩筆。</span><select id="q45_1" data-field="F　空白防呆" data-test="回到全部，輸入三個空格並新增。應說明原因，仍有兩筆。"><option>未驗</option><option>通過</option><option>待修</option><option>環境受限</option></select></label><label class="check"><span><b>G　取消完成</b><br>取消「確認需求」的勾選。未完成變成 2，已完成變成 0。</span><select id="q45_2" data-field="G　取消完成" data-test="取消「確認需求」的勾選。未完成變成 2，已完成變成 0。"><option>未驗</option><option>通過</option><option>待修</option><option>環境受限</option></select></label><label class="check"><span><b>H　刪除後重整</b><br>回到全部，刪除「寄出週報」。同分頁按 F5 再切回全部。只剩「確認需求」，未勾選、高、2030-06-12。</span><select id="q45_3" data-field="H　刪除後重整" data-test="回到全部，刪除「寄出週報」。同分頁按 F5 再切回全部。只剩「確認需求」，未勾選、高、2030-06-12。"><option>未驗</option><option>通過</option><option>待修</option><option>環境受限</option></select></label><label>驗收者代號與判定<textarea rows="2" id="f45_0" data-field="驗收者代號與判定" placeholder="例　B08，通過／待修／受限／未驗，原因與證據。"></textarea></label><label>修正與重測，或額外案例<textarea rows="2" id="f45_1" data-field="修正與重測，或額外案例" placeholder="有錯記錄前後差異和重測結果。全過請加測一題，列出預期和實際。"></textarea></label></div></section>
+<section id="p46" style="--color:var(--orange)"><div class="bar"><span>第 46 頁　全班</span><span>02:55–03:00　5 分鐘</span></div><h1>交付 Todo，回到電影片單</h1><h2>SDLC　部署判斷與維護</h2><p class="intro">同學要能在自己的電腦上開啟這五個檔案，從零重做你許諾的操作。交的是程式與可重做的證據，瀏覽器中的測試資料不會隨檔案搬走。</p>
+<ol><li>整理 <b>Todo</b> 裡的 <code>index.html</code>、<code>styles.css</code>、<code>model.js</code>、<code>view.js</code> 及 <code>controller.js</code>。保留五檔相對位置。</li>
+<li>在 Todo 外放實作紀錄與截圖。包含 AI 規劃、實際差異、重整前後、同儕結論及仍待驗證處。只交給老師，不上線。遮住姓名、帳號和私人路徑。</li>
+<li>回看第 19 頁的電影紀錄。Todo 的完整資料與畫面子集有何不同？只收藏《雨天練習曲》卻搜尋「星際」，分享讀哪份資料？下一堂匯出應取哪份？</li></ol>
+<p><a href="交接.md" target="_blank" rel="noopener">開啟模組三交接表</a>。分享用已驗證的結果，CSV 匯出仍是預期。保留電影分享副本。下堂在 <code>aisaclass</code> 執行 <code>.\classroom.cmd 3</code> 進入 ContextLab。</p><div class="fields"><h2>我的紀錄</h2><label>使用的 AI、實際提示及核准過程<textarea rows="2" id="f46_0" data-field="使用的 AI、實際提示及核准過程" placeholder="工具、模式、模型。沿用範本可寫頁碼。若調整，補上改動及 AI 回覆重點。"></textarea></label><label>交付判斷及未驗項目<textarea rows="2" id="f46_1" data-field="交付判斷及未驗項目" placeholder="能否交給同學在本機試用？卡在哪一步？交給誰、下次先測什麼？"></textarea></label><label>電影專案交接<textarea rows="2" id="f46_2" data-field="電影專案交接" placeholder="只收藏雨天練習曲、搜尋星際。分享與匯出各用何處、何時的資料？"></textarea></label></div><button class="save" onclick="document.getElementById('save').click()">匯出實作紀錄（.md）</button></section>
+
+<div class="foot"><a class="action" id="prev">← 上一步</a><span id="progress" aria-live="polite"></span><a class="action" id="next">下一步 →</a></div>
+<footer class="small"><a href="實作紀錄.md" target="_blank" rel="noopener">純文字紀錄表</a><a href="SDLC與MVC.md" target="_blank" rel="noopener">SDLC 與 MVC</a><a href="交接.md" target="_blank" rel="noopener">模組三交接</a>
+<details><summary>無法複製、儲存或使用 AI 時</summary>
+<ul><li>複製失敗時，提示文字會反白。按 Ctrl+C，切到 VS Code 的 Chat 再按 Ctrl+V。也可手動選取提示。</li>
+<li>有 Ask 沒有 Agent 時，請它依檔名分段回傳完整內容，自行建立五檔、貼上並存檔。第二輪附上五檔，只請它回覆需要替換的部分。</li>
+<li>額度或網路不足時，自己依規格撰寫或與同學輪流操作。另看講師範例也要註明來源。未親自完成的步驟標記「未驗」。</li>
+<li>手冊可離線閱讀，Copilot 和 Claude Code 需連線。紀錄只在目前瀏覽器嘗試暫存，與你的 Todo 資料分開。請在離開前匯出 Markdown，用文字編輯器開啟確認。若無法下載，按下方按鈕後自行複製儲存。</li></ul>
+<button id="review">查看可複製的完整紀錄</button><label id="raw" hidden>按 Ctrl+A、Ctrl+C 複製後貼到記事本另存，使用 UTF-8。<textarea id="record" rows="12" readonly></textarea></label>
+</details><details><summary>共用電腦用畢後清除手冊紀錄</summary><p>先確認已匯出。此操作只清除這一份手冊的紀錄。Todo 網頁的資料、程式及已下載的檔案不受影響。</p><button id="clear">清除這份手冊的紀錄</button></details>
+</footer></main></div>
+<script>
+"use strict";
+const get=id=>document.getElementById(id),pages=[...document.querySelectorAll("main section")],fields=[...document.querySelectorAll("[data-field]")];
+const ns="promptlab.journal.m2.todo.1."+location.pathname;
+function show(){
+ const n=pages.findIndex(s=>s.id===location.hash.slice(1)),i=Math.max(0,n);
+ pages.forEach((s,j)=>{s.hidden=j!==i; let link=get("link"+s.id);if(j===i)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current")});
+ get("progress").textContent="第 "+(39+i)+" 頁　"+(i+1)+" / 8";
+ get("prev").hidden=i===0; get("next").hidden=i===pages.length-1;
+ if(i)get("prev").href="#"+pages[i-1].id;if(i<7)get("next").href="#"+pages[i+1].id;
+ document.title="第 "+(i+39)+" 頁｜"+pages[i].querySelector("h1").textContent;
+ window.scrollTo(0,0)
+}
+show();window.addEventListener("hashchange",show);
+function status(message,bad=false){get("state").textContent=message;get("state").classList.toggle("bad",bad)}
+function blocked(){status("無法暫存。關閉或重整前請先匯出。",true)}
+function remember(){
+ const record={};for (const f of fields)record[f.id]=f.value;
+ try{localStorage.setItem(ns,JSON.stringify(record));status("本機已暫存。離開前請匯出。")}catch{blocked()}
+ if(!get("raw").hidden)get("record").value=asText();
+}
+try{const saved=JSON.parse(localStorage.getItem(ns)||"null");if(saved){for(const f of fields)if(typeof saved[f.id]==="string")f.value=saved[f.id];status("已載入這份手冊的本機紀錄。")}}catch{blocked()}
+fields.forEach(f=>f.addEventListener("input",remember));
+function asText(){
+ const lines=["# 模組二　Todo 實作紀錄","",new Date().toLocaleString("zh-TW"),"","未填寫的項目保留未驗或未記錄。附圖與程式請另外提交。"];
+ for(const page of pages){
+   lines.push("","## 第 "+page.id.slice(1)+" 頁　"+page.querySelector("h1").textContent,"");
+   for(const prompt of page.querySelectorAll("pre"))lines.push("課堂提示範本（實際採用內容以個人紀錄為準）","","    "+prompt.textContent.split("\n").join("\n    "),"");
+   for(const f of page.querySelectorAll("[data-field]")){
+     lines.push("### "+f.dataset.field,"");
+     if(f.dataset.test)lines.push("操作及預期　"+f.dataset.test,"");
+     lines.push("    "+(f.value.trim()||"未記錄").split("\n").join("\n    "),"");
+   }
+ }
+ return lines.join("\r\n")
+}
+function review(){get("raw").hidden=false;get("record").value=asText();get("record").focus();get("record").select()}
+get("review").onclick=review;
+get("save").onclick=()=>{
+ try{
+   const href=URL.createObjectURL(new Blob(["\ufeff",asText()],{type:"text/markdown;charset=utf-8"}));
+   const a=document.createElement("a");a.href=href;a.download="M02_Todo_實作紀錄.md";document.body.append(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(href),4000);status("請確認下載資料夾裡的 .md 檔，另附程式及截圖。");
+ }catch{get("review").closest("details").open=true;review();status("無法下載，請複製下方紀錄。",true)}
+};
+get("clear").onclick=()=>{
+ if(!confirm("確定要清除本手冊的所有紀錄嗎？請先匯出備份。"))return;
+ fields.forEach(f=>{if(f.tagName==="SELECT")f.selectedIndex=0;else f.value=""});
+ get("raw").hidden=true;get("record").value="";
+ try{localStorage.removeItem(ns);status("此手冊的紀錄已清除。")}catch{status("已清除畫面資料。瀏覽器封鎖儲存，無法確認本機資料。",true)}
+};
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{
+ const src=get(b.dataset.copy);
+ try{await navigator.clipboard.writeText(src.textContent);b.textContent="已複製"}
+ catch{const r=document.createRange();r.selectNodeContents(src);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent="請按 Ctrl+C"}
+ setTimeout(()=>b.textContent="複製提示",3600)
+});
+</script></body></html>

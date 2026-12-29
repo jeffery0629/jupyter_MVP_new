@@ -1,0 +1,146 @@
+{
+  "description": "第 16 頁電影問答。虛構電影、固定測試時間及對話編號。由網站程式組裝請求，模型端以測試替身回覆。",
+  "watchlist": [
+    "雨天練習曲"
+  ],
+  "search": "星際",
+  "turns": [
+    {
+      "browser_post": {
+        "movies": [
+          {
+            "title": "星際郵差",
+            "meta": {
+              "id": 910001,
+              "title": "星際郵差",
+              "original_title": "Star Courier",
+              "release_date": "2026-07-01",
+              "vote_average": 8.2,
+              "vote_count": 120,
+              "popularity": 31,
+              "genre_ids": [
+                16,
+                878
+              ],
+              "adult": false,
+              "overview": "一位郵差與機器人合作，把一封信送到遙遠的星球。這是虛構的教學電影。",
+              "poster_path": null,
+              "backdrop_path": null
+            },
+            "source": "showtimes",
+            "sources": [
+              "showtimes",
+              "miramar"
+            ],
+            "titles": {
+              "showtimes": "星際郵差",
+              "miramar": "星際 郵差"
+            }
+          }
+        ],
+        "genres": {
+          "16": "動畫",
+          "18": "劇情",
+          "35": "喜劇",
+          "878": "科幻"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "這部片在哪些影城上映？"
+          }
+        ],
+        "session_id": "course-case-16"
+      },
+      "model_request": {
+        "input": "這部片在哪些影城上映？",
+        "system_instruction": "你是電影推薦助手，請用繁體中文回答。目前時間：2026年07月01日 10:30:00。\n以下是目前頁面顯示的電影資料，請依據這些資料回答使用者的問題（例如推薦、比較、說明）。資料裡沒有的電影不要編造。\n1. 星際郵差（片名: 星際郵差，上映日期: 2026-07-01，評分: 8.2，類型: 動畫、科幻，上映影城: 秀泰影城、美麗華影城，簡介: 一位郵差與機器人合作，把一封信送到遙遠的星球。這是虛構的教學電影。）",
+        "model": "gemini-3.6-flash"
+      },
+      "mock_response": {
+        "id": "mock-01",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "《星際郵差》在秀泰影城和美麗華影城上映。"
+              }
+            ]
+          }
+        ]
+      },
+      "website_reply": "《星際郵差》在秀泰影城和美麗華影城上映。"
+    },
+    {
+      "browser_post": {
+        "movies": [
+          {
+            "title": "星際郵差",
+            "meta": {
+              "id": 910001,
+              "title": "星際郵差",
+              "original_title": "Star Courier",
+              "release_date": "2026-07-01",
+              "vote_average": 8.2,
+              "vote_count": 120,
+              "popularity": 31,
+              "genre_ids": [
+                16,
+                878
+              ],
+              "adult": false,
+              "overview": "一位郵差與機器人合作，把一封信送到遙遠的星球。這是虛構的教學電影。",
+              "poster_path": null,
+              "backdrop_path": null
+            },
+            "source": "showtimes",
+            "sources": [
+              "showtimes",
+              "miramar"
+            ],
+            "titles": {
+              "showtimes": "星際郵差",
+              "miramar": "星際 郵差"
+            }
+          }
+        ],
+        "genres": {
+          "16": "動畫",
+          "18": "劇情",
+          "35": "喜劇",
+          "878": "科幻"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "那今晚幾點有場次？"
+          }
+        ],
+        "session_id": "course-case-16"
+      },
+      "model_request": {
+        "input": "那今晚幾點有場次？",
+        "system_instruction": "你是電影推薦助手，請用繁體中文回答。目前時間：2026年07月01日 10:30:00。\n以下是目前頁面顯示的電影資料，請依據這些資料回答使用者的問題（例如推薦、比較、說明）。資料裡沒有的電影不要編造。\n1. 星際郵差（片名: 星際郵差，上映日期: 2026-07-01，評分: 8.2，類型: 動畫、科幻，上映影城: 秀泰影城、美麗華影城，簡介: 一位郵差與機器人合作，把一封信送到遙遠的星球。這是虛構的教學電影。）",
+        "previous_interaction_id": "mock-01",
+        "model": "gemini-3.6-flash"
+      },
+      "mock_response": {
+        "id": "mock-02",
+        "steps": [
+          {
+            "type": "model_output",
+            "content": [
+              {
+                "type": "text",
+                "text": "這份片單沒有今晚的場次時間，還需要另查影城時刻表。"
+              }
+            ]
+          }
+        ]
+      },
+      "website_reply": "這份片單沒有今晚的場次時間，還需要另查影城時刻表。"
+    }
+  ]
+}

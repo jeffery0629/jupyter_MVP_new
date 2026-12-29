@@ -1,0 +1,4 @@
+MovieLab   安裝課堂環境與 JupyterLab
+
+第一次安裝需要網路，可能超過 10 分鐘。請保留這個視窗，勿重複啟動。
+[1/5] 檢查 Windows 與 Python 3.12

@@ -1,0 +1,2 @@
+python lab.py 999999
+STOP 999999 NOT_FOUND
