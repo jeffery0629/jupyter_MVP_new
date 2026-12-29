@@ -72,7 +72,7 @@
     "第一次使用.html": "10323078297b63c5e7051c63f18ffde112470525131c6859f60cc76132ac2550"
   },
   "3": {
-    "START_HERE.md": "c2a58c1296970b7dce0c116a649d2ce7ef1970368f9e94ead9570b05e7688641",
+    "START_HERE.md": "9c6f496b3e5839af37384f10830b0875f0a6db4d06c48ae48935d37a672402ad",
     "check_evidence.py": "599abd6206da775f223239a8f1ee5243918b30eede323232c69832ee56221a86",
     "context_demo.py": "51c081411c589dfc0139882f390419a67da09942721e6c4003cfb4460bfd4b87",
     "evidence/BUDGET.md": "083493dee51e6b84a6c6acbef743586b6ca8d2a19392ad88e7fa97fe44a6930a",
@@ -98,7 +98,7 @@
     "request_demo.py": "3707f5ee4983087164d7cae7276e1a27bb12ae4c9225afcadc0e6b5771102df3",
     "student/AGENTS.md": "7456e7d85d02fd4f3d4258d420e825f8a7b114d582261c5fd0fc1ec00ae93d27",
     "student/PERMISSIONS.md": "8e3c15037cc08651695d5dc2c2b02d40c4e6b8f46b8a68af6d9c7c7b6d90c74e",
-    "student/SESSION.md": "8fc71185e409717b576a2e032573d5b6ebc30b343f75791466f87a79f78fd709",
+    "student/SESSION.md": "9321a0e5e46662afdb35610b8fbea5b68c49c136c5c2e944a50f4676bcfc52a5",
     "student/skills/check-sources/SKILL.md": "de141c4d89d69e5bee742680d32e2478abc442c3a4eba0a6747d4168541706a0",
     "匯出核准單.md": "88f6a35715ef88506d140c83c038d6507559b8d56b58f6abc11c74aeaba75321",
     "提示範本.md": "f835febbc77bd847c9b11b2b9e5dbbe6a0e8d796a774e9a72ab7c390c570f90f",
@@ -107,10 +107,10 @@
     "整合驗收/整合起點.json": "00905eaea8a9df5bbf961461e1b4d5c10c2a13bb270b3233de264bca663e1e57",
     "整合驗收/選做_合併自己的實作.md": "d62c7d9502e06ec1e4fad35f9c2fc70453befa019289dee0fe16df57abe55070",
     "整合驗收/電影網站.html": "f194793b0974932c1242ac8065f624749cfbbe20d9b0c416bee8a9bf105413ed",
-    "整合驗收/驗收與交接.md": "f1d45ff91654ea07f1249e965c38a9aaa12cb4e081f357b2e5fc3acabb386312",
+    "整合驗收/驗收與交接.md": "c0013f5dca590ee2c935ab44e6cd93878ee0206592815ff8942aa9a49bab62fd",
     "核對修改.py": "0ebf4b4d37a7763ff25ed17ab5ecd4f48216bc005c1bdaae15d16bf29d633966",
     "檢查CSV.html": "cf5e3e911588a3b4b5d38a3f07ea58603398b25d39787797fdb170b2108cf7b5",
-    "第一次使用.html": "7f10f7116710d654ea4d60e7d9efd6ba1f765ad6abc7bea02eb11c367a7c4eb8"
+    "第一次使用.html": "05c87e8306867f1a393c6e42efbd53fe77575400bbee5db0b8f64d5f9caf15b9"
   },
   "4": {
     ".gitattributes": "7473d789a4ba473576960200287023d7417f35e321c41440ed345c23b55d9aba",

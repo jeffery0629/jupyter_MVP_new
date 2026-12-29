@@ -2,12 +2,20 @@
 
 使用一份課程專案，從讀懂電影網站，到自己開發分享與 CSV 匯出，最後把兩份作品整合成一個網站。共 21 小時，分七堂課。Windows 使用 Python 3.12 64 位元、VS Code 與 GitHub Copilot。電影 demo 使用虛構資料與固定聊天回應，無須電影或付費 API 金鑰。
 
+## [下載 Windows 學生整合包 v1.1.0](https://github.com/jeffery0629/jupyter_MVP_new/releases/download/aisaclass-v1.1.0/aisaclass-student-windows.zip)
+
+學生只需要下載上方一個 ZIP，內含四個模組的課程程式、學生講義、課後補充及七堂課課表。請選「全部解壓縮」，開啟 `aisaclass` 內的 `00_學生從這裡開始.html`。已解壓者不需要再下載或執行 Git。
+
+**已經有練習紀錄的同學**請保留原本的 `workspace`，將新版解壓至另一個位置。可以繼續使用舊的作品，對照新版[第六堂時間表](modules/M03/START_HERE.md)。第 43 頁在 02:40 開始示範，02:45 個人整合，02:55 交換驗收。原有副本不會自動被覆蓋。
+
 ## 首次上課
 
-1. 使用講師提供的課程版本，執行一次 `git clone <課程倉庫網址> aisaclass`。使用同版 GitHub ZIP 的同學解壓一次即可。路徑建議 `C:\AI\aisaclass`。
+1. 打開解壓後的資料夾，直到看見 `classroom.cmd`、`ready.cmd`、`setup.cmd` 在同一層。路徑建議 `C:\AI\aisaclass`。
 2. 雙擊 [第一次使用.html](第一次使用.html)。執行 `ready.cmd`，若缺 Python，先依圖完成安裝。第一次顯示未安裝 JupyterLab 是預期情形。
 3. 執行 `setup.cmd`，下載套件至根目錄的 `.venv` 並註冊課堂核心。安裝完成後再跑 `ready.cmd`。四個模組共用此環境，無須啟動 Activate.ps1 或另外下載實作包。Node.js 用於部分前端測試，缺少時須記錄跳過的項目。
 4. 執行 `classroom.cmd`，選 1～4。它會開啟該模組的操作頁和練習資料夾。VS Code 只開啟當前練習的資料夾。存好舊工作後，可在選單按 V 並輸入模組編號或 todo，沿用同一視窗。Copilot 對話需要網路、GitHub 登入及可用額度。課程不會代為登入。
+
+只需課程原始碼的開發者，也可使用 `git clone --branch aisaclass-v1.1.0 --depth 1 https://github.com/jeffery0629/jupyter_MVP_new.git aisaclass`。含全套 PDF 的學生包請用頁首連結。
 
 ## 每堂課從這裡開始
 
