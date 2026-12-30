@@ -61,24 +61,90 @@ li,p,td,th,a{overflow-wrap:anywhere}
 pre{user-select:all}
 nav a{font-size:16px}
 section{scroll-margin-top:7rem}
-.practice td:nth-child(2){white-space:nowrap}
-.practice tr:nth-child(6) td{border-top:3px solid var(--purple)}
-.practice td:nth-child(4){color:var(--green);font-weight:700}
-@media(max-width:750px){section{scroll-margin-top:.75rem}nav{gap:6px 18px}.quick{gap:8px 18px}.practice{font-size:16px;table-layout:fixed}.practice td,.practice th{white-space:normal;min-width:0;padding:7px 4px}.practice td:nth-child(2){white-space:normal;white-space:nowrap}.practice th:nth-child(2){width:116px}.practice th:nth-child(1){width:25px}.practice th:nth-child(3){width:30px}.practice th:nth-child(4){width:38px}.practice td:last-child{font-size:15px}}
-@media(max-width:360px){.practice{font-size:14px}.practice th:nth-child(2){width:94px}}
+.practice td:nth-child(2),.topics td:nth-child(3){color:var(--green);font-weight:700}
+.practice td:nth-child(2),.practice th:nth-child(2),.topics td:not(:last-child){text-align:center}
+.practice th:first-child,.practice th:nth-child(2){width:8em}
+@media(max-width:750px){
+ section{scroll-margin-top:.75rem}
+ nav{gap:6px 18px}.quick{gap:8px 18px}
+ .practice,.topics{font-size:16px;table-layout:fixed}
+ .practice :is(td,th),.topics :is(td,th){white-space:normal;min-width:0;padding:8px 5px}
+ .practice th:first-child,.practice th:nth-child(2){width:4.8em}
+ .topics th:first-child,.topics th:nth-child(2),.topics th:nth-child(3){width:3.6em}
+}
 @media(max-width:910px){nav{position:static}}
 </style>
 </head>
 
 <body id="top"><header><div><strong>模組三　上下文設計　／　ContextLab</strong>
 <h1>分享讀收藏，匯出讀當下的畫面</h1><p>從兩份電影網站副本出發，最後在 8040 用同一組操作檢查分享原文與 CSV。</p>
-<p class="tag">第五、六堂各 3 小時，每堂學生操作 48 分鐘。</p></div></header><main>
+<p class="tag">12 項練習，建議實作共 96 分鐘。</p></div></header><main>
 <nav aria-label="依頁碼前往"><a href="#ready">1–3 開站</a><a href="#source">4–16 讀碼</a><a href="#exchange">17–26 工具</a><a href="#record">27–29 權限</a><a href="#recap">30–35 交接</a><a href="#ab">36 示範</a><a href="#live">37 編輯</a><a href="#verify">38–40 重建</a><a href="#test">41–42 下載</a><a href="#integration">43 整合</a></nav>
 <div class="roles"><p><strong>學生　VS Code ＋ GitHub Copilot Free</strong>使用 Ask 讀碼、取得分格建議。先備份，審核過才存檔。沒有 Claude 帳號也可以完成。</p>
-<p><strong>講師　Claude Code</strong>先比較兩版規劃。核准後再示範修改，帶全班查證修補錯誤，最後以同一組條件驗收。</p></div>
+<p><strong>講師　Claude Code</strong>示範兩版規劃、核准後的修改和復原方式。講師與學生採用相同的驗收條件。</p></div>
 <p id="source-warning" class="tip" hidden>目前是教材範本。回到含有 <code>classroom.cmd</code> 的 <code>aisaclass</code>，執行 <code>.\classroom.cmd 3</code>，再開啟 <code>workspace\ContextLab\第一次使用.html</code>。</p>
 <div class="quick"><a href="#ready">第一次使用，從這裡開始</a><a href="四格修改助手.html" target="_blank" rel="noreferrer">四格修改助手</a><a href="檢查CSV.html" target="_blank" rel="noreferrer">檢查 CSV</a><a href="整合驗收.html" target="_blank" rel="noreferrer">整合驗收</a><a href="student/SESSION.md" target="_blank" rel="noreferrer">查看紀錄表</a></div>
-<p class="actions">在 workspace\ContextLab 操作。四份作業都放在 student，請用文字編輯器填寫。網頁連結只供查閱。</p><section id="timeline"><h2>兩堂課的學生操作時段</h2><p>只在下列時段動手。開檔、等待 AI、填寫、互驗與排錯都算在內。時間到就停，記「未驗」並看講師示範，未完成的步驟留到課後。</p><div class="scroll"><table class="practice"><thead><tr><th>堂</th><th>操作時間</th><th>頁</th><th>分鐘</th><th>學生任務</th></tr></thead><tbody><tr><td>5</td><td>00:01–00:06</td><td>1</td><td>5</td><td><a href="#p1">確認分享成果，開啟副本</a></td></tr><tr><td>5</td><td>00:14–00:17</td><td>4</td><td>3</td><td><a href="#p4">預測後操作收藏與搜尋</a></td></tr><tr><td>5</td><td>01:06–01:11</td><td>13</td><td>5</td><td><a href="#p13">用 Ask 讀碼</a></td></tr><tr><td>5</td><td>01:18–01:33</td><td>15</td><td>15</td><td><a href="#p15">寫三條專案規則</a></td></tr><tr><td>5</td><td>02:24–02:39</td><td>24</td><td>15</td><td><a href="#p24">交換 Skill 查三案</a></td></tr><tr><td>5</td><td>02:55–03:00</td><td>29</td><td>5</td><td><a href="#p29">核對權限</a></td></tr><tr><td>6</td><td>00:03–00:06</td><td>30</td><td>3</td><td><a href="#p30">重開網站與文件</a></td></tr><tr><td>6</td><td>01:25–01:38</td><td>37</td><td>13</td><td><a href="#p37">備份、 Ask 分格、核對與存檔</a></td></tr><tr><td>6</td><td>01:45–01:50</td><td>38</td><td>5</td><td><a href="#p38">執行五條指令</a></td></tr><tr><td>6</td><td>02:13–02:17</td><td>40</td><td>4</td><td><a href="#p40">零筆與恢復</a></td></tr><tr><td>6</td><td>02:17–02:20</td><td>41</td><td>3</td><td><a href="#p41">下載及檢查 CSV</a></td></tr><tr><td>6</td><td>02:40–03:00</td><td>43</td><td>20</td><td><a href="#p43">整合 15 分鐘與互驗 5 分鐘</a></td></tr></tbody></table></div><details><summary>每一頁的講解、操作與休息時間</summary><p>第五堂第 1～29 頁，第六堂第 30～43 頁。每堂 180 分鐘，講師講解及示範 112 分鐘、學生實作 48 分鐘、休息 20 分鐘。每堂從 00:00 重新計時，00:50 和 01:50 各休息 10 分鐘。學生實作合計 96 分鐘，占授課時間 320 分鐘的 30%。</p><div class="scroll"><table><thead><tr><th>堂</th><th>頁面時間</th><th>頁</th><th>講師</th><th>學生</th><th>休息</th><th>內容</th></tr></thead><tbody><tr><td>5</td><td>00:00–00:06</td><td>1</td><td>1</td><td>5</td><td>0</td><td>確認模組二分享成果，開啟 ContextLab</td></tr><tr><td>5</td><td>00:06–00:09</td><td>2</td><td>3</td><td>0</td><td>0</td><td>三個網站如何分工</td></tr><tr><td>5</td><td>00:09–00:12</td><td>3</td><td>3</td><td>0</td><td>0</td><td>上下文設計的五個核心概念</td></tr><tr><td>5</td><td>00:12–00:17</td><td>4</td><td>2</td><td>3</td><td>0</td><td>收藏甲片、搜尋乙片，預測兩種輸出</td></tr><tr><td>5</td><td>00:17–00:23</td><td>5</td><td>6</td><td>0</td><td>0</td><td>用 MVC 追查可見清單</td></tr><tr><td>5</td><td>00:23–00:27</td><td>6</td><td>4</td><td>0</td><td>0</td><td>網站片單與提示的筆數</td></tr><tr><td>5</td><td>00:27–00:32</td><td>7</td><td>5</td><td>0</td><td>0</td><td>推薦電影時傳送的其他資料</td></tr><tr><td>5</td><td>00:32–00:37</td><td>8</td><td>5</td><td>0</td><td>0</td><td>專案規則與按需查閱</td></tr><tr><td>5</td><td>00:37–00:41</td><td>9</td><td>4</td><td>0</td><td>0</td><td>對話摘要的更新時點</td></tr><tr><td>5</td><td>00:41–00:46</td><td>10</td><td>5</td><td>0</td><td>0</td><td>預留回覆所需的 token</td></tr><tr><td>5</td><td>00:46–00:50</td><td>11</td><td>4</td><td>0</td><td>0</td><td>證據位置如何影響查找</td></tr><tr><td>5</td><td>00:50–01:00</td><td>—</td><td>0</td><td>0</td><td>10</td><td>休息</td></tr><tr><td>5</td><td>01:00–01:05</td><td>12</td><td>5</td><td>0</td><td>0</td><td>定位干擾來源</td></tr><tr><td>5</td><td>01:05–01:11</td><td>13</td><td>1</td><td>5</td><td>0</td><td>Ask 查證函式與修改提案</td></tr><tr><td>5</td><td>01:11–01:18</td><td>14</td><td>7</td><td>0</td><td>0</td><td>比較兩種資料規則</td></tr><tr><td>5</td><td>01:18–01:33</td><td>15</td><td>0</td><td>15</td><td>0</td><td>撰寫匯出規則與驗收例</td></tr><tr><td>5</td><td>01:33–01:38</td><td>16</td><td>5</td><td>0</td><td>0</td><td>如何讓別人核實規則</td></tr><tr><td>5</td><td>01:38–01:44</td><td>17</td><td>6</td><td>0</td><td>0</td><td>快照能證明什麼</td></tr><tr><td>5</td><td>01:44–01:50</td><td>18</td><td>6</td><td>0</td><td>0</td><td>選擇合適的 Skill</td></tr><tr><td>5</td><td>01:50–02:00</td><td>—</td><td>0</td><td>0</td><td>10</td><td>休息</td></tr><tr><td>5</td><td>02:00–02:04</td><td>19</td><td>4</td><td>0</td><td>0</td><td>查詢決定片序的程式</td></tr><tr><td>5</td><td>02:04–02:09</td><td>20</td><td>5</td><td>0</td><td>0</td><td>回答場次所需的證據</td></tr><tr><td>5</td><td>02:09–02:14</td><td>21</td><td>5</td><td>0</td><td>0</td><td>何時停止查詢</td></tr><tr><td>5</td><td>02:14–02:19</td><td>22</td><td>5</td><td>0</td><td>0</td><td>精簡工具回覆的限制</td></tr><tr><td>5</td><td>02:19–02:24</td><td>23</td><td>5</td><td>0</td><td>0</td><td>配對七則通訊訊息</td></tr><tr><td>5</td><td>02:24–02:39</td><td>24</td><td>0</td><td>15</td><td>0</td><td>補三條規則，交換文件查三案</td></tr><tr><td>5</td><td>02:39–02:43</td><td>25</td><td>4</td><td>0</td><td>0</td><td>用查詢結果講評操作說明</td></tr><tr><td>5</td><td>02:43–02:47</td><td>26</td><td>4</td><td>0</td><td>0</td><td>本機查詢與 MCP 通訊</td></tr><tr><td>5</td><td>02:47–02:51</td><td>27</td><td>4</td><td>0</td><td>0</td><td>執行權限與核准範圍</td></tr><tr><td>5</td><td>02:51–02:55</td><td>28</td><td>4</td><td>0</td><td>0</td><td>拒絕工具夾帶的上傳要求</td></tr><tr><td>5</td><td>02:55–03:00</td><td>29</td><td>0</td><td>5</td><td>0</td><td>兩人核對權限表</td></tr><tr><td>6</td><td>00:00–00:06</td><td>30</td><td>3</td><td>3</td><td>0</td><td>重開副本與四份文件</td></tr><tr><td>6</td><td>00:06–00:13</td><td>31</td><td>7</td><td>0</td><td>0</td><td>保留未決事項</td></tr><tr><td>6</td><td>00:13–00:20</td><td>32</td><td>7</td><td>0</td><td>0</td><td>截取、遮蔽與摘要</td></tr><tr><td>6</td><td>00:20–00:26</td><td>33</td><td>6</td><td>0</td><td>0</td><td>將權限判斷帶入交接</td></tr><tr><td>6</td><td>00:26–00:33</td><td>34</td><td>7</td><td>0</td><td>0</td><td>講師講評四行摘要與片序</td></tr><tr><td>6</td><td>00:33–00:50</td><td>35</td><td>17</td><td>0</td><td>0</td><td>區分資料缺漏與模型判讀失誤</td></tr><tr><td>6</td><td>00:50–01:00</td><td>—</td><td>0</td><td>0</td><td>10</td><td>休息</td></tr><tr><td>6</td><td>01:00–01:25</td><td>36</td><td>25</td><td>0</td><td>0</td><td>講師示範比較兩版規則、核准及復原</td></tr><tr><td>6</td><td>01:25–01:38</td><td>37</td><td>0</td><td>13</td><td>0</td><td>用 Copilot Ask 取得分格建議並審查</td></tr><tr><td>6</td><td>01:38–01:50</td><td>38</td><td>7</td><td>5</td><td>0</td><td>依序核對、重建與測試</td></tr><tr><td>6</td><td>01:50–02:00</td><td>—</td><td>0</td><td>0</td><td>10</td><td>休息</td></tr><tr><td>6</td><td>02:00–02:10</td><td>39</td><td>10</td><td>0</td><td>0</td><td>講師重現舊提示殘留</td></tr><tr><td>6</td><td>02:10–02:17</td><td>40</td><td>3</td><td>4</td><td>0</td><td>檢查零筆與恢復</td></tr><tr><td>6</td><td>02:17–02:24</td><td>41</td><td>4</td><td>3</td><td>0</td><td>下載本次搜尋結果並檢查檔案</td></tr><tr><td>6</td><td>02:24–02:35</td><td>42</td><td>11</td><td>0</td><td>0</td><td>講師示範升降冪與額外測資</td></tr><tr><td>6</td><td>02:35–03:00</td><td>43</td><td>5</td><td>20</td><td>0</td><td>整合兩份作品，驗收 8040</td></tr></tbody></table></div></details></section><section id="ready"><h2>第 1～3 頁　先找到自己的作品</h2><div id="p1" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第五堂 00:01–00:06，共 5 分鐘。</strong> 用模組二已儲存的驗收紀錄判斷自己的分享是否已完成。有本人成功紀錄就保留原作品，沒有就記「待驗」，仍可完成本堂匯出。兩份作品都通過才整合。</p>
+<p class="actions">在 workspace\ContextLab 操作。四份作業都放在 student，請用文字編輯器填寫。網頁連結只供查閱。</p><section id="timeline"><h2>練習任務與建議時間</h2><p>請依練習主題查閱講義。表中的分鐘數供參考，包含開檔、等待 AI、填寫、互驗與排錯。未完成的項目請保留進度並記為「未驗」。</p>
+<div class="scroll"><table class="practice"><thead><tr><th scope="col">講義頁碼</th><th scope="col">建議分鐘</th><th scope="col">練習任務</th></tr></thead><tbody>
+<tr><td>1</td><td>5</td><td><a href="#p1">確認分享成果，開啟副本</a></td></tr>
+<tr><td>4</td><td>3</td><td><a href="#p4">預測後操作收藏與搜尋</a></td></tr>
+<tr><td>13</td><td>5</td><td><a href="#p13">用 Ask 讀碼</a></td></tr>
+<tr><td>15</td><td>15</td><td><a href="#p15">寫三條專案規則</a></td></tr>
+<tr><td>24</td><td>15</td><td><a href="#p24">交換 Skill 查三案</a></td></tr>
+<tr><td>29</td><td>5</td><td><a href="#p29">核對權限</a></td></tr>
+<tr><td>30</td><td>3</td><td><a href="#p30">重開網站與文件</a></td></tr>
+<tr><td>37</td><td>13</td><td><a href="#p37">備份、用 Ask 取得分格建議、核對與存檔</a></td></tr>
+<tr><td>38</td><td>5</td><td><a href="#p38">執行五條指令</a></td></tr>
+<tr><td>40</td><td>4</td><td><a href="#p40">零筆與恢復</a></td></tr>
+<tr><td>41</td><td>3</td><td><a href="#p41">下載及檢查 CSV</a></td></tr>
+<tr><td>43</td><td>20</td><td><a href="#p43">整合 15 分鐘與互驗 5 分鐘</a></td></tr>
+</tbody></table></div>
+<details><summary>查閱 43 頁講義的主題與建議分鐘數</summary><p>模組三共 6 小時，分兩堂。每堂預計講解與示範 112 分鐘、學生實作 48 分鐘、休息 20 分鐘。實作共 96 分鐘，占扣除休息後授課時間的 30%。</p><div class="scroll"><table class="topics"><thead><tr><th scope="col">講義頁碼</th><th scope="col">示範與講解（分）</th><th scope="col">練習（分）</th><th scope="col">主題</th></tr></thead><tbody>
+<tr><td>1</td><td>1</td><td>5</td><td>確認模組二分享成果，開啟 ContextLab</td></tr>
+<tr><td>2</td><td>3</td><td>—</td><td>三個網站如何分工</td></tr>
+<tr><td>3</td><td>3</td><td>—</td><td>上下文設計的五個核心概念</td></tr>
+<tr><td>4</td><td>2</td><td>3</td><td>收藏甲片、搜尋乙片，預測兩種輸出</td></tr>
+<tr><td>5</td><td>6</td><td>—</td><td>用 MVC 追查可見清單</td></tr>
+<tr><td>6</td><td>4</td><td>—</td><td>網站片單與提示的筆數</td></tr>
+<tr><td>7</td><td>5</td><td>—</td><td>推薦電影時傳送的其他資料</td></tr>
+<tr><td>8</td><td>5</td><td>—</td><td>專案規則與按需查閱</td></tr>
+<tr><td>9</td><td>4</td><td>—</td><td>對話摘要的更新時點</td></tr>
+<tr><td>10</td><td>5</td><td>—</td><td>預留回覆所需的 token</td></tr>
+<tr><td>11</td><td>4</td><td>—</td><td>證據位置如何影響查找</td></tr>
+<tr><td>12</td><td>5</td><td>—</td><td>定位干擾來源</td></tr>
+<tr><td>13</td><td>1</td><td>5</td><td>Ask 查證函式與修改提案</td></tr>
+<tr><td>14</td><td>7</td><td>—</td><td>比較兩種資料規則</td></tr>
+<tr><td>15</td><td>—</td><td>15</td><td>撰寫匯出規則與驗收例</td></tr>
+<tr><td>16</td><td>5</td><td>—</td><td>如何讓別人核實規則</td></tr>
+<tr><td>17</td><td>6</td><td>—</td><td>快照能證明什麼</td></tr>
+<tr><td>18</td><td>6</td><td>—</td><td>選擇合適的 Skill</td></tr>
+<tr><td>19</td><td>4</td><td>—</td><td>查詢決定片序的程式</td></tr>
+<tr><td>20</td><td>5</td><td>—</td><td>回答場次所需的證據</td></tr>
+<tr><td>21</td><td>5</td><td>—</td><td>何時停止查詢</td></tr>
+<tr><td>22</td><td>5</td><td>—</td><td>精簡工具回覆的限制</td></tr>
+<tr><td>23</td><td>5</td><td>—</td><td>配對七則通訊訊息</td></tr>
+<tr><td>24</td><td>—</td><td>15</td><td>補三條規則，交換文件查三案</td></tr>
+<tr><td>25</td><td>4</td><td>—</td><td>用查詢結果講評操作說明</td></tr>
+<tr><td>26</td><td>4</td><td>—</td><td>本機查詢與 MCP 通訊</td></tr>
+<tr><td>27</td><td>4</td><td>—</td><td>執行權限與核准範圍</td></tr>
+<tr><td>28</td><td>4</td><td>—</td><td>拒絕工具夾帶的上傳要求</td></tr>
+<tr><td>29</td><td>—</td><td>5</td><td>兩人核對權限表</td></tr>
+<tr><td>30</td><td>3</td><td>3</td><td>重開副本與四份文件</td></tr>
+<tr><td>31</td><td>7</td><td>—</td><td>保留未決事項</td></tr>
+<tr><td>32</td><td>7</td><td>—</td><td>截取、遮蔽與摘要</td></tr>
+<tr><td>33</td><td>6</td><td>—</td><td>將權限判斷帶入交接</td></tr>
+<tr><td>34</td><td>7</td><td>—</td><td>講師講評四行摘要與片序</td></tr>
+<tr><td>35</td><td>17</td><td>—</td><td>區分資料缺漏與模型判讀失誤</td></tr>
+<tr><td>36</td><td>25</td><td>—</td><td>講師示範比較兩版規則、核准及復原</td></tr>
+<tr><td>37</td><td>—</td><td>13</td><td>用 Copilot Ask 取得分格建議並審查</td></tr>
+<tr><td>38</td><td>7</td><td>5</td><td>依序核對、重建與測試</td></tr>
+<tr><td>39</td><td>10</td><td>—</td><td>講師重現舊提示殘留</td></tr>
+<tr><td>40</td><td>3</td><td>4</td><td>檢查零筆與恢復</td></tr>
+<tr><td>41</td><td>4</td><td>3</td><td>下載本次搜尋結果並檢查檔案</td></tr>
+<tr><td>42</td><td>11</td><td>—</td><td>講師示範升降冪與額外測資</td></tr>
+<tr><td>43</td><td>5</td><td>20</td><td>整合兩份作品，驗收 8040</td></tr>
+</tbody></table></div></details></section>
+<section id="ready"><h2>第 1～3 頁　先找到自己的作品</h2><div id="p1" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第 1 頁　建議 5 分鐘。</strong> 用模組二已儲存的驗收紀錄判斷自己的分享是否已完成。有本人成功紀錄就保留原作品，沒有就記「待驗」，仍可練習匯出。兩份作品都通過才整合。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -101,7 +167,7 @@ section{scroll-margin-top:7rem}
 <tr>
 <td>8040 整合</td>
 <td><code>workspace\Final_Movie\movie</code></td>
-<td>第 43 頁成功合併後才有自己的雙功能網站。</td>
+<td>合併兩份作品後，這裡能同時分享與匯出。參見第 43 頁。</td>
 </tr>
 </tbody>
 </table></div>
@@ -116,10 +182,10 @@ section{scroll-margin-top:7rem}
 <p>請勿把 <code>PromptLab</code> 的 Notebook 搬進 <code>ContextLab</code>。若本次 <code>ContextLab</code> 沒有 <code>四格修改助手.html</code>，先確認是否仍在舊目錄。既有副本不會自動刷新。保留原作品，向講師確認新版位置。已經完成匯出的人先保留成果，無須套用第二次修改。</p>
 </details><details><summary>備用　環境確認與啟動原版</summary>
 <p>只在 <code>ContextLab</code> 操作。Windows 使用共用的 Python 3.12，部分前端測試需 Node.js。雙擊 <code>start.cmd</code> 成功者跳過這段。已修改過的副本不要跑 <code>--start</code>。遇錯停在第一行錯誤。</p>
-<div class="copy"><pre>.\py.cmd --version</pre><button type="button">複製</button></div><div class="copy"><pre>node --version</pre><button type="button">複製</button></div><div class="copy"><pre>Set-Location -LiteralPath .\movie</pre><button type="button">複製</button></div><div class="copy"><pre>..\py.cmd ..\核對修改.py --start</pre><button type="button">複製</button></div><div class="copy"><pre>..\py.cmd build_modules.py --check</pre><button type="button">複製</button></div><div class="copy"><pre>$env:MOVIEAPP_MODE = "demo"</pre><button type="button">複製</button></div><div class="copy"><pre>..\py.cmd server/manage.py runserver 127.0.0.1:8031 --noreload</pre><button type="button">複製</button></div></details></section><section id="source"><h2>第 4～16 頁　分享和匯出分別讀什麼？</h2><div id="p4" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第 4 頁 00:14–00:17，共 3 分鐘。</strong> 在 <a href="student/SESSION.md" rel="noreferrer" target="_blank">紀錄表</a> 先猜分享和匯出內容。回到 8031，清掉舊搜尋、篩選和收藏，只收藏《雨天練習曲》，再搜尋「星際」。看看待看清單和電影卡是否相同。不要在起始版尋找匯出按鈕。</p>
-<div id="p13" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第 13 頁 01:06–01:11，共 5 分鐘。</strong> 在 <code>movie</code> 的 Ask 對話附上 <a href="movie/AGENTS.md" rel="noreferrer" target="_blank">專案規則</a> 和 <code>notebooks/05_接成服務.ipynb</code>。只提供指定的課堂程式，不讀環境檔或存取工作區外的資料。讀不到檔案時，將指定檔案拖入聊天並確認檔名。請勿把整份教材、個人工作區或金鑰交給模型。</p>
+<div class="copy"><pre>.\py.cmd --version</pre><button type="button">複製</button></div><div class="copy"><pre>node --version</pre><button type="button">複製</button></div><div class="copy"><pre>Set-Location -LiteralPath .\movie</pre><button type="button">複製</button></div><div class="copy"><pre>..\py.cmd ..\核對修改.py --start</pre><button type="button">複製</button></div><div class="copy"><pre>..\py.cmd build_modules.py --check</pre><button type="button">複製</button></div><div class="copy"><pre>$env:MOVIEAPP_MODE = "demo"</pre><button type="button">複製</button></div><div class="copy"><pre>..\py.cmd server/manage.py runserver 127.0.0.1:8031 --noreload</pre><button type="button">複製</button></div></details></section><section id="source"><h2>第 4～16 頁　分享和匯出分別讀什麼？</h2><div id="p4" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第 4 頁　建議 3 分鐘。</strong> 在 <a href="student/SESSION.md" rel="noreferrer" target="_blank">紀錄表</a> 先猜分享和匯出內容。回到 8031，清掉舊搜尋、篩選和收藏，只收藏《雨天練習曲》，再搜尋「星際」。看看待看清單和電影卡是否相同。不要在起始版尋找匯出按鈕。</p>
+<div id="p13" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第 13 頁　建議 5 分鐘。</strong> 在 <code>movie</code> 的 Ask 對話附上 <a href="movie/AGENTS.md" rel="noreferrer" target="_blank">專案規則</a> 和 <code>notebooks/05_接成服務.ipynb</code>。只提供指定的課堂程式，不讀環境檔或存取工作區外的資料。讀不到檔案時，將指定檔案拖入聊天並確認檔名。請勿把整份教材、個人工作區或金鑰交給模型。</p>
 <div class="copy"><pre>先讀 AGENTS.md 和 notebooks/05_接成服務.ipynb。只讀檔，不改檔、不執行命令、不讀環境檔。已收藏《雨天練習曲》，再搜尋「星際」。要匯出點擊當下的畫面片單，預期是哪一部（示範片名另有《星際郵差》和《午後的書店》）？請用繁中簡短列出取值函式、計算順序、應改哪兩格與檔名，指出第 31 格是否需要修改。從第一格起算含說明。欄位、上限和零筆行為仍待確認，請勿代訂。</pre><button type="button">複製</button></div>
-<p>先用 <a href="evidence/PROJECT.md" rel="noreferrer" target="_blank">Notebook 查證單</a> 搜尋 <code>visibleMovies()</code>，再比對 <code>%%writefile</code>。格次從 1 起算，包含 Markdown。這次 Copilot 找到正確清單卻提議改 25、39 格。請把 AI 建議記在紀錄表，等第 36 頁核准後才改檔。</p>
+<p>先用 <a href="evidence/PROJECT.md" rel="noreferrer" target="_blank">Notebook 查證單</a> 搜尋 <code>visibleMovies()</code>，再比對 <code>%%writefile</code>。格次從 1 起算，包含 Markdown。這次 Copilot 找到正確清單卻提議改 25、39 格。請把 AI 建議記在紀錄表，確認核准範圍並完成備份後才改檔。核准單見第 36 頁。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -146,16 +212,16 @@ section{scroll-margin-top:7rem}
 </tr>
 </tbody>
 </table></div>
-<div id="p15" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第 15 頁 01:18–01:33，共 15 分鐘。</strong> 寫 <a href="student/AGENTS.md" rel="noreferrer" target="_blank">student/AGENTS.md</a>，避開 <code>movie/AGENTS.md</code>。下列三段都留在同一份文件。</p>
+<div id="p15" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第 15 頁　建議 15 分鐘。</strong> 寫 <a href="student/AGENTS.md" rel="noreferrer" target="_blank">student/AGENTS.md</a>，避開 <code>movie/AGENTS.md</code>。下列三段都留在同一份文件。</p>
 <ol>
-<li>01:18–01:22　用自己的話說明資料來源、取值時機及順序。</li>
-<li>01:22–01:28　在第 31、33 格選一個前端目標，第 18、20 格選一個後端目標。寫出路徑與責任。找到後端程式不表示可以修改。</li>
-<li>01:28–01:33　用甲片、乙片寫操作與預期，附上待確認事項。直接保存初稿。</li>
-</ol></section><section id="exchange"><h2>第 17～26 頁　交換 Skill，查三筆資料</h2><div id="p24" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第 24 頁 02:24–02:39，共 15 分鐘。</strong> 在 <code>workspace\ContextLab</code> 另開 PowerShell，這裡應該同時看到 <code>py.cmd</code>、<code>lab.py</code> 和 <code>expected.json</code>。若 VS Code 終端機開在 <code>movie</code>，先用 <code>cd ..</code> 回上一層。第一個服務視窗保持開啟。</p>
+<li>說明規則（4 分鐘）　用自己的話說明資料來源、取值時機及順序。</li>
+<li>定位程式（6 分鐘）　在第 31、33 格選一個前端目標，第 18、20 格選一個後端目標。寫出路徑與責任。找到後端程式不表示可以修改。</li>
+<li>寫驗收例（5 分鐘）　用甲片、乙片寫操作與預期，附上待確認事項。直接保存初稿。</li>
+</ol></section><section id="exchange"><h2>第 17～26 頁　交換 Skill，查三筆資料</h2><div id="p24" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第 24 頁　建議 15 分鐘。</strong> 在 <code>workspace\ContextLab</code> 另開 PowerShell，這裡應該同時看到 <code>py.cmd</code>、<code>lab.py</code> 和 <code>expected.json</code>。若 VS Code 終端機開在 <code>movie</code>，先用 <code>cd ..</code> 回上一層。第一個服務視窗保持開啟。</p>
 <ol>
-<li>02:24–02:29　<a href="student/skills/check-sources/SKILL.md" rel="noreferrer" target="_blank">SKILL.md</a> 已填六項。只補「適用範圍、查證依據、停止條件」三格。</li>
-<li>02:29–02:36　收起示範和答案，交換文件。依收到的步驟、<a href="expected.json" rel="noreferrer" target="_blank">同版基準</a> 先做預測，再查 910003、910001 漏來源和 999999。若卡住，先記原因再用下方提示。</li>
-<li>02:36–02:39　把實際結果、依據與能否照文件完成填入 <a href="student/SESSION.md" rel="noreferrer" target="_blank">SESSION.md</a>。工具結果與文件能否重做要分開判斷。第 25 頁四題、第 26 頁通訊由講師解說。</li>
+<li>補充查詢說明（5 分鐘）　<a href="student/skills/check-sources/SKILL.md" rel="noreferrer" target="_blank">SKILL.md</a> 已填六項。只補「適用範圍、查證依據、停止條件」三格。</li>
+<li>交換試做（7 分鐘）　收起示範和答案，交換文件。依收到的步驟、<a href="expected.json" rel="noreferrer" target="_blank">同版基準</a> 先做預測，再查 910003、910001 漏來源和 999999。若卡住，先記原因再用下方提示。</li>
+<li>記錄結果（3 分鐘）　把實際結果、依據與能否照文件完成填入 <a href="student/SESSION.md" rel="noreferrer" target="_blank">SESSION.md</a>。工具結果與文件能否重做要分開判斷。四題解說與通訊示範可查閱第 25、26 頁。</li>
 </ol>
 <details><summary>卡住時　從 ContextLab 查詢</summary>
 <div class="copy"><pre>.\py.cmd lab.py 910003</pre><button type="button">複製</button></div><div class="copy"><pre>.\py.cmd lab.py 910001 --missing</pre><button type="button">複製</button></div><div class="copy"><pre>.\py.cmd lab.py 999999</pre><button type="button">複製</button></div>
@@ -163,13 +229,13 @@ section{scroll-margin-top:7rem}
 </details><details><summary>講師示範　核對七則通訊</summary>
 <div class="copy"><pre>.\py.cmd lab.py 910001 --trace</pre><button type="button">複製</button></div>
 <div class="copy"><pre>這些訊息能證明誰啟動了哪個伺服器？若只讀這段，哪個產品有直接連線？</pre><button type="button">複製</button></div>
-<p>對照 <a href="evidence/LOCAL.md" rel="noreferrer" target="_blank">本機通訊</a> 與 <a href="evidence/trace.txt" rel="noreferrer" target="_blank">查證紀錄</a>，查外層請求 id、內層電影編號和影城來源。</p></details></section><section id="record"><h2>第 27～29 頁　判斷誰能核准</h2><div id="p29" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第 29 頁 02:55–03:00，共 5 分鐘。</strong> 兩人分工，各填 <a href="student/PERMISSIONS.md" rel="noreferrer" target="_blank">PERMISSIONS.md</a> 兩列，互查允許範圍、核准人和停止條件。只討論，不上傳檔案或實際執行外部命令。儲存 <code>student</code> 的四份文件。在網站服務視窗按 Ctrl + C 結束。</p></section><section id="recap"><h2>第 30～35 頁　沿用原有副本</h2><div id="p30" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第六堂 00:03–00:06，共 3 分鐘。</strong> 在 <code>workspace\ContextLab</code> 雙擊 <code>start.cmd</code> 重啟 <a href="http://127.0.0.1:8031/" rel="noreferrer" target="_blank">8031 網站</a>，確認三張電影卡。若已啟動就不要重開。VS Code 開原來的 <code>movie</code>，確認 <code>student</code> 的規則、技能、權限、紀錄都在。</p>
-<p>第 34 頁由講師用 <a href="evidence/DISCUSSION.md" rel="noreferrer" target="_blank">討論原文</a> 示範四行摘要，釐清可見片序、資料上限、已決和未決事項。聊天請求的 200 筆、模型提示的 60 筆都不限制匯出。學生不用再寫一輪摘要。</p></section><section id="ab"><h2>第 36 頁　講師用 Claude Code 示範</h2><p class="tip"><strong>01:00–01:25，全段由講師操作。</strong> 先以同一題目開兩個獨立 Plan 對話，只改一句取用規則，保留兩次原答。比較規劃 API 的答案時，留意是否分得清收藏與可見清單。若模型要求讀取工作區外的目錄，跳過要求，依既有資料回答。學生不另開兩輪對話。</p>
-<p>01:12 由講師展示 <a href="匯出核准單.md" rel="noreferrer" target="_blank">匯出核准單</a>。這次實作改採瀏覽器下載 CSV，不新增後端 API。講師示範逐項審查，對照 Copilot 修補失敗與復原紀錄。從規劃進入開發時，以後來的核准範圍為準。</p>
+<p>對照 <a href="evidence/LOCAL.md" rel="noreferrer" target="_blank">本機通訊</a> 與 <a href="evidence/trace.txt" rel="noreferrer" target="_blank">查證紀錄</a>，查外層請求 id、內層電影編號和影城來源。</p></details></section><section id="record"><h2>第 27～29 頁　判斷誰能核准</h2><div id="p29" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第 29 頁　建議 5 分鐘。</strong> 兩人分工，各填 <a href="student/PERMISSIONS.md" rel="noreferrer" target="_blank">PERMISSIONS.md</a> 兩列，互查允許範圍、核准人和停止條件。只討論，不上傳檔案或實際執行外部命令。儲存 <code>student</code> 的四份文件。若不再使用網站，可在服務視窗按 Ctrl + C 結束。</p></section><section id="recap"><h2>第 30～35 頁　沿用原有副本</h2><div id="p30" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第 30 頁　建議 3 分鐘。</strong> 在 <code>workspace\ContextLab</code> 雙擊 <code>start.cmd</code> 重啟 <a href="http://127.0.0.1:8031/" rel="noreferrer" target="_blank">8031 網站</a>，確認三張電影卡。若已啟動就不要重開。VS Code 開原來的 <code>movie</code>，確認 <code>student</code> 的規則、技能、權限、紀錄都在。</p>
+<p>第 34 頁由講師用 <a href="evidence/DISCUSSION.md" rel="noreferrer" target="_blank">討論原文</a> 示範四行摘要，釐清可見片序、資料上限、已決和未決事項。聊天請求的 200 筆、模型提示的 60 筆都不限制匯出。學生不用再寫一輪摘要。</p></section><section id="ab"><h2>第 36 頁　講師用 Claude Code 示範</h2><p class="tip"><strong>講師示範 A、B 計畫比較。</strong> 先以同一題目開兩個獨立 Plan 對話，只改一句取用規則，保留兩次原答。比較規劃 API 的答案時，留意是否分得清收藏與可見清單。若模型要求讀取工作區外的目錄，跳過要求，依既有資料回答。學生不另開兩輪對話。</p>
+<p>實作前須確認<a href="匯出核准單.md" rel="noreferrer" target="_blank">匯出核准單</a>。這次實作改採瀏覽器下載 CSV，不新增後端 API。講師示範逐項審查，對照 Copilot 修補失敗與復原紀錄。開發時以核准單列明的範圍為準。</p>
 <details><summary>講師示範　固定題目與兩份規則</summary>
 <div class="copy"><pre>請只依本輪 AGENTS.md 規劃「匯出目前片單為 CSV」的 API，列出資料來源、修改位置與待確認事項。
 用假設的甲片、乙片說明驗證步驟與預期結果。資料不足請說明。只提計畫，不改檔、不執行。</pre><button type="button">複製</button></div>
-<p>固定題目後只貼當輪規則，詳見 <a href="提示範本.md" rel="noreferrer" target="_blank">講師示範範本</a>。</p></details></section><section id="live"><h2>第 37 頁　用 Ask 取得四段內容</h2><div id="p37" style="scroll-margin-top:7rem"></div><p class="tip"><strong>01:25–01:38，共 13 分鐘，含備份與排錯。</strong> 學生以 Copilot Free 的 Ask 為主。AI 提供片段，人決定是否採用。第 31 格、後端、測試和產生檔保持原樣。</p>
+<p>固定題目後只貼當輪規則，詳見 <a href="提示範本.md" rel="noreferrer" target="_blank">講師示範範本</a>。</p></details></section><section id="live"><h2>第 37 頁　用 Ask 取得四段內容</h2><div id="p37" style="scroll-margin-top:7rem"></div><p class="tip"><strong>建議 13 分鐘，含備份與排錯。</strong> 學生以 Copilot Free 的 Ask 為主。AI 提供片段，人決定是否採用。第 31 格、後端、測試和產生檔保持原樣。</p>
 <ol>
 <li>在 <code>ContextLab</code> 雙擊 <code>備份.cmd</code>，確認成功，記下本輪編號。保留 <code>movie</code> 外的「備份紀錄」。</li>
 <li>開啟 <a href="四格修改助手.html#askPrompt" rel="noreferrer" target="_blank">四格修改助手</a>，複製提問。回 <code>movie</code> 開新 Ask 對話，只附專案規則和 Notebook 05。不要把 JSON、整格原文、修補標記或額外外框貼回助手。</li>
@@ -177,28 +243,28 @@ section{scroll-margin-top:7rem}
 <li>預覽差異，確認只有核准內容，勾選後下載。顯示副檔名，將下載檔名還原為 <code>05_接成服務.ipynb</code>。關閉編輯器舊分頁。只替換 <code>workspace\ContextLab\movie\notebooks</code> 內同名檔，原目錄仍是六本。不要把編號檔或備份放進去。</li>
 </ol>
 <details open=""><summary>若遇到修補失敗或 JSON 格式錯誤</summary>
-<p>選用 Agent 的同學只可在本時段內試 2 分鐘，必須先備份。實測曾看見「套用修補檔已失敗」，工具顯示 <code>Expecting ',' delimiter</code>，錯誤位置曾在第 2511 行。行號可能不同，請勿照著行號刪字。</p>
+<p>選用 Agent 前必須先備份。建議在 13 分鐘練習內撥 2 分鐘試用。實測曾看見「套用修補檔已失敗」，工具顯示 <code>Expecting ',' delimiter</code>，錯誤位置曾在第 2511 行。行號可能不同，請勿照著行號刪字。</p>
 <ol>
 <li>拒絕工作區外的要求，立即停止 AI 編輯。若只有這一輪的 AI 變更，可以在 VS Code 按「復原所有編輯」，勿撤掉先前自己的修改。</li>
 <li>要取回已存備份時，先關閉 Notebook，避免舊分頁繼續寫入。雙擊 <code>復原.cmd</code>，依提示選本輪編號，確認路徑後才輸入 <code>YES</code>。工具會另存被替換的故障檔。</li>
 <li>若備份是未改過的起點且還沒重建，在 <code>movie</code> 執行下列核對。通過後切回 Ask。已經重建或備份含個人改動時，先看 <a href="備份與復原.md" rel="noreferrer" target="_blank">備份與復原</a>，不要強行換成原版。</li>
 </ol>
 <div class="copy"><pre>..\py.cmd ..\核對修改.py --start</pre><button type="button">複製</button></div>
-<p>無法復原、AI 額度用完或超時就標「未驗」，改看示範。保留現有檔案，勿拿參考頁當作自己的作品。</p></details></section><section id="verify"><h2>第 38～40 頁　重建與零筆驗收</h2><div id="p38" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第 38 頁 01:38–01:45 看講師示範，01:45–01:50 自己做 5 分鐘。</strong> 終端機二若還在 <code>ContextLab</code>，先切到 <code>movie</code>。已在 <code>movie</code> 就跳過切換。</p>
+<p>若無法復原、AI 額度用完或測試未完成，請標「未驗」，可參考示範。保留現有檔案，勿拿參考頁當作自己的作品。</p></details></section><section id="verify"><h2>第 38～40 頁　重建與零筆驗收</h2><div id="p38" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第 38 頁　建議練習 5 分鐘。</strong> 終端機二若還在 <code>ContextLab</code>，先切到 <code>movie</code>。已在 <code>movie</code> 就跳過切換。</p>
 <div class="copy"><pre>Set-Location -LiteralPath .\movie</pre><button type="button">複製</button></div>
 <p>每次只執行一行，失敗就停。依序核對來源範圍、重建、查產出、比對同步及執行測試。</p>
 <div class="copy"><pre>..\py.cmd ..\核對修改.py</pre><button type="button">複製</button></div><div class="copy"><pre>..\py.cmd build_modules.py</pre><button type="button">複製</button></div><div class="copy"><pre>..\py.cmd ..\核對修改.py --after</pre><button type="button">複製</button></div><div class="copy"><pre>..\py.cmd build_modules.py --check</pre><button type="button">複製</button></div><div class="copy"><pre>..\py.cmd -m unittest discover -s tests -v</pre><button type="button">複製</button></div>
 <p>預期只改指定四格，29 個產出檔不同步數為 0。記錄實際測試數與略過數。本次 42 項通過，仍要驗證下載及分享。若先前已經重建，先看 <a href="提示範本.md" rel="noreferrer" target="_blank">核對步驟與重測</a>。</p>
-<p class="tip"><strong>第 39 頁及第 40 頁前 3 分鐘由講師示範。</strong> 舊版曾在恢復電影後留下無資料提示。追到第 35 格檢查重新渲染是否主動清掉提示。請先看證據，未重現就無須套用補丁。</p>
-<div id="p40" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第 40 頁 02:13–02:17，共 4 分鐘。</strong> 回 <a href="http://127.0.0.1:8031/" rel="noreferrer" target="_blank">8031</a> 按 Ctrl + F5，重設搜尋、篩選和排序。搜尋「不存在」，按「匯出片單」，確認提示「目前沒有可匯出的電影」。按 Ctrl + J 看下載紀錄，應沒有新檔。回到網站清空搜尋，先不要再按匯出。三張卡恢復且提示自行消失才通過。</p></section><section id="test"><h2>第 41～42 頁　檢查實際下載的 CSV</h2><div id="p41" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第 41 頁 02:17–02:20，共 3 分鐘。</strong> 在 8031 清掉類型與排序，只收藏《雨天練習曲》，搜尋「星際」，按匯出。打開 <a href="檢查CSV.html" rel="noreferrer" target="_blank">檢查 CSV</a>，選「搜尋星際」情境，選取剛下載的 <code>movies.csv</code>。結果只能有《星際郵差》8.2，收藏仍是《雨天練習曲》。相同檔名可能附加流水號，依下載時間區分。先用原檔檢查，再考慮以試算表開啟。</p>
-<p class="tip"><strong>02:20–02:35 看講師講評與示範。</strong> 清空搜尋，只選「劇情」並保持類型選單展開。評分從不排按兩次到升冪，再按兩次到降冪。升冪先見《雨天練習曲》6.8，再見《午後的書店》7.6，降冪相反。保留劇情篩選再搜星際會沒有結果。特殊片名、缺評分及 201 筆是額外測資，不能從三張卡直接推論。詳細操作見 <a href="evidence/HANDOFF.md" rel="noreferrer" target="_blank">下載驗收</a>。</p></section><section id="integration"><h2>第 43 頁　整合分享與匯出</h2><div id="p43" style="scroll-margin-top:7rem"></div><p class="tip"><strong>02:35–02:40 看講師示範，02:40–02:55 整合個人作品，02:55–03:00 互驗。</strong> 學生共 20 分鐘。先看 <a href="整合驗收.html" rel="noreferrer" target="_blank">整合驗收工具</a>。確認模組二分享與本堂匯出已各自重建、測試並留下驗收結果。任何一份未完成就走下方參考版。</p>
+<p class="tip"><strong>第 39、40 頁　空片單提示殘留案例。</strong> 舊版曾在恢復電影後留下無資料提示。追到第 35 格檢查重新渲染是否主動清掉提示。請先看證據，未重現就無須套用補丁。</p>
+<div id="p40" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第 40 頁　建議 4 分鐘。</strong> 回 <a href="http://127.0.0.1:8031/" rel="noreferrer" target="_blank">8031</a> 按 Ctrl + F5，重設搜尋、篩選和排序。搜尋「不存在」，按「匯出片單」，確認提示「目前沒有可匯出的電影」。按 Ctrl + J 看下載紀錄，應沒有新檔。回到網站清空搜尋，先不要再按匯出。三張卡恢復且提示自行消失才通過。</p></section><section id="test"><h2>第 41～42 頁　檢查實際下載的 CSV</h2><div id="p41" style="scroll-margin-top:7rem"></div><p class="tip"><strong>第 41 頁　建議 3 分鐘。</strong> 在 8031 清掉類型與排序，只收藏《雨天練習曲》，搜尋「星際」，按匯出。打開 <a href="檢查CSV.html" rel="noreferrer" target="_blank">檢查 CSV</a>，選「搜尋星際」情境，選取剛下載的 <code>movies.csv</code>。結果只能有《星際郵差》8.2，收藏仍是《雨天練習曲》。相同檔名可能附加流水號，依下載時間區分。先用原檔檢查，再考慮以試算表開啟。</p>
+<p class="tip"><strong>排序與邊界測試範例。</strong> 清空搜尋，只選「劇情」並保持類型選單展開。評分從不排按兩次到升冪，再按兩次到降冪。升冪先見《雨天練習曲》6.8，再見《午後的書店》7.6，降冪相反。保留劇情篩選再搜星際會沒有結果。特殊片名、缺評分及 201 筆是額外測資，不能從三張卡直接推論。詳細操作見 <a href="evidence/HANDOFF.md" rel="noreferrer" target="_blank">下載驗收</a>。</p></section><section id="integration"><h2>第 43 頁　整合分享與匯出</h2><div id="p43" style="scroll-margin-top:7rem"></div><p class="tip"><strong>建議 20 分鐘，整合個人作品 15 分鐘、同學互驗 5 分鐘。</strong> 開啟<a href="整合驗收.html" rel="noreferrer" target="_blank">整合驗收工具</a>。確認模組二分享與模組三匯出已各自重建、測試並留下驗收結果。任何一份未完成就走下方參考版。</p>
 <p>在包含 <code>classroom.cmd</code> 的 <code>aisaclass</code> 根目錄另開 PowerShell。先預覽，確認兩份來源、檔案及修改位置沒有衝突。再執行第二行，核對後才輸入 <code>YES</code>，直接按 Enter 可取消。</p>
 <div class="copy"><pre>.\classroom.cmd merge --preview</pre><button type="button">複製</button></div><div class="copy"><pre>.\classroom.cmd merge</pre><button type="button">複製</button></div>
 <ol>
 <li>整合成功後到 <code>workspace\Final_Movie</code>，先雙擊 <code>check.cmd</code>，通過後再雙擊 <code>start.cmd</code>。打開 <a href="http://127.0.0.1:8040/" rel="noreferrer" target="_blank">個人整合站 8040</a>，重設舊搜尋及篩選，重新確認收藏。</li>
 <li>只收藏《雨天練習曲》，搜尋「星際」。點分享，把本次原文貼進 <a href="整合驗收.html" rel="noreferrer" target="_blank">整合驗收工具</a>，應只有《雨天練習曲》。關閉分享視窗後匯出，選取 8040 最新下載的檔案，CSV 應只含《星際郵差》8.2。</li>
 <li>搜尋「不存在」再點匯出，看見提示且沒有新增下載。分享仍應只有《雨天練習曲》。清空搜尋，三張卡恢復且不留提示。移除最後一部收藏後分享，應見「目前沒有待看電影」。關閉分享再匯出，檔案仍有三筆，順序和畫面相同。</li>
-<li>02:55 起讓另一位同學核對分享原文與 CSV，將紀錄複製到 <a href="student/SESSION.md" rel="noreferrer" target="_blank">SESSION.md</a>。沒有完成互驗就記「未驗」。保留 <code>student</code> 四份文件，交給講師時勿提交整份專案、備份或金鑰。</li>
+<li>請另一位同學核對分享原文與 CSV，將紀錄複製到 <a href="student/SESSION.md" rel="noreferrer" target="_blank">SESSION.md</a>。沒有完成互驗就記「未驗」。保留 <code>student</code> 四份文件，交給講師時勿提交整份專案、備份或金鑰。</li>
 </ol>
 <p class="tip"><strong>缺件或衝突時</strong>　保留兩份原作與第一則錯誤，勿用其中一份覆寫另一份。改用 <a href="整合驗收/電影網站.html" rel="noreferrer" target="_blank">離線參考版</a> 演練，選「離線參考」，本人整合留待驗證。詳見 <a href="整合驗收/驗收與交接.md" rel="noreferrer" target="_blank">驗收與交接</a>。已有不同版本的 <code>Final_Movie</code> 時，即使預覽通過，正式整合也會要求先保留舊成果。</p>
 <p class="tip"><strong>為什麼一定要開網站？</strong> 刻意只加註解的測試副本也能通過預覽、整合與既有 42 項測試，但畫面缺少兩顆按鈕。實際分享內容和下載檔才是本題要驗的結果。</p></section><section id="help"><h2>遇到問題時</h2><div class="scroll"><table>
@@ -231,7 +297,7 @@ section{scroll-margin-top:7rem}
 </tr>
 <tr>
 <td>檔案、排序或編碼錯誤</td>
-<td>確認最新下載與驗收情境、清空額外篩選、確認方向。課後把差異交給 Ask 只讀查證。若再修改，重新取得核准，依前面步驟重建和測試。</td>
+<td>確認最新下載與驗收情境、清空額外篩選、確認方向。可把差異交給 Ask 只讀查證。若再修改，重新取得核准，依前面步驟重建和測試。</td>
 </tr>
 <tr>
 <td>電腦尚無 Python 或無法安裝</td>
@@ -270,7 +336,7 @@ section{scroll-margin-top:7rem}
 <tr>
 <td>17、18、24</td>
 <td>本機電影快照與來源基準</td>
-<td><a href="evidence/TOOL_CASES.md" rel="noreferrer" target="_blank">排列查證步驟</a>，第 24 頁預測並查證三案，第 25 頁由講師講評四題。</td>
+<td><a href="evidence/TOOL_CASES.md" rel="noreferrer" target="_blank">排列查證步驟</a>。三案練習見第 24 頁，四題講評見第 25 頁。</td>
 </tr>
 <tr>
 <td>20</td>
@@ -294,11 +360,11 @@ section{scroll-margin-top:7rem}
 </tr>
 <tr>
 <td>31、34、42</td>
-<td>先看最後兩則，再查完整決策與四行摘要，最後由講師示範升降冪</td>
+<td>比較最後兩則與完整決策、核對四行摘要及升降冪排序</td>
 <td><a href="evidence/DISCUSSION.md" rel="noreferrer" target="_blank">討論紀錄</a>與<a href="evidence/PROJECT.md" rel="noreferrer" target="_blank">選片、排序依據</a>。第 36 頁另有<a href="匯出核准單.md" rel="noreferrer" target="_blank">本機核准單</a>。見<a href="evidence/HANDOFF.md" rel="noreferrer" target="_blank">第 42 頁交接</a>。</td>
 </tr>
 </tbody>
-</table></div></details></main><footer><div><a href="#top">回到頁首</a>　<a href="提示範本.md">提示範本</a>　<a href="START_HERE.md">兩堂課說明與排錯</a>　<a href="evidence/GUIDE.md">查證索引</a></div></footer>
+</table></div></details></main><footer><div><a href="#top">回到頁首</a>　<a href="提示範本.md">提示範本</a>　<a href="START_HERE.md">練習說明與排錯</a>　<a href="evidence/GUIDE.md">查證索引</a></div></footer>
 <script>
 if(/\/modules\/M03\//i.test(location.pathname))document.getElementById('source-warning').hidden=false;
 

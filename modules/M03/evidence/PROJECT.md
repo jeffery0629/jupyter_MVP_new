@@ -227,7 +227,7 @@ if session_id and session_id in _INTERACTION_IDS:
 system_instruction 來自 build_system_prompt() 整理的角色與片單。只有當本機已有對應的互動識別碼時，請求才帶有 previous_interaction_id。這裡沒有加入 ContextLab 的 MCP 工具，課堂的查詢程式獨立運作。
 
 
-第 20 頁從[問答紀錄](request.txt)核對同一部電影的首輪與續問。完整匿名化教學資料見 [request.json](request.json)，欄位解說見[上下文組裝](CONTEXT.md)。第 21 頁才轉入 [MCP 查詢](TOOL_CASES.md)。
+第 20 頁從[問答紀錄](request.txt)核對同一部電影的首輪與續問。完整匿名化教學資料見 [request.json](request.json)，欄位解說見[上下文組裝](CONTEXT.md)。[MCP 查詢](TOOL_CASES.md)的比較見第 21 頁。
 
 ## 第 42 頁　電影匯出的三項片序驗收
 
@@ -237,7 +237,7 @@ system_instruction 來自 build_system_prompt() 整理的角色與片單。只�
 |確認升冪|清空搜尋，只選劇情，評分由低到高|《雨天練習曲》6.8 分在前，《午後的書店》7.6 分在後。|
 |確認降冪|只把評分方向改成由高到低|兩部片仍在，順序與前一列對調。|
 
-比對起點為 Notebook 05 的第 31 格。比對點擊當下的 visibleMovies() 結果，並向下追查 applyFilters()。第 34 頁的需求還缺欄位、列數和空片單行為，先向決策者確認。第 36 頁收到[獨立核准單](../匯出核准單.md)後，只修改第 33、35 格和第 32、34 格的說明。查閱第 31 格即可。第 40 頁學生先驗零筆和恢復，第 42 頁講師示範兩個排序方向。課堂另補問下載失敗的處理。下一個模組改用工具事件，詳見[第 42 頁交接表](HANDOFF.md)。
+比對起點為 Notebook 05 的第 31 格。比對點擊當下的 visibleMovies() 結果，並向下追查 applyFilters()。第 34 頁的需求還缺欄位、列數和空片單行為，先向決策者確認。確認[獨立核准單](../匯出核准單.md)所列範圍後，只修改第 33、35 格和第 32、34 格的說明。查閱第 31 格即可。零筆與恢復的驗收見第 40 頁，兩個排序方向的示範見第 42 頁。課堂另補問下載失敗的處理。下一個模組改用工具事件，詳見[第 42 頁交接表](HANDOFF.md)。
 
 ## 從維護來源找到觸發點
 
@@ -249,4 +249,4 @@ system_instruction 來自 build_system_prompt() 整理的角色與片單。只�
 |32、33|說明及 `actions.js` 取值、序列化、下載|核准後編輯|
 |34、35|說明及 `render.js` 綁定操作|核准後編輯|
 
-手動核對 [Notebook 05](../movie/notebooks/05_接成服務.ipynb) 的 `%%writefile` 行。檔案內系統既有的開發環境文字僅作來源保存。本堂用 [啟動與操作指引](../START_HERE.md)。
+手動核對 [Notebook 05](../movie/notebooks/05_接成服務.ipynb) 的 `%%writefile` 行。檔案內系統既有的開發環境文字僅作來源保存。操作請查閱 [啟動與操作指引](../START_HERE.md)。

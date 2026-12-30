@@ -92,7 +92,7 @@ Git 尚不熟悉時，先把自己的 Notebook 複製到專案外的作業資料
 
 ```powershell
 # 已下載學生整合包時可略過。下方指令會建立新副本。
-git clone --branch aisaclass-v1.2.1 --depth 1 https://github.com/jeffery0629/jupyter_MVP_new.git aisaclass-v1.2.1
+git clone --branch aisaclass-v1.2.2 --depth 1 https://github.com/jeffery0629/jupyter_MVP_new.git aisaclass-v1.2.2
 ```
 
 不要為了讓 `git pull` 成功而丟棄尚未備份的練習。作業繳交前，先檢查儲存格與輸出沒有個人金鑰。

@@ -1,4 +1,4 @@
-"""AgentLab 第七堂。僅在人工完成審查後，由學員執行。"""
+"""AgentLab 驗收。僅在人工審查後執行。"""
 from pathlib import Path
 from datetime import datetime
 import argparse, json, os, re, subprocess, sys
@@ -45,7 +45,7 @@ def main():
         def record(msg):
             print(msg)
             print(msg,file=output,flush=True)
-        record("AgentLab 第 7 堂。"+("教學樣本重播，未執行 B。" if opt.replay else "A 為教學基準。B 為本次交件，另查委派方式。"))
+        record("AgentLab 驗收紀錄。"+("教學樣本重播，未執行 B。" if opt.replay else "A 為教學基準。B 為本次交件，另查委派方式。"))
         for d in folders:
             for i,cmd in enumerate([["audit.py","case.jsonl"],["-m","unittest"],["../grade.py"]]):
                 record(f"\n{d} > python "+' '.join(cmd))

@@ -58,7 +58,7 @@ nav a.optional{border-color:#dccdf0}
 </style>
 </head>
 <body>
-<header><div class="wrap"><b>模組四　／　第七堂　／　講師示範</b><h1>兩個代理都說完成，怎麼驗收？</h1><p>全程由講師操作。學生不用安裝 Git、登入帳號、執行指令或提交作業。</p></div></header>
+<header><div class="wrap"><b>模組四　／　講師示範</b><h1>兩個代理都說完成，怎麼驗收？</h1><p>全程由講師操作。學生不用安裝 Git、登入帳號、執行指令或提交作業。</p></div></header>
 <main class="wrap"><nav aria-label="示範與選讀"><strong>正式講義 25 頁</strong>
 <a href="#source"><b>04</b>取得講義版本</a>
 <a href="#demo"><b>13–25</b>從委派到驗收</a>
@@ -70,11 +70,11 @@ nav a.optional{border-color:#dccdf0}
 <a class="optional" href="#sec3">重現回報順序錯誤</a>
 <a class="optional" href="#sec4">常見狀況</a>
 </nav><article>
-<section id="source"><div class="marker"><b>第 4 頁　00:15–00:23</b>講師示範</div>
+<section id="source"><div class="marker"><b>第 4 頁　取得原始碼</b>講師示範</div>
 <h2>怎麼找到講義中的原始碼？</h2>
 <p>Claw Code 是這堂課閱讀的原始碼。講師用 Git 複製專案，再切換到講義指定的版本 <code>a81f5b14</code>。同一個檔案在其他版本可能已改寫或換行。</p>
 <ol class="flow">
-<li><b>1　複製專案</b><span>在獨立的資料夾中執行 <code>git clone</code>，保留前一堂的電影網站。</span></li>
+<li><b>1　複製專案</b><span>在獨立的資料夾中執行 <code>git clone</code>，保留原本的電影網站。</span></li>
 <li><b>2　核對版本</b><span>講師切換到指定的提交紀錄，核對 <code>HEAD</code> 顯示的前八碼。</span></li>
 <li><b>3　定位原始碼</b><span>用 VS Code 開啟 <code>claw-code</code>，在 <code>conversation.rs</code> 搜尋 <code>run_turn</code>，追蹤工具結果如何回到模型。全程只讀原始碼，不安裝或執行專案。</span></li>
 </ol>
@@ -89,15 +89,15 @@ git rev-parse --short=8 HEAD</pre></div>
 <div class="command"><div class="bar">在 VS Code 開啟目前的資料夾<button>複製</button></div><pre>code .</pre></div>
 <p>找不到 <code>code</code> 時，從 VS Code 選「檔案 → 開啟資料夾」，選取 <code>claw-code</code>。按 Ctrl+P 找 <code>rust/crates/runtime/src/conversation.rs</code>，再按 Ctrl+F 找 <code>run_turn</code>。</p></details></section>
 <section id="demo"><div class="marker"><b>第 13～25 頁</b>講師示範與講評</div><h2>從兩筆委派看到六案驗收</h2>
-<p>第六堂用收藏與搜尋結果驗收電影網站。這一堂換成獨立的 AgentLab，檢查工具請求是否收到回報。電影網站的兩份作品不用搬進來。</p>
+<p>電影網站用收藏與搜尋結果驗收。此處用獨立的 AgentLab，檢查工具請求是否收到回報。電影網站的兩份作品不用搬進來。</p>
 <ol class="flow">
 <li><b>13～18　分工</b><span>A 是既有的單一代理成果。B 由兩位子代理分別提出程式與測試，主代理收齊後才可寫入兩個檔案。</span></li>
 <li><b>19　委派證據</b><span>講師展示 Claude Code 紀錄，對照先前的 Copilot 畫面。兩個角色名稱不能證明實際委派，還需看到兩次工具呼叫及回覆。</span></li>
-<li><b>20　02:00–02:15</b><span>講師核對兩份交件 <code>audit.py</code>、<code>test_audit.py</code>，確認變更範圍。人工分工、教學重播與工具委派分別記錄。</span></li>
-<li><b>21　02:15–02:30</b><span>講師先檢查完整性與程式內容，再保存首版、驗收六案。<code>r2</code> 有錯誤回報，<code>r3</code> 沒有回報。</span></li>
+<li><b>20　交件檢查</b><span>講師核對兩份交件 <code>audit.py</code>、<code>test_audit.py</code>，確認變更範圍。人工分工、教學重播與工具委派分別記錄。</span></li>
+<li><b>21　六案驗收</b><span>講師先檢查完整性與程式內容，再保存首版、驗收六案。<code>r2</code> 有錯誤回報，<code>r3</code> 沒有回報。</span></li>
 <li><b>22～25　交付</b><span>看講師將回報順序顛倒，找出以位置配對的錯誤，再依 ID 配對重測。六案通過只支持本輪結果，委派與長期穩定性還需要各自的證據。</span></li>
 </ol>
-<aside class="done">正式授課到此結束。下方保留講師示範步驟供課後選讀，不計成績。41 頁補充版的頁碼與時段只供參考。</aside>
+<aside class="done">下列操作供自願複習，不計成績。41 頁選讀版與 25 頁正式版的頁碼不同。</aside>
 </section>
 <section id="sec0"><div class="marker"><b>課後自選　對照第 13 頁</b></div><h2>在獨立副本開啟 AgentLab</h2>
 <p>重現這段示範只需原有的課程環境，不用下載 Claw Code。在 <code>aisaclass</code> 根目錄執行 <code>.\classroom.cmd 4</code>。進入 <code>workspace\AgentLab</code>，在檔案總管網址列輸入 <code>powershell</code>，按 Enter。保留這個視窗執行驗收指令。</p>
@@ -140,7 +140,7 @@ Set-Location ..</pre></div>
 <p><b>Python 找不到或版本不符</b>　在 <code>workspace\AgentLab</code> 執行 <code>.\py.cmd --version</code>，應為 3.12。若有錯誤，回到 <code>aisaclass</code> 執行 <code>.\ready.cmd</code> 檢查共用環境。</p>
 <p><b>初始檔案不符</b>　請確認目前是 <code>workspace\AgentLab</code>。若 B 已有自己的交件，保留它，先依第 21 頁檢查完整性並人工審查。若 A 缺檔或有未知變更，先與講師確認來源。</p>
 <p><b>首版已保存</b>　不要覆蓋。若原首版檢查通過且檔案完全未變，審查後可直接執行 <code>.\py.cmd verify.py</code>。若首版有待查項目或檔案已變更，保留舊資料與報告，改用<a href="#replay">離線重播</a>。</p>
-<p><b>報告沒有通過</b>　先查 results 內最新檔，註明失敗案號、實際和預期結果。沒有測試或未執行都要記「待查」。</p></section><footer>第七堂共 180 分鐘。講解與示範 160 分鐘，另有兩次 10 分鐘休息。學生操作 0 分鐘，沒有課堂或課後作業。</footer></article></main><script>
+<p><b>報告沒有通過</b>　先查 results 內最新檔，註明失敗案號、實際和預期結果。沒有測試或未執行都要記「待查」。</p></section><footer>模組四共 180 分鐘。講解與示範 160 分鐘，另有兩次 10 分鐘休息。學生操作 0 分鐘，沒有課堂或課後作業。</footer></article></main><script>
 const $=id=>document.getElementById(id);
 document.querySelectorAll('.bar button').forEach(button=>button.addEventListener('click',async()=>{
 const pre=button.closest('.command').querySelector('pre');

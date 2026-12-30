@@ -1,6 +1,6 @@
 # PowerShell 入門
 
-第 1 堂放映第 8 頁只看講師示範，課後可自行試做。這三行只查詢本機狀態。若學校電腦限制終端機，先看講師操作，繼續用 ready.cmd。
+參考講義第 8 頁的資料夾示意圖。這三行只查詢本機狀態。若學校電腦限制終端機，可用 ready.cmd 檢查環境。
 
 1. 在檔案總管開啟 `aisaclass\workspace\MovieLab`。確認看得到 `start.cmd` 及 `movie` 子資料夾。若目前在 movie，按 Alt + ↑ 上一層。
 2. 點上方網址列，輸入 powershell，按 Enter。在新視窗逐行輸入下方指令。

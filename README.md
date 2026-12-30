@@ -1,6 +1,6 @@
-# AI 軟體工程實作課程｜Windows 學生版 v1.2.1
+# AI 軟體工程實作課程｜Windows 學生版 v1.2.2
 
-## [下載四個模組的學生整合包（ZIP）](https://github.com/jeffery0629/jupyter_MVP_new/releases/download/aisaclass-v1.2.1/aisaclass-student-windows-M01-48.zip)
+## [下載四個模組的學生整合包（ZIP）](https://github.com/jeffery0629/jupyter_MVP_new/releases/download/aisaclass-v1.2.2/aisaclass-student-windows-M01-48.zip)
 
 只要下載這一個檔案。內含 4 份正式講義、七堂課課表、課前準備通知、課後選讀與課程程式。檔名中的 `M01-48` 對應第一堂安裝圖解，整包可用到第七堂。
 
@@ -23,27 +23,27 @@
 
 遇到問題請在課前保留第一則錯誤與步驟，向講師求助。請勿傳送密碼、驗證碼、金鑰或私人資料。未就緒者同桌輪流操作已備妥的電腦，各自保管帳號與成果，記錄實際來源，課後再補。休息時間不加練習。
 
-## 第一、二堂的操作與驗收
+## 模組一的操作與驗收
 
-每堂講解與示範 112 分鐘、學生實作 48 分鐘、休息 20 分鐘。第 2 至 5 頁保留講師安裝圖解與示範。第 5 頁說明如何核對環境狀態。學生用 VS Code 與 GitHub Copilot Free，講師用 Claude Code。開檔、等候 AI、填表及排錯均計入操作時間。其他時間看示範或口頭判讀。離開前記得儲存進度。
+建議每堂講解與示範 112 分鐘、學生實作 48 分鐘、休息 20 分鐘。第 2 至 5 頁保留講師安裝圖解與示範。第 5 頁說明如何核對環境狀態。學生用 VS Code 與 GitHub Copilot Free，講師用 Claude Code。開檔、等候 AI、填表及排錯均計入操作時間。其他時間看示範或口頭判讀。離開前記得儲存進度。
 
-- 第一堂第 6 頁從根目錄開啟 `classroom.cmd`，按 1、Enter 建立或沿用 `workspace\MovieLab`。儲存舊工作後重開選單，按 V、Enter、1、Enter。在 `movie` 找到 `server/static/render.js`，再到 Copilot 選 Ask 送出「請只回答 OK」。
+- 第 6 頁說明如何從根目錄開啟 `classroom.cmd`，按 1、Enter 建立或沿用 `workspace\MovieLab`。儲存舊工作後重開選單，按 V、Enter、1、Enter。在 `movie` 找到 `server/static/render.js`，再到 Copilot 選 Ask 送出「請只回答 OK」。
 - 第 9 頁到 `workspace\MovieLab` 雙擊 `start.cmd`，看到 8008 三張電影卡。AI 未連線仍可開站，先手動查證並如實記錄。第 18 頁保存 SDLC 需求與驗收答案，第 29 頁保存 3/10 的進度 JSON。
-- 第二堂第 30 頁載入這份 JSON、核對 3/10，並從根目錄 `classroom.cmd` 選 5 開啟兩本練習。第 58 頁用第 18 頁的答案完成交接，確認 10/10，下載 MD 和 JSON。
+- 第 30 頁介紹如何載入 JSON、核對已存進度（參考進度 3/10），並從根目錄 `classroom.cmd` 選 5 開啟兩本練習。第 58 頁用第 18 頁的答案完成交接，確認 10/10，下載 MD 和 JSON。
 - 原有工作副本的操作頁不會自動更新。請保留完整個人工作區，依[新版 M01 導覽](modules/M01/第一次使用.html)查閱各頁的操作方式。在自己的 `workspace` 動手，根目錄的六本原稿及 `modules` 範本保持原樣。每次切換專案前先存檔。
 
-[課前準備通知 PDF](學生講義/課前準備通知.pdf)　[七堂課參考時段與學生講義](00_學生從這裡開始.html#lab)
+[課前準備通知 PDF](學生講義/課前準備通知.pdf)　[講義與練習指南](00_學生從這裡開始.html#lab)
 
-## 每堂課從這裡開始
+## 模組與練習區對照
 
-| 堂次 | 選項與練習區 | 操作與成果 |
+| 參考堂次 | 選項與練習區 | 操作與成果 |
 |---|---|---|
-| 1、2 | 1　workspace/MovieLab | 兩堂學生操作各 48 分鐘。第一堂讀電影網站與 SDLC、MVC，第二堂練習 JupyterLab 除錯、單行修改、測試與還原。 |
-| 3、4 | 2　workspace/PromptLab | 自寫兩輪提示，核准後在 movie 完成分享。第 39 頁看示範，第 40 頁切到 workspace/Todo。Todo 共 75 分鐘，含講師 45 分鐘、學生 30 分鐘。兩堂學生操作各 48 分鐘，合計 96 分鐘。 |
+| 1、2 | 1　workspace/MovieLab | 兩堂學生操作各 48 分鐘。讀電影網站與 SDLC、MVC，練習 JupyterLab 除錯、單行修改、測試與還原。 |
+| 3、4 | 2　workspace/PromptLab | 自寫兩輪提示，核准後在 movie 完成分享。Todo 使用獨立的 workspace/Todo（第 39～46 頁）。Todo 共 75 分鐘，含講師 45 分鐘、學生 30 分鐘。兩堂學生操作各 48 分鐘，合計 96 分鐘。 |
 | 5、6 | 3　workspace/ContextLab | 兩堂各操作 48 分鐘。學生用 Copilot Free 的 Ask 查證和取得片段，講師以 Claude Code 示範。第 37 頁先執行 `備份.cmd`，用 `四格修改助手.html` 開發匯出。第 38 頁核對與重建，第 40、41 頁驗零筆和搜尋 CSV，第 43 頁整合。 |
 | 7 | 全程講師示範 | 講解與示範 160 分鐘、休息 20 分鐘。學生不用操作、安裝 Git、登入或交件。 |
 
-第七堂用 [25 頁正式講義](學生講義/M04_代理系統設計.pdf)。第 4 頁由講師複製 Claw Code 並核對版本 `a81f5b14`，第 13 頁起以獨立的 AgentLab 對照兩種分工。第 20、21 頁依序示範交件與驗收，第 22 頁重現並修正配對錯誤。第六堂的電影專案保持原樣。
+第七堂用 [25 頁正式講義](學生講義/M04_代理系統設計.pdf)。第 4 頁由講師複製 Claw Code 並核對版本 `a81f5b14`，第 13 頁起以獨立的 AgentLab 對照兩種分工。第 20、21 頁示範交件與驗收，第 22 頁重現並修正配對錯誤。原有的電影專案保持原樣。
 
 [示範導覽](modules/M04/第一次使用.html)　[直接瀏覽講義對應的原始碼](https://github.com/ultraworkers/claw-code/blob/a81f5b14b64e9a94a1e86cb1ebdc49bb59e7063f/rust/crates/runtime/src/conversation.rs#L576)　[課後選讀 41 頁](學生講義/課後補充_代理系統設計41頁.pdf)
 
@@ -56,7 +56,7 @@
 - 每個模組只在自己的 `workspace` 副本工作。再選同一模組會沿用作業。請勿直接修改根目錄的六本原稿或 `modules` 範本。
 - 分享與匯出都改各自的 `movie/notebooks/05_接成服務.ipynb` 來源格。把 `server/static` 當成建置產物，單改它會在重建時被覆蓋。
 - 依各模組操作頁檢查範圍，人工審閱後重建，再按各自的 `check.cmd`。在 movie 內可用 `..\py.cmd build_modules.py` 重建，`..\py.cmd build_modules.py --check` 只核對。從練習區呼叫 Python 請使用 `.\py.cmd`。
-- 第六堂回到課程根目錄，在 PowerShell 執行以下兩行。預覽差異，審查後再輸入 YES。
+- 整合時回到課程根目錄，在 PowerShell 執行以下兩行。預覽差異，審查後再輸入 YES。
 
 ```powershell
 .\classroom.cmd merge --preview
@@ -79,5 +79,5 @@
 取得同一版原始碼與講義時，可在空的上層目錄執行下列命令。已有 ZIP 的學生無須再次下載。
 
 ```powershell
-git clone --branch aisaclass-v1.2.1 --depth 1 https://github.com/jeffery0629/jupyter_MVP_new.git aisaclass
+git clone --branch aisaclass-v1.2.2 --depth 1 https://github.com/jeffery0629/jupyter_MVP_new.git aisaclass
 ```

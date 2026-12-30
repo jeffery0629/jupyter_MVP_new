@@ -52,15 +52,15 @@ footer{padding-top:18px}
 <header id="top"><div>
 <p>AI 系統架構設計　／　七堂課，共 21 小時</p>
 <h1>打開講義，開始使用 aisaclass</h1>
-<nav aria-label="快速導覽"><a href="#first">課前安裝</a><a href="#lab">講義與時段</a><a href="#merge">第六堂整合</a><a href="#test">作品驗收</a><a href="./學生講義/21小時_七堂課_學生課程表.pdf">學生課程表 PDF</a></nav>
+<nav aria-label="快速導覽"><a href="#first">課前安裝</a><a href="#lab">講義與練習</a><a href="#merge">整合作品</a><a href="#test">作品驗收</a><a href="./學生講義/21小時_七堂課_學生課程表.pdf">學生課程表 PDF</a></nav>
 </div></header>
 <main>
 <section id="first">
 <h2>1　第一至六堂的課前準備</h2>
-<p>學生整合包 v1.2.1 的 <code>aisaclass-student-windows-M01-48.zip</code> 內含四個模組的程式、講義和七堂課課表。只下載一次，不必安裝 Git。請使用能安裝軟體的 Windows 64 位元電腦。用上課的那台電腦連上網路，備妥自己的 GitHub 帳號。</p>
+<p>學生整合包 v1.2.2 的 <code>aisaclass-student-windows-M01-48.zip</code> 內含四個模組的程式、講義和七堂課課表。只下載一次，不必安裝 Git。請使用能安裝軟體的 Windows 64 位元電腦。用上課的那台電腦連上網路，備妥自己的 GitHub 帳號。</p>
 <a class="cta" href="./第一次使用.html">開啟環境安裝圖解</a>
 <a class="cta flat" href="./學生講義/課前準備通知.pdf">課前準備通知 PDF</a>
-<a class="cta flat" href="#lab">四個模組的講義與參考時段</a>
+<a class="cta flat" href="#lab">四個模組的講義與練習</a>
 <h3>第一次使用，照順序檢查</h3>
 <ol>
 <li>先對 ZIP 按右鍵，選「全部解壓縮」。打開解壓後的 <code>aisaclass</code>，確認 <code>ready.cmd</code>、<code>setup.cmd</code> 和 <code>classroom.cmd</code> 在同一層。建議放在 <code>C:\AI\aisaclass</code>。已解壓可直接往下。</li>
@@ -68,18 +68,18 @@ footer{padding-top:18px}
 <li>Python 通過後，若提示安裝共用環境，雙擊一次 <code>setup.cmd</code>，對照<a href="modules/M01/第一次使用.html#jupyter">第 4 頁安裝畫面</a>。等待時保留這個視窗，先照<a href="modules/M01/第一次使用.html#vscode">第 5 頁圖解安裝 VS Code，登入 GitHub</a>。選「Continue with GitHub」，在瀏覽器完成授權後切回 VS Code。</li>
 <li>等安裝完成，回到同一個 <code>aisaclass</code> 再雙擊 <code>ready.cmd</code>。已就緒就不用重裝。確認 Python 3.12（64 位元）、8008 可用，以及「課堂 JupyterLab 與核心已就緒」。</li>
 </ol>
-<p class="hint"><strong>準備完成</strong>　若檢查通過，且 VS Code 已登入自己的 GitHub，請先停在這裡。第 6 頁才建立 MovieLab 並測試 Copilot。看到 Python 和核心就緒，尚未代表 AI 已連線。</p>
+<p class="hint"><strong>準備完成</strong>　若檢查通過，且 VS Code 已登入自己的 GitHub，即完成環境準備。建立 MovieLab 及測試 Copilot 的圖解見模組一第 6 頁。看到 Python 和核心就緒，尚未代表 AI 已連線。</p>
 <details><summary>無法安裝、看不到 .cmd，或卡在帳號登入？</summary>
 <p>在檔案總管選「檢視 → 顯示 → 副檔名」，確認目前所在的資料夾已解壓縮。若沒有安裝權限、收不到驗證信或畫面停在錯誤訊息，請先查看<a href="modules/M01/第一次使用.html#help">排除方式</a>，在課前把步驟和第一則錯誤告訴老師，不要傳送密碼、金鑰或驗證碼。</p>
 <p>到課時若仍未就緒，與同桌輪流使用已備妥的電腦，不共用帳號。AI 未連線可以先做人工查證，記下實際來源、待補項目，課後再補。下方 127.0.0.1 網址需先在自己的電腦啟動對應網站才會開啟。</p></details>
 <details><summary>已經有上次使用的 workspace？</summary>
-<p>請保留完整舊資料夾，新版解壓至另一個空白位置。原副本的操作頁不會自動更新。模組一的時段請看本頁或<a href="modules/M01/第一次使用.html">新版 M01 導覽</a>。請在自己的副本操作，勿直接編輯 modules。</p>
+<p>請保留完整舊資料夾，新版解壓至另一個空白位置。原副本的操作頁不會自動更新。模組一的操作步驟可查閱本頁或<a href="modules/M01/第一次使用.html">新版 M01 導覽</a>。請在自己的副本操作，勿直接編輯 modules。</p>
 <p>若沿用上期作品，先請講師確認同一份課程資料夾下有自己的 PromptLab 及新版 ContextLab。請先備份兩份作品，再看<a href="#merge">整合步驟</a>。</p></details>
 </section>
 <section id="lab">
-<h2>2　各堂講義與上課方式</h2>
-<p class="hint"><strong>課程表和練習分鐘數供參考，實際進度依講師現場安排。</strong>第七堂由講師示範，學生無須操作。</p>
-<p>第一至六堂需要練習時，到課程根目錄雙擊 <code>classroom.cmd</code>，輸入模組編號並按 Enter。第一次會建立個人副本，再次選同一模組會沿用進度。請在 <code>workspace</code> 練習，保留根目錄的六本筆記與 <code>modules</code> 範本。</p>
+<h2>2　各模組的講義與練習</h2>
+<p class="hint"><strong>課程表和練習分鐘數供參考，實際進度依講師現場安排。</strong>模組四由講師示範，學生無須操作。</p>
+<p>要建立練習副本時，到課程根目錄雙擊 <code>classroom.cmd</code>，輸入模組編號並按 Enter。第一次會建立個人副本，再次選同一模組會沿用進度。請在 <code>workspace</code> 練習，保留根目錄的六本筆記與 <code>modules</code> 範本。</p>
 <div id="tabs" role="tablist" aria-label="選擇模組">
 <button id="t1" style="--theme:var(--b)" role="tab" aria-selected="true" aria-controls="m1">模組一　讀懂專案</button>
 <button id="t2" style="--theme:var(--g)" role="tab" aria-selected="false" aria-controls="m2" tabindex="-1">模組二　分享與 Todo</button>
@@ -87,72 +87,72 @@ footer{padding-top:18px}
 <button id="t4" style="--theme:var(--o)" role="tab" aria-selected="false" aria-controls="m4" tabindex="-1">模組四　講師示範</button>
 </div>
 <div id="m1" role="tabpanel" aria-labelledby="t1" tabindex="0" style="--theme:var(--b)">
-<h3>第一、二堂　／　MovieLab</h3>
+<h3>選 1，開啟 MovieLab</h3>
 <p><a class="cta flat" href="./學生講義/M01_AI與軟體工程.pdf" target="_blank" rel="noopener">開啟學生講義 PDF（58 頁）</a><a class="cta flat" href="modules/M01/第一次使用.html">新版圖解與逐頁導覽</a></p>
-<p>第一堂第 1 至 29 頁，第二堂第 30 至 58 頁。每堂預計講解與示範 112 分鐘、實作 48 分鐘、休息 20 分鐘。</p>
-<p class="hint">講師示範 Claude Code，學生用 VS Code 搭配 GitHub Copilot Free。以下為參考時段，包含開檔、等 AI、填表與排錯。離開前請先儲存進度。</p>
-<h3>第一堂　讀懂電影網站與分享需求</h3>
+<p>下列頁碼方便對照 58 頁講義。每堂預計講解與示範 112 分鐘、實作 48 分鐘、休息 20 分鐘。</p>
+<p class="hint">講師示範 Claude Code，學生用 VS Code 搭配 GitHub Copilot Free。建議練習時間包含開檔、等 AI、填表與排錯。離開前請先儲存進度。</p>
+<h3>讀懂電影網站與分享需求</h3>
 <ol class="m01agenda">
-<li><b>第 5 頁　00:44–00:50　6 分鐘</b><div>在 <code>aisaclass</code> 雙擊 <code>ready.cmd</code>，核對 Python、核心、8008，再看 VS Code 登入狀態。卡住先記下錯誤，課後補裝。</div></li>
-<li><b>第 6 頁　01:02–01:10　8 分鐘</b><div>雙擊 <code>classroom.cmd</code> 選 1。找到 <code>workspace\MovieLab</code> 的「第一次使用.html」和「課堂紀錄.html」。存好工作，重開選單按 V、Enter、1、Enter。照<a href="modules/M01/第一次使用.html#project">開專案圖解</a>找到 <code>movie</code> 的 <code>server/static/render.js</code>，Copilot 選 Ask，輸入「請只回答 OK」。</div></li>
-<li><b>第 9 頁　01:24–01:28　4 分鐘</b><div>照<a href="modules/M01/第一次使用.html#shell">資料夾圖解</a>回 <code>MovieLab</code> 雙擊 <code>start.cmd</code>。保留啟動視窗，確認<a href="http://127.0.0.1:8008/" target="_blank" rel="noopener">電影網站</a>有三張電影卡。搜尋「雨天」，找「加入待看清單」。</div></li>
-<li><b>第 10 頁　01:28–01:33　5 分鐘</b><div>附上 <code>render.js</code> 詢問 Ask，在程式核對 <code>buildMovieItem</code> 與按鈕。可另存回答。</div></li>
-<li><b>第 18 頁　02:04–02:14　10 分鐘</b><div>在 SDLC 七階段練習單寫出分享需求與驗收條件，分配 MVC 角色，跟同桌互查。保存答案，第 58 頁會用到。</div></li>
-<li><b>第 21 頁　02:20–02:25　5 分鐘</b><div>清空待看並重整，先加入待看再點片名，填紀錄 20，保留這個分頁。</div></li>
-<li><b>第 23 頁　02:28–02:29　1 分鐘</b><div>在原分頁按 F5，讀出待看、最近瀏覽的數字。</div></li>
-<li><b>第 26 頁　02:41–02:44　3 分鐘</b><div>在 VS Code 用「檔案 → 開啟資料夾」切到 <code>workspace\MovieLab\meeting</code>，用 Ask 讀會議通知，填紀錄 08。</div></li>
-<li><b>第 29 頁　02:53–02:59　6 分鐘</b><div>在 <code>MovieLab</code> 雙擊 <code>test-change.cmd</code>，核對 2/3，填紀錄 10。進度 3/10 時下載 JSON，留到第二堂。</div></li>
+<li><b>第 5 頁　6 分鐘</b><div>在 <code>aisaclass</code> 雙擊 <code>ready.cmd</code>，核對 Python、核心、8008，再看 VS Code 登入狀態。卡住先記下錯誤，課後補裝。</div></li>
+<li><b>第 6 頁　8 分鐘</b><div>雙擊 <code>classroom.cmd</code> 選 1。找到 <code>workspace\MovieLab</code> 的「第一次使用.html」和「課堂紀錄.html」。存好工作，重開選單按 V、Enter、1、Enter。照<a href="modules/M01/第一次使用.html#project">開專案圖解</a>找到 <code>movie</code> 的 <code>server/static/render.js</code>，Copilot 選 Ask，輸入「請只回答 OK」。</div></li>
+<li><b>第 9 頁　4 分鐘</b><div>照<a href="modules/M01/第一次使用.html#shell">資料夾圖解</a>回 <code>MovieLab</code> 雙擊 <code>start.cmd</code>。保留啟動視窗，確認<a href="http://127.0.0.1:8008/" target="_blank" rel="noopener">電影網站</a>有三張電影卡。搜尋「雨天」，找「加入待看清單」。</div></li>
+<li><b>第 10 頁　5 分鐘</b><div>附上 <code>render.js</code> 詢問 Ask，在程式核對 <code>buildMovieItem</code> 與按鈕。可另存回答。</div></li>
+<li><b>第 18 頁　10 分鐘</b><div>在 SDLC 七階段練習單寫出分享需求與驗收條件，分配 MVC 角色，跟同桌互查。保存答案，供交接時核對。</div></li>
+<li><b>第 21 頁　5 分鐘</b><div>清空待看並重整，先加入待看再點片名，填紀錄 20，保留這個分頁。</div></li>
+<li><b>第 23 頁　1 分鐘</b><div>在原分頁按 F5，讀出待看、最近瀏覽的數字。</div></li>
+<li><b>第 26 頁　3 分鐘</b><div>在 VS Code 用「檔案 → 開啟資料夾」切到 <code>workspace\MovieLab\meeting</code>，用 Ask 讀會議通知，填紀錄 08。</div></li>
+<li><b>第 29 頁　6 分鐘</b><div>在 <code>MovieLab</code> 雙擊 <code>test-change.cmd</code>，核對 2/3，填紀錄 10。參考進度為 3/10。下載 JSON 可保留目前進度。</div></li>
 </ol>
-<h3>第二堂　AI 除錯、修改與驗證</h3>
+<h3>AI 除錯、修改與驗證</h3>
 <ol class="m01agenda">
-<li><b>第 30 頁　00:06–00:12　6 分鐘</b><div>開原副本的「課堂紀錄.html」載入 JSON，核對 3/10。從根目錄 <code>classroom.cmd</code> 選 5 開啟 JupyterLab，找到「第一次驗證」。</div></li>
-<li><b>第 32 頁　00:19–00:23　4 分鐘</b><div>依序執行第一本筆記，核對 30 與 31 的結果，填紀錄 12。</div></li>
-<li><b>第 34 頁　00:30–00:37　7 分鐘</b><div>在第二本筆記重現 NameError，把錯誤末行和順序交給 Copilot Ask，再依序重跑第 2、3 格，口頭核對。</div></li>
-<li><b>第 35 頁　00:37–00:42　5 分鐘</b><div>把門檻依序改為 8.0、6.8，填紀錄 14。確認 5/10 並保存筆記。</div></li>
-<li><b>第 43 頁　01:23–01:26　3 分鐘</b><div>保存進度，在另一個分頁載入並核對 5/10。回到原分頁填紀錄 25。</div></li>
-<li><b>第 50 頁　02:09–02:18　9 分鐘</b><div>切回 <code>meeting</code>，用 Copilot 行內編輯只改 <code>duration.py</code> 第 2 行。核對修改、儲存，測試 3/3，填紀錄 31，保留結果。</div></li>
-<li><b>第 52 頁　02:23–02:29　6 分鐘</b><div>保留剛才 3/3 的證據，再復原副本，重測確認 2/3。填紀錄 32 並保存 8/10 的進度。</div></li>
-<li><b>第 55 頁　02:39–02:41　2 分鐘</b><div>自行判斷兩輪，寫入紀錄 34，核對 9/10。額外的 Ask 比對留到課後。</div></li>
-<li><b>第 58 頁　02:54–03:00　6 分鐘</b><div>對照第 18 頁答案與「交接.md」，完成紀錄 36。確認 10/10，下載 MD、JSON，存檔並關閉自己的練習服務。</div></li>
+<li><b>第 30 頁　6 分鐘</b><div>開原副本的「課堂紀錄.html」載入自己的 JSON，核對已填內容（參考進度 3/10）。從根目錄 <code>classroom.cmd</code> 選 5 開啟 JupyterLab，找到「第一次驗證」。</div></li>
+<li><b>第 32 頁　4 分鐘</b><div>依序執行第一本筆記，核對 30 與 31 的結果，填紀錄 12。</div></li>
+<li><b>第 34 頁　7 分鐘</b><div>在第二本筆記重現 NameError，把錯誤末行和順序交給 Copilot Ask，再依序重跑第 2、3 格，口頭核對。</div></li>
+<li><b>第 35 頁　5 分鐘</b><div>把門檻依序改為 8.0、6.8，填紀錄 14。保存筆記（參考進度 5/10）。</div></li>
+<li><b>第 43 頁　3 分鐘</b><div>保存進度，在另一個分頁載入並核對原有內容。回到原分頁填紀錄 25。</div></li>
+<li><b>第 50 頁　9 分鐘</b><div>切回 <code>meeting</code>，用 Copilot 行內編輯只改 <code>duration.py</code> 第 2 行。核對修改、儲存，測試 3/3，填紀錄 31，保留結果。</div></li>
+<li><b>第 52 頁　6 分鐘</b><div>保留剛才 3/3 的證據，再復原副本，重測確認 2/3。填紀錄 32 並備份進度（參考 8/10）。</div></li>
+<li><b>第 55 頁　2 分鐘</b><div>自行判斷兩輪，寫入紀錄 34，參考進度為 9/10。可用 Ask 比對結果。</div></li>
+<li><b>第 58 頁　6 分鐘</b><div>對照第 18 頁答案與「交接.md」，完成紀錄 36。確認 10/10，下載 MD、JSON，存檔並關閉自己的練習服務。</div></li>
 </ol>
 </div>
 <div id="m2" role="tabpanel" aria-labelledby="t2" tabindex="0" style="--theme:var(--g)" hidden>
-<h3>第 3、4 堂　／　選 2，開啟 PromptLab</h3>
+<h3>選 2，開啟 PromptLab</h3>
 <p><a class="cta flat" href="./學生講義/M02_提示設計.pdf" target="_blank" rel="noopener">開啟學生講義 PDF（46 頁）</a></p>
-<p>第三、四堂各有 48 分鐘學生操作，兩堂共 96 分鐘。老師用 Claude Code 示範。學生用 VS Code 和 Copilot Free 實作。下表列出各堂的參考時段。等回覆、核對和存檔都算入操作時間。</p>
-<h3>第三堂　自由提問與查證</h3>
+<p>建議每堂練習 48 分鐘，兩堂共 96 分鐘。老師用 Claude Code 示範。學生用 VS Code 和 Copilot Free 實作。頁碼對照模組二講義，分鐘數為建議練習時間。等回覆、核對和存檔都算入操作時間。</p>
+<h3>自由提問與查證</h3>
 <ol>
-<li><b>第 5 頁　00:10–00:14</b>　在 <code>classroom.cmd</code> 選 2，開啟 <code>workspace\PromptLab\第一次使用.html</code>，連線、自寫會議提示，保留第一稿。</li>
-<li><b>第 13 頁　00:39–00:50</b>　用相同的排課資料，另開對話，改一句再問，保留兩次回答。</li>
-<li><b>第 17 頁　01:17–01:25</b>　在 PromptLab 雙擊 <code>start.cmd</code>，檢查<a href="http://127.0.0.1:8010/" target="_blank" rel="noopener">分享練習網站 8010</a>。重開選單按 V、Enter，再按 2、Enter。確認 VS Code 開啟 <code>workspace\PromptLab\movie</code>。</li>
-<li><b>第 20 頁　01:35–01:45</b>　只用 Ask 讀檔。查 Notebook 05，核對三個修改位置。</li>
-<li><b>第 23 頁　02:15–02:20</b>　跟同桌確認分享規格第 5 至 7 欄，核對預期的輸出。</li>
-<li><b>第 25 頁　02:25–02:35</b>　比較兩輪計畫，記下允許的範圍。把原始 Notebook 05 備份到 movie 外，在開站終端機按 Ctrl+C 停站。</li>
+<li><b>第 5 頁　4 分鐘</b>　在 <code>classroom.cmd</code> 選 2，開啟 <code>workspace\PromptLab\第一次使用.html</code>，連線、自寫會議提示，保留第一稿。</li>
+<li><b>第 13 頁　11 分鐘</b>　用相同的排課資料，另開對話，改一句再問，保留兩次回答。</li>
+<li><b>第 17 頁　8 分鐘</b>　在 PromptLab 雙擊 <code>start.cmd</code>，檢查<a href="http://127.0.0.1:8010/" target="_blank" rel="noopener">分享練習網站 8010</a>。重開選單按 V、Enter，再按 2、Enter。確認 VS Code 開啟 <code>workspace\PromptLab\movie</code>。</li>
+<li><b>第 20 頁　10 分鐘</b>　只用 Ask 讀檔。查 Notebook 05，核對三個修改位置。</li>
+<li><b>第 23 頁　5 分鐘</b>　跟同桌確認分享規格第 5 至 7 欄，核對預期的輸出。</li>
+<li><b>第 25 頁　10 分鐘</b>　比較兩輪計畫，記下允許的範圍。把原始 Notebook 05 備份到 movie 外，在開站終端機按 Ctrl+C 停站。</li>
 </ol>
-<h3>第四堂　電影分享與 Todo</h3>
+<h3>電影分享與 Todo</h3>
 <ol>
-<li><b>第 32 頁　00:30–00:42</b>　重開原副本與 8010。先確認備份，核准後改檔，按第 31 頁跑五步。格式錯誤先停，按手冊復原、核對起點，再選「三格修改助手.html」或手動逐格套用。</li>
-<li><b>第 35 頁　01:05–01:11</b>　載入新版後，同一分頁測兩部、一部、空片單，中途不按 F5。保存紀錄，按 Ctrl+C 停站。看老師接著做重整與網路檢查。</li>
-<li><b>第 40 頁　01:40–01:45</b>　重開選單按 V、Enter，再輸入 <code>todo</code> 按 Enter。核對空資料夾 <code>workspace\Todo</code>，只信任確認過的副本。開啟 <code>PromptLab\Todo實作.html</code>，自選情境並規劃五檔。</li>
-<li><b>第 42 頁　02:11–02:23</b>　建立第一版，測試新增和編輯，找出第一個差異。</li>
-<li><b>第 43 頁　02:23–02:30</b>　加入篩選與本機儲存。接著看老師示範重整和 A 至 D 的驗收。</li>
-<li><b>第 45 頁　02:45–02:51</b>　從 E 至 H 選一例和同桌互驗。存好 Todo 五檔，匯出提示、回覆及驗收紀錄，保留完整 PromptLab 供第六堂整合。</li>
+<li><b>第 32 頁　12 分鐘</b>　重開原副本與 8010。先確認備份，核准後改檔，按第 31 頁跑五步。格式錯誤先停，按手冊復原、核對起點，再選「三格修改助手.html」或手動逐格套用。</li>
+<li><b>第 35 頁　6 分鐘</b>　載入新版後，同一分頁測兩部、一部、空片單，中途不按 F5。保存紀錄，按 Ctrl+C 停站。可參照重整與網路檢查示範。</li>
+<li><b>第 40 頁　5 分鐘</b>　重開選單按 V、Enter，再輸入 <code>todo</code> 按 Enter。核對空資料夾 <code>workspace\Todo</code>，只信任確認過的副本。開啟 <code>PromptLab\Todo實作.html</code>，自選情境並規劃五檔。</li>
+<li><b>第 42 頁　12 分鐘</b>　建立第一版，測試新增和編輯，找出第一個差異。</li>
+<li><b>第 43 頁　7 分鐘</b>　加入篩選與本機儲存。用 A 至 D 的驗收範例檢查重整結果。</li>
+<li><b>第 45 頁　6 分鐘</b>　從 E 至 H 選一例和同桌互驗。存好 Todo 五檔，匯出提示、回覆及驗收紀錄，保留完整 PromptLab 供整合驗收。</li>
 </ol>
-<p class="hint">第 39～46 頁的 Todo 單元共 75 分鐘，老師示範與講評 45 分鐘，你操作 30 分鐘，休息另計。未完成請保留進度並標記「未驗」。先看示範，課後可再補練。</p>
+<p class="hint">第 39～46 頁的 Todo 單元共 75 分鐘，老師示範與講評 45 分鐘，你操作 30 分鐘，休息另計。未完成請保留進度並標記「未驗」。可參考示範補練。</p>
 </div>
 <div id="m3" role="tabpanel" aria-labelledby="t3" tabindex="0" style="--theme:var(--p)" hidden>
-<h3>第 5、6 堂　／　選 3，開啟 ContextLab</h3>
+<h3>選 3，開啟 ContextLab</h3>
 <p><a class="cta flat" href="./學生講義/M03_上下文設計.pdf" target="_blank" rel="noopener">開啟學生講義 PDF（43 頁）</a></p>
 <ol>
-<li><b>第五堂　確認分享與開站</b>　先看上堂分享紀錄。若未完成，記為待驗。開啟 <code>workspace\ContextLab</code> 的「第一次使用.html」與 <code>start.cmd</code>，進入 <a href="http://127.0.0.1:8031/" target="_blank" rel="noopener">匯出練習網站 8031</a>。這份副本一開始沒有分享或匯出按鈕，不要從 PromptLab 搬入 Notebook。</li>
+<li><b>確認分享與開站</b>　查閱自己的分享紀錄。若未完成，記為待驗。開啟 <code>workspace\ContextLab</code> 的「第一次使用.html」與 <code>start.cmd</code>，進入 <a href="http://127.0.0.1:8031/" target="_blank" rel="noopener">匯出練習網站 8031</a>。這份副本一開始沒有分享或匯出按鈕，不要從 PromptLab 搬入 Notebook。</li>
 <li>選單按 V、Enter，再按 3、Enter。VS Code 只開 <code>ContextLab\movie</code>。第 8、13 頁讀 <code>movie\AGENTS.md</code>，第 15 頁只寫外層 <code>student\AGENTS.md</code>。第 24 頁查快照要在 ContextLab，第 29 頁記錄權限並存檔。</li>
-<li><b>第六堂　先備份，再讓 Ask 分格建議</b>　第 36 頁先看講師用 Claude Code 示範。第 37 頁雙擊 <code>備份.cmd</code>，用 Copilot Free 的 Ask 取得片段，以「四格修改助手.html」預覽並核對指定修改。格式錯誤先停，保留故障稿後再使用「復原.cmd」。</li>
+<li><b>先備份，再讓 Ask 分格建議</b>　參考第 36、37 頁的 Claude Code 示範與操作說明。雙擊 <code>備份.cmd</code>，用 Copilot Free 的 Ask 取得片段，以「四格修改助手.html」預覽並核對指定修改。格式錯誤先停，保留故障稿後再使用「復原.cmd」。</li>
 <li>第 38 頁在 <code>ContextLab\movie</code> 逐行執行核對、重建和測試的五條指令。第 40、41 頁驗零筆與恢復，再用「檢查CSV.html」檢查新檔。</li>
-<li>第 43 頁回到課程根目錄，<a href="#merge">預覽並合併自己的兩份作品</a>。在 8040 重新收藏電影，開啟 <code>workspace\ContextLab\整合驗收.html</code> 交叉驗收。</li>
+<li>整合兩份作品時，回到課程根目錄，<a href="#merge">預覽並合併自己的兩份作品</a>。在 8040 重新收藏電影，開啟 <code>workspace\ContextLab\整合驗收.html</code> 交叉驗收。</li>
 </ol>
 </div>
 <div id="m4" role="tabpanel" aria-labelledby="t4" tabindex="0" style="--theme:var(--o)" hidden>
-<h3>第 7 堂　／　代理系統設計，全程講師示範</h3>
+<h3>代理系統設計，全程講師示範</h3>
 <p><a class="cta flat" href="./學生講義/M04_代理系統設計.pdf" target="_blank" rel="noopener">開啟正式講義 PDF（25 頁）</a><a href="modules/M04/第一次使用.html">看示範導覽</a></p>
 <p class="hint"><strong>這堂課看講師操作即可。</strong>不用開電腦、安裝 Git、登入帳號、輸入指令或交作業。講解與示範共 160 分鐘，另有兩次 10 分鐘休息。</p>
 <ol>
@@ -161,23 +161,22 @@ footer{padding-top:18px}
 <li><b>第 20～21 頁</b>　講師各示範 15 分鐘。先核對兩份交件，再用同一組六個案例比較程式結果。</li>
 <li><b>第 22～25 頁</b>　講師重現回報順序錯誤，示範修正與重測，再回顧四個模組如何從需求走到驗收。</li>
 </ol>
-<p><a href="./學生講義/課後補充_代理系統設計41頁.pdf" target="_blank" rel="noopener">課後選讀 41 頁完整版</a>　選讀版的頁碼與正式版不同。第七堂使用 25 頁正式版。</p>
+<p><a href="./學生講義/課後補充_代理系統設計41頁.pdf" target="_blank" rel="noopener">課後選讀 41 頁完整版</a>　選讀版的頁碼與正式版不同。課堂使用 25 頁正式版。</p>
 </div>
 <p class="alert">第一至六堂切換 VS Code 前先存檔。若選單未帶你進入指定位置，可用「檔案 → 開啟資料夾」手動切換。每個網址的收藏各自獨立，換網站後請重新設定待看清單。</p>
 </section>
 <section id="merge">
-<h2>3　第六堂第 43 頁，把分享和匯出合在一起</h2>
-<p>第五、六堂各有 <strong>48 分鐘學生操作</strong>。開檔、等 AI、存檔、排錯和互驗都在時段內。第 43 頁示範如何整合個人作品，再與同學互驗。</p>
-<table id="timer"><thead><tr><th>頁碼</th><th>第六堂參考時段</th><th>要完成的事</th></tr></thead><tbody>
-<tr><th>36</th><td>01:00–01:25</td><td>看講師比較規劃，01:12 公布核准單，示範如何復原。</td></tr>
-<tr><th>37</th><td>01:25–01:38</td><td>學生操作 13 分鐘，先備份，用 Ask 取得四個片段並逐格核對。</td></tr>
-<tr><th>38</th><td>01:38–01:50</td><td>先看示範，學生於 01:45–01:50 執行五條命令。</td></tr>
-<tr><th>休息</th><td>01:50–02:00</td><td>保留網站視窗。</td></tr>
-<tr><th>39</th><td>02:00–02:10</td><td>講師重現電影已恢復、提示仍殘留的問題。</td></tr>
-<tr><th>40</th><td>02:10–02:17</td><td>先看示範，學生於 02:13–02:17 測零筆無下載、清空搜尋後舊提示消失。</td></tr>
-<tr><th>41</th><td>02:17–02:24</td><td>學生於 02:17–02:20 下載並檢查搜尋結果，之後由講師講評。</td></tr>
-<tr><th>42</th><td>02:24–02:35</td><td>講師示範排序、特殊字元及 201 筆資料。</td></tr>
-<tr><th>43</th><td>02:35–03:00</td><td>講師示範 5 分鐘，個人整合 15 分鐘，同學互驗 5 分鐘。</td></tr>
+<h2>3　把分享和匯出合在一起（模組三第 43 頁）</h2>
+<p>模組三建議每堂練習 <strong>48 分鐘</strong>，包含開檔、等 AI、存檔、排錯和互驗。下表整理匯出與整合的驗收重點，頁碼可用來查閱講義。</p>
+<table id="timer"><thead><tr><th>頁碼</th><th>建議練習時間</th><th>驗收重點</th></tr></thead><tbody>
+<tr><th>36</th><td>示範</td><td>比較兩份計畫，核對匯出核准單與復原方法。</td></tr>
+<tr><th>37</th><td>13 分鐘</td><td>先備份，用 Ask 取得四個片段，再逐格核對。</td></tr>
+<tr><th>38</th><td>5 分鐘</td><td>逐行執行五條命令，遇到錯誤先保留第一則錯誤訊息。重建成功後保留網站視窗。</td></tr>
+<tr><th>39</th><td>示範</td><td>重現電影已恢復、舊提示仍殘留的問題。</td></tr>
+<tr><th>40</th><td>4 分鐘</td><td>確認零筆不下載，清空搜尋後舊提示消失。</td></tr>
+<tr><th>41</th><td>3 分鐘</td><td>下載搜尋結果，比對 CSV 的片名、評分與順序。</td></tr>
+<tr><th>42</th><td>示範</td><td>核對排序、特殊字元及 201 筆資料。</td></tr>
+<tr><th>43</th><td>20 分鐘</td><td>講師示範約 5 分鐘。個人整合 15 分鐘，同學互驗 5 分鐘。</td></tr>
 </tbody></table>
 <h3>第一步　回到最外層的課程資料夾</h3>
 <p>確認 PromptLab、ContextLab 都已依講義重建，各自的核對和測試通過。找到有 <code>classroom.cmd</code> 的資料夾，在檔案總管的網址列輸入 <code>powershell</code>，按 Enter。下列每次只複製一行，按 Ctrl+V 貼上，再按 Enter。</p>

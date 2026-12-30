@@ -72,9 +72,9 @@ textarea{display:block;width:100%;height:81px;margin:9px 0 6px;resize:vertical}
 </head>
 <body>
 <header><div>
-<p>模組三　／　第六堂　第 43 頁</p>
+<p>模組三　／　整合驗收　第 43 頁</p>
 <h1>收藏雨天，搜尋星際，兩份片單各有哪一部？</h1>
-<div>02:35 看講師示範　　02:40 整合自己的網站　　02:55 同學互驗　　03:00 交接</div>
+<div>建議練習 20 分鐘　　整合與驗收 15 分鐘　　同學互驗 5 分鐘</div>
 </div></header>
 <main>
 <nav aria-label="驗收步驟"><a href="#merge">整合與開站</a><a href="#evidence">核對兩份結果</a><a href="#manual">檢查異常與互驗</a><a href="#save">保存紀錄</a></nav>
@@ -90,7 +90,7 @@ textarea{display:block;width:100%;height:81px;margin:9px 0 6px;resize:vertical}
 </li>
 <li>開啟 <code>workspace\Final_Movie</code>，先雙擊 <code>check.cmd</code>，通過後再雙擊 <code>start.cmd</code>。保留網站視窗，開啟 <a href="http://127.0.0.1:8040/" target="_blank" rel="noopener noreferrer">整合網站 8040</a>，確認有「分享片單」和「匯出片單」兩顆按鈕。</li>
 </ol>
-<details><summary>無法整合、按鈕消失或缺少前一堂作品時，先看這裡</summary>
+<details><summary>無法整合、按鈕消失或缺少分享或匯出作品時，先看這裡</summary>
 <p><b>尚未重建或有多餘檔案</b>　確認自己正在修改正確的 Notebook。將自行建立的備份移到 <code>movie</code> 外，再於各自的練習副本核對與重建。</p>
 <p><b>改動重疊</b>　保留兩份原作，記下訊息指出的檔案和位置。各自調整函式插入位置並重建，重新預覽。切勿整本覆蓋。</p>
 <p><b>已有另一份成果</b>　按 Ctrl+C 停止原有 8040 服務，將舊 <code>Final_Movie</code> 重新命名保存，之後再整合。若只有一顆按鈕，先確認分頁網址是 8040，再按 Ctrl+F5。</p>
@@ -131,7 +131,7 @@ textarea{display:block;width:100%;height:81px;margin:9px 0 6px;resize:vertical}
 <label for="zero"><span><b>零筆</b>搜尋「不存在」，按匯出。看見「目前沒有可匯出的電影」，按 Ctrl+J 確認沒多一筆下載，回到原分頁再分享仍只有《雨天練習曲》。</span><select id="zero" aria-label="零筆、無下載及分享" autocomplete="off"></select></label>
 <label for="restore"><span><b>恢復</b>關閉分享、清空搜尋。先別按匯出，應回到三部電影，舊提示自行消失。</span><select id="restore" aria-label="清空搜尋與提示恢復" autocomplete="off"></select></label>
 <label for="remove"><span><b>移除</b>從待看清單移除最後一部再按分享，應顯示「目前沒有待看電影」。關閉分享再匯出，CSV 仍有三部電影，順序和畫面相同。可用<a href="檢查CSV.html" target="_blank" rel="noopener">檢查 CSV</a>選「三部示範電影，預設順序」。</span><select id="remove" aria-label="移除最後一部收藏" autocomplete="off"></select></label>
-<label for="peer"><span><b>02:55 互驗</b>請同學對照剛才的分享文字與第一份 CSV，確認只有《雨天練習曲》和《星際郵差》8.2，且兩者來源不同。</span><select id="peer" aria-label="同學互驗" autocomplete="off"></select></label>
+<label for="peer"><span><b>同學互驗</b>請同學對照剛才的分享文字與第一份 CSV，確認只有《雨天練習曲》和《星際郵差》8.2，且兩者來源不同。</span><select id="peer" aria-label="同學互驗" autocomplete="off"></select></label>
 </fieldset>
 </section>
 <section id="save">
