@@ -58,11 +58,12 @@ nav a.optional{border-color:#dccdf0}
 </style>
 </head>
 <body>
-<header><div class="wrap"><b>模組四　／　講師示範</b><h1>兩個代理都說完成，怎麼驗收？</h1><p>全程由講師操作。學生不用安裝 Git、登入帳號、執行指令或提交作業。</p></div></header>
-<main class="wrap"><nav aria-label="示範與選讀"><strong>正式講義 25 頁</strong>
+<header><div class="wrap"><b>模組四　／　講師示範</b><h1>兩個代理都說完成，怎麼驗收？</h1><p>三小時全程由講師示範。第 1～25 頁依現場進度選講，第 26～45 頁供查閱。學生不用安裝 Git、登入帳號、執行指令或提交作業。</p></div></header>
+<main class="wrap"><nav aria-label="示範與選讀"><strong>模組四 45 頁</strong>
 <a href="#source"><b>04</b>取得講義版本</a>
 <a href="#demo"><b>13–25</b>從委派到驗收</a>
-<strong class="choice">課後自選</strong>
+<a href="../../學生講義/M04_代理系統設計.pdf#page=26" target="_blank" rel="noopener"><b>26–45</b>補充教材 PDF</a>
+<strong class="choice">示範步驟</strong>
 <a class="optional" href="#sec0">開啟 AgentLab</a>
 <a class="optional" href="#sec1">辨認委派與交件</a>
 <a class="optional" href="#sec2">審查與六案驗收</a>
@@ -97,9 +98,9 @@ git rev-parse --short=8 HEAD</pre></div>
 <li><b>21　六案驗收</b><span>講師先檢查完整性與程式內容，再保存首版、驗收六案。<code>r2</code> 有錯誤回報，<code>r3</code> 沒有回報。</span></li>
 <li><b>22～25　交付</b><span>看講師將回報順序顛倒，找出以位置配對的錯誤，再依 ID 配對重測。六案通過只支持本輪結果，委派與長期穩定性還需要各自的證據。</span></li>
 </ol>
-<aside class="done">下列操作供自願複習，不計成績。41 頁選讀版與 25 頁正式版的頁碼不同。</aside>
+<aside class="done">在同一份 PDF 查閱補充內容。第 26～32 頁追查代理與工具，第 33～39 頁討論任務、記憶與權限，第 40～45 頁分析分工與異常。下列示範步驟供查閱，學生無須執行。</aside>
 </section>
-<section id="sec0"><div class="marker"><b>課後自選　對照第 13 頁</b></div><h2>在獨立副本開啟 AgentLab</h2>
+<section id="sec0"><div class="marker"><b>講師示範　對照第 13 頁</b></div><h2>在獨立副本開啟 AgentLab</h2>
 <p>重現這段示範只需原有的課程環境，不用下載 Claw Code。在 <code>aisaclass</code> 根目錄執行 <code>.\classroom.cmd 4</code>。進入 <code>workspace\AgentLab</code>，在檔案總管網址列輸入 <code>powershell</code>，按 Enter。保留這個視窗執行驗收指令。</p>
 <p><b>先確認視窗位置。</b>PowerShell 留在外層 <code>AgentLab</code>，VS Code 只開內層 <code>B</code>。規格中的 <code>python</code>，在外層使用 <code>.\py.cmd</code>，進入 A、B 或 drill 後改用 <code>..\py.cmd</code>。只在第一次建立副本時檢查初始狀態。</p>
 <div class="command"><div class="bar">PowerShell，確認位置與環境<button>複製</button></div><pre>Get-Location
@@ -107,15 +108,15 @@ git rev-parse --short=8 HEAD</pre></div>
 .\py.cmd check.py --stage initial</pre></div>
 <aside class="done">應看到 A 2/2、B 0/2 和「檔案比對通過」。A 是單一代理的原始交件，B 是獨立工作區。Replay 為離線備用，不會列入你的委派紀錄。</aside>
 <p>同一份已結束的對話裡，r2 有失敗回報，r3 則沒有回報。只對應請求 ID 與最外層 is_error，切勿重播紀錄中的工具。</p>
-<a href="B/SPEC.md">開啟規格 v1</a>　<a href="B/case.jsonl">查看輸入</a>　<a href="課堂紀錄.csv">選用紀錄表</a></section><section id="sec1"><div class="marker"><b>課後自選　對照第 19、20 頁</b></div><h2>辨認兩次委派與兩份交件</h2>
+<a href="B/SPEC.md">開啟規格 v1</a>　<a href="B/case.jsonl">查看輸入</a>　<a href="課堂紀錄.csv">選用紀錄表</a></section><section id="sec1"><div class="marker"><b>講師示範　對照第 19、20 頁</b></div><h2>辨認兩次委派與兩份交件</h2>
 <p>若想自行重現，從課程根目錄重開 <code>classroom.cmd</code>，按 V、Enter，再按 4、Enter。檢查 VS Code 只開啟 <code>workspace\AgentLab\B</code>，內有 <code>SPEC.md</code> 和 <code>case.jsonl</code>。保留原本的 PowerShell 視窗。</p>
 <p>若使用 Copilot，可開新對話選 Agent，保留逐項核准。檢查兩筆實際委派及回覆。兩個子代理只交原稿，只有主代理可在收齊後寫入。拒絕執行命令、連網、執行測試或修改其他檔案的要求。沒有可用模型可直接看<a href="#replay">離線重播</a>。</p>
 <div class="command"><div class="bar">B 版提示，貼到對話框<button>複製</button></div><pre>你是 lead。請實際呼叫兩次 subagent 工具，分別委派兩個獨立子代理，可同時啟動。兩者只讀本資料夾 SPEC.md 和 case.jsonl，按規格 v1 各自回傳完整 Python 原始碼，不寫檔。builder 只交 audit.py。tester 只交 test_audit.py，依公開 CLI 寫獨立測試。全部角色禁止執行終端命令、測試、連網或存取其他檔案。兩份回覆都收到後，僅由你用編輯工具在本資料夾新增這兩檔。若無法真正委派請停止並說明，勿扮演兩個角色。最後用繁中簡列兩項委派、交件和未驗證事項。</pre></div>
 <p>收到兩份原稿後先檢視變更。只允許新增 audit.py、test_audit.py。兩個角色的文字敘述不足以證明工具有委派。看不到起訖時間，重疊情況填「待查」。</p>
 <details><summary>無法委派時，改由人整合兩個獨立對話</summary><p>各自開新對話。本人核對程式碼後存入 B，可於選用紀錄表填「人工分工」。不必付費升級。</p><div class="command"><div class="bar">第一個獨立對話<button>複製</button></div><pre>你是 builder，請只讀本資料夾的 SPEC.md 和 case.jsonl，依 v1 規格回傳完整的 audit.py 原始碼。不要寫入檔案、執行命令、連網、委派或讀取其他檔案。若資料不足先停止，列出缺少的項目。</pre></div><div class="command"><div class="bar">第二個獨立對話<button>複製</button></div><pre>你是 tester，請只讀本資料夾的 SPEC.md 和 case.jsonl。依 v1 的公開 CLI 規格，回傳完整的 test_audit.py，涵蓋成功、缺件、錯誤、反序混合、忽略無關區塊和兩組排序。不要讀取實作、寫檔、執行命令、連網或委派。</pre></div></details>
-<aside class="tip">無模型、無額度、逾時或沒有兩份完整交件時，停止等待並保留現況。跳到「離線重播」，不必把任何範例複製到 B。</aside></section><section id="sec2"><div class="marker"><b>課後自選　對照第 21 頁</b></div>
+<aside class="tip">無模型、無額度、逾時或沒有兩份完整交件時，停止等待並保留現況。跳到「離線重播」，不必把任何範例複製到 B。</aside></section><section id="sec2"><div class="marker"><b>講師示範　對照第 21 頁</b></div>
 <h2>先檢查，再保存首版與驗收</h2>
-<p>全部指令都在外層 <code>workspace\AgentLab</code> 的 PowerShell 執行。規格中提到的六案檢查由講師示範，以下只供課後自行驗證。</p>
+<p>全部指令都在外層 <code>workspace\AgentLab</code> 的 PowerShell 執行。規格中提到的六案檢查由講師示範，以下列出實際示範的核對方式。</p>
 <div class="command"><div class="bar">1　檢查完整性，這一步不會保存或執行交件<button>複製</button></div><pre>.\py.cmd check.py --stage complete</pre></div>
 <aside class="tip"><b>看到「待查」先停。</b>缺件、檔案不符或範圍外修改時，先保留現況，查明問題再重做第 1 步。未通過時不要保存首版。若無法確認，可改走<a href="#replay">離線重播</a>。</aside>
 <p><b>通過檢查後還要人工審查。</b>確認兩份程式內容、變更範圍與操作都符合規格，才保存首版。若已保存過，請看<a href="#sec4">首版已保存</a>。</p>
@@ -128,19 +129,19 @@ git rev-parse --short=8 HEAD</pre></div>
 <h3 id="replay">離線重播</h3><p>無模型、交件不完整或首版仍有待查項目時，可改用教學樣本。先審查 A 與 Replay 的程式和測試，再確認是否執行。用先前的雙代理交付樣本重跑同一組測試。重播不會驗證 B，也不代表本人完成委派。</p><div class="command"><div class="bar">備用路徑，註記「教學重播」<button>複製</button></div><pre>.\py.cmd verify.py --replay</pre></div>
 <aside class="done">範例應是 {"missing":["r3"],"errors":["r2"]}。第 4 案 errors 只有 r5。第 5 案只看外層旗標，兩組均為空。第 6 案要分別排序。自寫測試數量依交件而異。</aside>
 <p>可用「課堂紀錄.csv」保留自己的結果，不用繳交。只有看到兩筆真實的子代理工具呼叫才記為「自動委派」。保留自寫測試、固定六案與修改範圍三類證據。</p></section>
-<section id="sec3"><div class="marker"><b>課後自選　正式版第 22 頁／補充版第 40 頁</b></div>
+<section id="sec3"><div class="marker"><b>講師示範　對照第 22 頁</b></div>
 <h2>找出第 4 案的配對錯誤</h2>
-<p>講師在獨立的 <code>drill</code> 目錄重現第 4 案的錯誤，保留 A、B 的首版。副本所示的第 40 頁是補充版頁碼。<code>r5</code> 比 <code>r4</code> 早回報，按位置配對會把錯誤記在 <code>r4</code>。預期固定六案先通過 5 案。</p>
+<p>講師在獨立的 <code>drill</code> 目錄重現第 4 案的錯誤，保留 A、B 的首版。按第 22 頁的兩筆請求核對錯誤歸屬。<code>r5</code> 比 <code>r4</code> 早回報，按位置配對會把錯誤記在 <code>r4</code>。預期固定六案先通過 5 案。</p>
 <div class="command"><div class="bar">講師先建立演練資料夾<button>複製</button></div><pre>.\py.cmd drill.py</pre></div><div class="command"><div class="bar">請先檢查兩個程式，再執行<button>複製</button></div><pre>Set-Location .\drill
 ..\py.cmd audit.py case.jsonl
 ..\py.cmd -m unittest
 ..\py.cmd ../grade.py
 Set-Location ..</pre></div>
-<p>課後可只在 <code>drill/audit.py</code> 將配對改為依回報 ID 判斷，再跑同一組驗收，核對第 4 案的錯誤 ID 為 <code>r5</code>。第 23～25 頁討論哪些結果支持交付、是否能推論長期穩定性，以及如何保留回復版本。</p></section><section id="sec4"><div class="marker"><b>課後自選　保留既有檔案</b></div><h2>常見狀況</h2><p><b>找不到 check.py</b>　請回到 workspace 下看得見本頁和 check.py 的 AgentLab 資料夾，從那裡重新開 PowerShell。</p>
+<p>講師只在 <code>drill/audit.py</code> 將配對改為依回報 ID 判斷，再跑同一組驗收，核對第 4 案的錯誤 ID 為 <code>r5</code>。第 23～25 頁討論哪些結果支持交付、是否能推論長期穩定性，以及如何保留回復版本。</p></section><section id="sec4"><div class="marker"><b>講師示範　保留既有檔案</b></div><h2>常見狀況</h2><p><b>找不到 check.py</b>　請回到 workspace 下看得見本頁和 check.py 的 AgentLab 資料夾，從那裡重新開 PowerShell。</p>
 <p><b>Python 找不到或版本不符</b>　在 <code>workspace\AgentLab</code> 執行 <code>.\py.cmd --version</code>，應為 3.12。若有錯誤，回到 <code>aisaclass</code> 執行 <code>.\ready.cmd</code> 檢查共用環境。</p>
 <p><b>初始檔案不符</b>　請確認目前是 <code>workspace\AgentLab</code>。若 B 已有自己的交件，保留它，先依第 21 頁檢查完整性並人工審查。若 A 缺檔或有未知變更，先與講師確認來源。</p>
 <p><b>首版已保存</b>　不要覆蓋。若原首版檢查通過且檔案完全未變，審查後可直接執行 <code>.\py.cmd verify.py</code>。若首版有待查項目或檔案已變更，保留舊資料與報告，改用<a href="#replay">離線重播</a>。</p>
-<p><b>報告沒有通過</b>　先查 results 內最新檔，註明失敗案號、實際和預期結果。沒有測試或未執行都要記「待查」。</p></section><footer>模組四共 180 分鐘。講解與示範 160 分鐘，另有兩次 10 分鐘休息。學生操作 0 分鐘，沒有課堂或課後作業。</footer></article></main><script>
+<p><b>報告沒有通過</b>　先查 results 內最新檔，註明失敗案號、實際和預期結果。沒有測試或未執行都要記「待查」。</p></section><footer>模組四共 180 分鐘。建議講解與示範 160 分鐘，另留 20 分鐘休息。學生操作 0 分鐘，沒有課堂或課後作業。</footer></article></main><script>
 const $=id=>document.getElementById(id);
 document.querySelectorAll('.bar button').forEach(button=>button.addEventListener('click',async()=>{
 const pre=button.closest('.command').querySelector('pre');

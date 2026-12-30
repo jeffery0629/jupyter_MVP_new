@@ -1,13 +1,13 @@
-# AI 軟體工程實作課程｜Windows 學生版 v1.2.2
+# AI 軟體工程實作課程｜Windows 學生版 v1.2.3
 
-## [下載四個模組的學生整合包（ZIP）](https://github.com/jeffery0629/jupyter_MVP_new/releases/download/aisaclass-v1.2.2/aisaclass-student-windows-M01-48.zip)
+## [下載模組一至四學生整合包（ZIP）](https://github.com/jeffery0629/jupyter_MVP_new/releases/download/aisaclass-v1.2.3/aisaclass-student-windows-M01-48.zip)
 
-只要下載這一個檔案。內含 4 份正式講義、七堂課課表、課前準備通知、課後選讀與課程程式。檔名中的 `M01-48` 對應第一堂安裝圖解，整包可用到第七堂。
+只要下載這一份 ZIP。內含四份學生講義（共 192 頁）、七堂課參考課程表、課前準備通知和 aisaclass 實作包。檔名中的 `M01-48` 沿用安裝圖解的範例，整包可用到第七堂。
 
-1. 在下載資料夾找到 `aisaclass-student-windows-M01-48.zip`。請下載上方連結的檔案，不用另抓 GitHub 自動產生的 Source code。
-2. 按右鍵選「全部解壓縮」，建議解壓到空的 `C:\AI`。若該處已有課程資料，請改用另一個空資料夾。
-3. 開啟解壓後的 `aisaclass` 資料夾，雙擊 **`00_學生從這裡開始.html`**，用瀏覽器開啟。PDF 全部放在「學生講義」資料夾。
-4. 課前依圖安裝 Python 3.12（64 位元）、JupyterLab 與 VS Code，使用自己的 GitHub 帳號。課前完成後，依講師說明進入各堂。第七堂全程看講師示範，無須安裝 Git、操作或交件。
+1. 下載 `aisaclass-student-windows-M01-48.zip`。請略過 GitHub 另外提供的 Source code。
+2. 對 ZIP 按右鍵，選「全部解壓縮」，解壓到新的空資料夾，例如 `C:\AI\v123`。保留原資料夾和已完成的作業。
+3. 打開 `aisaclass`，雙擊 **`00_學生從這裡開始.html`**。確認頁首顯示 **v1.2.3** 與「模組四 45 頁」，依網頁圖解準備環境。需要看講義時，開啟「學生講義」資料夾。
+4. 模組一至三共用同一份環境。模組四由講師示範，正式內容在第 1～25 頁，補充選讀在第 26～45 頁，不用另外安裝 Git、實作或交件。
 
 全課 21 小時，共七堂。課表和練習分鐘數供參考，實際進度依講師現場安排。電影網站使用虛構資料與固定示範回覆，無須電影或付費 API 金鑰。
 
@@ -19,7 +19,7 @@
 2. 打開 [第一次使用.html](第一次使用.html)。雙擊 `ready.cmd`。若缺少 Python，依[第 3 頁安裝圖解](modules/M01/第一次使用.html#python)安裝 Python 3.12（64 位元），勾選 Add python.exe to PATH，完成後再次檢查。
 3. Python 檢查通過後，若提示安裝共用環境，雙擊一次 `setup.cmd`，保留視窗。[第 4 頁安裝圖解](modules/M01/第一次使用.html#jupyter)說明如何辨識安裝狀態。課堂核心已就緒就略過安裝。
 4. 等套件下載時，[安裝 VS Code 並登入 GitHub](modules/M01/第一次使用.html#vscode)。選「Continue with GitHub」，在瀏覽器授權後回到 VS Code，確認已登入自己的帳號。
-5. 安裝完成後重新執行 `ready.cmd`，確認 Python 3.12（64 位元）、8008 可用，且看到「課堂 JupyterLab 與核心已就緒」。前三個模組及第四個模組的課後選讀共用此環境，無須啟動 Activate.ps1。Node.js 用於部分前端測試，缺少時記錄略過的項目。
+5. 安裝完成後重新執行 `ready.cmd`，確認 Python 3.12（64 位元）、8008 可用，且看到「課堂 JupyterLab 與核心已就緒」。前三個模組共用此環境，模組四只需觀看講師示範，無須啟動 Activate.ps1。Node.js 用於部分前端測試，缺少時記錄略過的項目。
 
 遇到問題請在課前保留第一則錯誤與步驟，向講師求助。請勿傳送密碼、驗證碼、金鑰或私人資料。未就緒者同桌輪流操作已備妥的電腦，各自保管帳號與成果，記錄實際來源，課後再補。休息時間不加練習。
 
@@ -43,11 +43,11 @@
 | 5、6 | 3　workspace/ContextLab | 兩堂各操作 48 分鐘。學生用 Copilot Free 的 Ask 查證和取得片段，講師以 Claude Code 示範。第 37 頁先執行 `備份.cmd`，用 `四格修改助手.html` 開發匯出。第 38 頁核對與重建，第 40、41 頁驗零筆和搜尋 CSV，第 43 頁整合。 |
 | 7 | 全程講師示範 | 講解與示範 160 分鐘、休息 20 分鐘。學生不用操作、安裝 Git、登入或交件。 |
 
-第七堂用 [25 頁正式講義](學生講義/M04_代理系統設計.pdf)。第 4 頁由講師複製 Claw Code 並核對版本 `a81f5b14`，第 13 頁起以獨立的 AgentLab 對照兩種分工。第 20、21 頁示範交件與驗收，第 22 頁重現並修正配對錯誤。原有的電影專案保持原樣。
+模組四使用 [45 頁整合講義](學生講義/M04_代理系統設計.pdf)。三小時內由講師依現場進度選講第 1～25 頁，無須逐頁講完。第 4 頁由講師複製 Claw Code 並核對版本 `a81f5b14`，第 13 頁起以獨立的 AgentLab 對照兩種分工。第 20、21 頁示範交件與驗收，第 22 頁重現並修正配對錯誤。原有的電影專案保持原樣。
 
-[示範導覽](modules/M04/第一次使用.html)　[直接瀏覽講義對應的原始碼](https://github.com/ultraworkers/claw-code/blob/a81f5b14b64e9a94a1e86cb1ebdc49bb59e7063f/rust/crates/runtime/src/conversation.rs#L576)　[課後選讀 41 頁](學生講義/課後補充_代理系統設計41頁.pdf)
+[示範導覽](modules/M04/第一次使用.html)　[直接瀏覽講義對應的原始碼](https://github.com/ultraworkers/claw-code/blob/a81f5b14b64e9a94a1e86cb1ebdc49bb59e7063f/rust/crates/runtime/src/conversation.rs#L576)　[補充教材第 26～45 頁](學生講義/M04_代理系統設計.pdf#page=26)
 
-41 頁版提供延伸閱讀，頁碼與正式版不同。選單 4 的 `workspace/AgentLab` 供講師示範及自願複習，學生沒有必做練習。
+第 26～45 頁補充架構圖、Claw Code 原始碼和異常案例，與正式內容共用頁碼。選單 4 的 `workspace/AgentLab` 供講師示範，學生無須操作或繳交作業。
 
 電影網站僅在自己的電腦上執行。各副本的 `start.cmd` 依序使用 8008、8010、8031。每次看清網址再測試，各埠的收藏清單不共用。關閉網站請在該終端機按 Ctrl+C。JupyterLab 先存檔再從 File 選 Shut Down。
 
@@ -73,11 +73,12 @@
 
 [維護四個模組](docs/classroom.md) · [電影網站的進階操作](docs/student-guide.md)
 
+## 其他下載方式
 
-## 已習慣 Git 的使用者
-
-取得同一版原始碼與講義時，可在空的上層目錄執行下列命令。已有 ZIP 的學生無須再次下載。
+熟悉 Git 的同學可在空資料夾開啟終端機，執行下方指令取得相同版本。已下載 ZIP 的同學可略過這一步。
 
 ```powershell
-git clone --branch aisaclass-v1.2.2 --depth 1 https://github.com/jeffery0629/jupyter_MVP_new.git aisaclass
+git clone --depth 1 --branch aisaclass-v1.2.3 https://github.com/jeffery0629/jupyter_MVP_new.git aisaclass
 ```
+
+[查閱上一版教材](https://github.com/jeffery0629/jupyter_MVP_new/releases/tag/aisaclass-v1.2.2)

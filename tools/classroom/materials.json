@@ -5,7 +5,7 @@
     "SDLC七階段練習單.html": "bc8af37f7848b1a2638c41ea1e2c69df101680bed3edca0cb85b77868e8dec6a",
     "SDLC七階段練習單.pdf": "620591935af75077caa62b3f292b01d7ad5de86f230404b94be1f25085eb3422",
     "check.cmd": "b98c7e0a1344ec66172f8c2fd1bd10a58940a11a57e1d5bd7404d76a0ff04fc1",
-    "lab/baseline.json": "faed18a60196682c17b45bd78834901e33b131e0e64aec6fe24044f6f11f3d3a",
+    "lab/baseline.json": "bb5ede44bff1bb0b0d928da04d262c865f79f0503403cb0aa01ebad7c1603092",
     "lab/frontend.cjs": "cee38316a15d9cbc2612e6757f88bc8362e8834f1b637c22203f43c414e102b3",
     "lab/intact.py": "c3e36b1a394b233257b2a27ac5f23c8689e31c66ae6606cefb5c51759f6056ea",
     "lab/launch.py": "da8642584bc8c0cbc9dc0013a3e7e75d3bb48dd7820665276fc5f7b18ef72fd5",
@@ -84,7 +84,7 @@
     "操作實拍/v1done.png": "58eff00322308e299fd7db8c0b69d5c0a805d6c00d52e6e8bb3612854eb83841",
     "操作實拍/v1files.png": "3d5993ad7a0f8b359a17d0a39607e169aada9f5b3f9662c97194a03a53515ff3",
     "操作實拍/v2out.png": "b74e9497f05983767ca6d01385aacd98ffdbed1e332b52bba22acd70783e54df",
-    "核對修改.py": "a96f2551aad3ee4357b41f9bce6aafdbd0fe679af27d9f19ea116998e928db83",
+    "核對修改.py": "685ddf2a465b338956c440ca101f0ae59cf2e3988d5e5c99a25d5b217b124cf6",
     "第一次使用.html": "72f8c1164c6f45bee57dc00d3bea414e9dd19262019507b3f79f2bf2fb1f87a2"
   },
   "3": {
@@ -130,7 +130,7 @@
     "整合驗收/選做_合併自己的實作.md": "b03b1d04174e8adffd8107f894a99261e230ab48f7bd6e6f9a53bdf1855cd001",
     "整合驗收/電影網站.html": "f3933bab8954f7273982b78979da580534f53997ccecca0747b2f2d7ccf0d044",
     "整合驗收/驗收與交接.md": "15a075f32fe7a5bdcbcf315f8bcef9201248b30255cbf82be1a6855dee25c85e",
-    "核對修改.py": "34281b7a0bec53e1bcb262b66a84dee3ad27b76a49cb846dcb73dac73734981b",
+    "核對修改.py": "2534ca047dd63063604f301d4806c603155b3c7ce80dde8ffec524c8dd444d7a",
     "檢查CSV.html": "cf5e3e911588a3b4b5d38a3f07ea58603398b25d39787797fdb170b2108cf7b5",
     "第一次使用.html": "b3b44da111c0397f73b13ac3fee28a2e9d9b3944469078fa74722c558ef6a0b1"
   },
@@ -142,18 +142,18 @@
     "A/test_audit.py": "979e8a6b2708fa0169e9948b2e6bbc9a4adbe468fd9da3a5265076267e924bb3",
     "B/SPEC.md": "6eabf977598a24f15a8f7f9be605ac011410dfa128de621927bb03502161aac8",
     "B/case.jsonl": "0c0565260e0cdf98c082019545e3efe9811ab65cdb39be07fe56f69f1a546fec",
-    "README.md": "bc4bdcc84d133bf4d76d562550d1fb7dbc7cc41e5aedcc6e8b89b13beb31660c",
+    "README.md": "2cb06e16e9fe5138776a54f6ccc2fb10bbaaca01508cda2793039eb61d33a10a",
     "Replay/SPEC.md": "6eabf977598a24f15a8f7f9be605ac011410dfa128de621927bb03502161aac8",
     "Replay/audit.py": "27e8565d3104c0d42e56cd120412c0eee215bb14d3107851d70d9cfc6e96d96a",
     "Replay/case.jsonl": "0c0565260e0cdf98c082019545e3efe9811ab65cdb39be07fe56f69f1a546fec",
     "Replay/test_audit.py": "e9dc1e20196902016c0aef2b4043d31614fd7aed84252b38948d633f9d7aeb44",
     "baseline.json": "de1c885dd340c36f639c0727db093c9f21aed4456e6b4c1ec71d5f197c2af929",
     "check.py": "a3306acb25886e3d188e2f2f8535019d61522cd932ee2d82eabf80770f8ab655",
-    "drill.py": "28a569047de47a48822e91b111c67075556cab6b740fde051cbbb8ab09e56779",
+    "drill.py": "d7c52d9865105911453b1f77da450d0a08be9f2c150c768621cd8a56c6d2f3b9",
     "grade.py": "ec08bca06cab58b4e9b468817110151f733f4e8f85be44a2c7c8a7e7ee50d496",
     "verify.py": "5737f45a9453d6f48abee71cc7189a65208279e757795406ba0454128d797d01",
-    "提示範本.md": "a76444c6a35cadd75b647c1db55ac869a35af41e95d54dd09950bdf7a1a63ca5",
-    "第一次使用.html": "cfcbbf2116cdaa65ecab083d76e6f89791be14359cca133b9bb82f365c9bb08e",
+    "提示範本.md": "a80e52e0ef46000e5f80cb149e4d7b6f6cf735d9f868b03ad6f7c35c2f5105eb",
+    "第一次使用.html": "3b4bb93229c1dc8b34a0b28fac98fda0605f5784693325a2d211f3678dd0e6df",
     "課堂紀錄.csv": "96339a669bea78b5bfe7e6acbba518acc398827e6bc6bd9cb5c6e5827e7dfc79"
   }
 }
