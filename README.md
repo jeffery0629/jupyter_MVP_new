@@ -1,6 +1,6 @@
-# AI 軟體工程實作課程｜Windows 學生版 v1.2.0
+# AI 軟體工程實作課程｜Windows 學生版 v1.2.1
 
-## [下載四個模組的學生整合包（ZIP）](https://github.com/jeffery0629/jupyter_MVP_new/releases/download/aisaclass-v1.2.0/aisaclass-student-windows-M01-48.zip)
+## [下載四個模組的學生整合包（ZIP）](https://github.com/jeffery0629/jupyter_MVP_new/releases/download/aisaclass-v1.2.1/aisaclass-student-windows-M01-48.zip)
 
 只要下載這一個檔案。內含 4 份正式講義、七堂課課表、課前準備通知、課後選讀與課程程式。檔名中的 `M01-48` 對應第一堂安裝圖解，整包可用到第七堂。
 
@@ -9,9 +9,9 @@
 3. 開啟解壓後的 `aisaclass` 資料夾，雙擊 **`00_學生從這裡開始.html`**，用瀏覽器開啟。PDF 全部放在「學生講義」資料夾。
 4. 課前依圖安裝 Python 3.12（64 位元）、JupyterLab 與 VS Code，使用自己的 GitHub 帳號。課前完成後，依講師說明進入各堂。第七堂全程看講師示範，無須安裝 Git、操作或交件。
 
-全課 21 小時，共七堂。電影網站使用虛構資料與固定示範回覆，無須電影或付費 API 金鑰。
+全課 21 小時，共七堂。課表和練習分鐘數供參考，實際進度依講師現場安排。電影網站使用虛構資料與固定示範回覆，無須電影或付費 API 金鑰。
 
-**已經有練習紀錄的同學**請保留原本的 `workspace`，將新版解壓至另一個位置。若已有模組二作品，先請講師核對版本，確認同一份 `aisaclass` 下的 `workspace/PromptLab` 能開啟分享作品，再選 3 建立獨立 `ContextLab`。舊副本缺少新工具時，保留完整原作，請講師協助換版。對照[模組三學生時段](modules/M03/START_HERE.md)。第六堂第 43 頁在 02:35 開始示範，02:40 個人整合，02:55 交換驗收。原有副本不會自動被覆蓋。
+**已經有練習紀錄的同學**請保留原本的 `workspace`，將新版解壓至另一個位置。若已有模組二作品，先請講師核對版本，確認同一份 `aisaclass` 下的 `workspace/PromptLab` 能開啟分享作品，再選 3 建立獨立 `ContextLab`。舊副本缺少新工具時，保留完整原作，請講師協助換版。依[模組三操作說明](modules/M03/START_HERE.md)整合兩份作品，再交換驗收。原有副本不會自動被覆蓋。
 
 ## 第一至六堂的課前準備
 
@@ -23,16 +23,16 @@
 
 遇到問題請在課前保留第一則錯誤與步驟，向講師求助。請勿傳送密碼、驗證碼、金鑰或私人資料。未就緒者同桌輪流操作已備妥的電腦，各自保管帳號與成果，記錄實際來源，課後再補。休息時間不加練習。
 
-## 第一、二堂只在指定時間操作
+## 第一、二堂的操作與驗收
 
-每堂講解與示範 112 分鐘、學生實作 48 分鐘、休息 20 分鐘。第 2 至 5 頁保留講師安裝圖解與示範。第 5 頁 00:44 才開始核對狀態。學生用 VS Code 與 GitHub Copilot Free，講師用 Claude Code。開檔、等候 AI、填表及排錯均計入操作時間。其他時間看示範或口頭判讀。時間到就停，保留待補項目。
+每堂講解與示範 112 分鐘、學生實作 48 分鐘、休息 20 分鐘。第 2 至 5 頁保留講師安裝圖解與示範。第 5 頁說明如何核對環境狀態。學生用 VS Code 與 GitHub Copilot Free，講師用 Claude Code。開檔、等候 AI、填表及排錯均計入操作時間。其他時間看示範或口頭判讀。離開前記得儲存進度。
 
 - 第一堂第 6 頁從根目錄開啟 `classroom.cmd`，按 1、Enter 建立或沿用 `workspace\MovieLab`。儲存舊工作後重開選單，按 V、Enter、1、Enter。在 `movie` 找到 `server/static/render.js`，再到 Copilot 選 Ask 送出「請只回答 OK」。
 - 第 9 頁到 `workspace\MovieLab` 雙擊 `start.cmd`，看到 8008 三張電影卡。AI 未連線仍可開站，先手動查證並如實記錄。第 18 頁保存 SDLC 需求與驗收答案，第 29 頁保存 3/10 的進度 JSON。
-- 第二堂第 30 頁 00:06 開始載入這份 JSON、核對 3/10，並從根目錄 `classroom.cmd` 選 5 開啟兩本練習。第 58 頁用第 18 頁的答案完成交接，確認 10/10，下載 MD 和 JSON。
-- 原有工作副本的操作頁不會自動更新。請保留完整個人工作區，依[新版 M01 導覽](modules/M01/第一次使用.html)核對全部 58 頁時段。在自己的 `workspace` 動手，根目錄的六本原稿及 `modules` 範本保持原樣。每次切換專案前先存檔。
+- 第二堂第 30 頁載入這份 JSON、核對 3/10，並從根目錄 `classroom.cmd` 選 5 開啟兩本練習。第 58 頁用第 18 頁的答案完成交接，確認 10/10，下載 MD 和 JSON。
+- 原有工作副本的操作頁不會自動更新。請保留完整個人工作區，依[新版 M01 導覽](modules/M01/第一次使用.html)查閱各頁的操作方式。在自己的 `workspace` 動手，根目錄的六本原稿及 `modules` 範本保持原樣。每次切換專案前先存檔。
 
-[課前準備通知 PDF](學生講義/課前準備通知.pdf)　[七堂課時段與學生講義](00_學生從這裡開始.html#lab)
+[課前準備通知 PDF](學生講義/課前準備通知.pdf)　[七堂課參考時段與學生講義](00_學生從這裡開始.html#lab)
 
 ## 每堂課從這裡開始
 
@@ -47,7 +47,7 @@
 
 [示範導覽](modules/M04/第一次使用.html)　[直接瀏覽講義對應的原始碼](https://github.com/ultraworkers/claw-code/blob/a81f5b14b64e9a94a1e86cb1ebdc49bb59e7063f/rust/crates/runtime/src/conversation.rs#L576)　[課後選讀 41 頁](學生講義/課後補充_代理系統設計41頁.pdf)
 
-41 頁版保留早期課程的頁碼與時段，只供課後參考。選單 4 的 `workspace/AgentLab` 供講師示範及自願複習，學生沒有必做練習。
+41 頁版提供延伸閱讀，頁碼與正式版不同。選單 4 的 `workspace/AgentLab` 供講師示範及自願複習，學生沒有必做練習。
 
 電影網站僅在自己的電腦上執行。各副本的 `start.cmd` 依序使用 8008、8010、8031。每次看清網址再測試，各埠的收藏清單不共用。關閉網站請在該終端機按 Ctrl+C。JupyterLab 先存檔再從 File 選 Shut Down。
 
@@ -79,5 +79,5 @@
 取得同一版原始碼與講義時，可在空的上層目錄執行下列命令。已有 ZIP 的學生無須再次下載。
 
 ```powershell
-git clone --branch aisaclass-v1.2.0 --depth 1 https://github.com/jeffery0629/jupyter_MVP_new.git aisaclass
+git clone --branch aisaclass-v1.2.1 --depth 1 https://github.com/jeffery0629/jupyter_MVP_new.git aisaclass
 ```

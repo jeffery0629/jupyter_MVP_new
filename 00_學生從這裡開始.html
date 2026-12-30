@@ -57,10 +57,10 @@ footer{padding-top:18px}
 <main>
 <section id="first">
 <h2>1　第一至六堂的課前準備</h2>
-<p>學生整合包 v1.2.0 的 <code>aisaclass-student-windows-M01-48.zip</code> 內含四個模組的程式、講義和七堂課課表。只下載一次，不必安裝 Git。請使用能安裝軟體的 Windows 64 位元電腦。用上課的那台電腦連上網路，備妥自己的 GitHub 帳號。</p>
+<p>學生整合包 v1.2.1 的 <code>aisaclass-student-windows-M01-48.zip</code> 內含四個模組的程式、講義和七堂課課表。只下載一次，不必安裝 Git。請使用能安裝軟體的 Windows 64 位元電腦。用上課的那台電腦連上網路，備妥自己的 GitHub 帳號。</p>
 <a class="cta" href="./第一次使用.html">開啟環境安裝圖解</a>
 <a class="cta flat" href="./學生講義/課前準備通知.pdf">課前準備通知 PDF</a>
-<a class="cta flat" href="#lab">四個模組的講義與時段</a>
+<a class="cta flat" href="#lab">四個模組的講義與參考時段</a>
 <h3>第一次使用，照順序檢查</h3>
 <ol>
 <li>先對 ZIP 按右鍵，選「全部解壓縮」。打開解壓後的 <code>aisaclass</code>，確認 <code>ready.cmd</code>、<code>setup.cmd</code> 和 <code>classroom.cmd</code> 在同一層。建議放在 <code>C:\AI\aisaclass</code>。已解壓可直接往下。</li>
@@ -74,11 +74,12 @@ footer{padding-top:18px}
 <p>到課時若仍未就緒，與同桌輪流使用已備妥的電腦，不共用帳號。AI 未連線可以先做人工查證，記下實際來源、待補項目，課後再補。下方 127.0.0.1 網址需先在自己的電腦啟動對應網站才會開啟。</p></details>
 <details><summary>已經有上次使用的 workspace？</summary>
 <p>請保留完整舊資料夾，新版解壓至另一個空白位置。原副本的操作頁不會自動更新。模組一的時段請看本頁或<a href="modules/M01/第一次使用.html">新版 M01 導覽</a>。請在自己的副本操作，勿直接編輯 modules。</p>
-<p>若沿用上期作品，先請講師確認同一份課程資料夾下有自己的 PromptLab 及新版 ContextLab。對照<a href="#merge">第六堂的整合時間</a>再繼續。</p></details>
+<p>若沿用上期作品，先請講師確認同一份課程資料夾下有自己的 PromptLab 及新版 ContextLab。請先備份兩份作品，再看<a href="#merge">整合步驟</a>。</p></details>
 </section>
 <section id="lab">
 <h2>2　各堂講義與上課方式</h2>
-<p>第七堂全程看講師示範。第一至六堂等老師宣布操作時段，再到課程根目錄雙擊 <code>classroom.cmd</code>，輸入模組編號並按 Enter。第一次會建立個人副本，再次選同一模組會沿用進度。請在 <code>workspace</code> 練習，保留根目錄的六本筆記與 <code>modules</code> 範本。</p>
+<p class="hint"><strong>課程表和練習分鐘數供參考，實際進度依講師現場安排。</strong>第七堂由講師示範，學生無須操作。</p>
+<p>第一至六堂需要練習時，到課程根目錄雙擊 <code>classroom.cmd</code>，輸入模組編號並按 Enter。第一次會建立個人副本，再次選同一模組會沿用進度。請在 <code>workspace</code> 練習，保留根目錄的六本筆記與 <code>modules</code> 範本。</p>
 <div id="tabs" role="tablist" aria-label="選擇模組">
 <button id="t1" style="--theme:var(--b)" role="tab" aria-selected="true" aria-controls="m1">模組一　讀懂專案</button>
 <button id="t2" style="--theme:var(--g)" role="tab" aria-selected="false" aria-controls="m2" tabindex="-1">模組二　分享與 Todo</button>
@@ -88,8 +89,8 @@ footer{padding-top:18px}
 <div id="m1" role="tabpanel" aria-labelledby="t1" tabindex="0" style="--theme:var(--b)">
 <h3>第一、二堂　／　MovieLab</h3>
 <p><a class="cta flat" href="./學生講義/M01_AI與軟體工程.pdf" target="_blank" rel="noopener">開啟學生講義 PDF（58 頁）</a><a class="cta flat" href="modules/M01/第一次使用.html">新版圖解與逐頁導覽</a></p>
-<p>第一堂第 1 至 29 頁，第二堂第 30 至 58 頁。每堂由 00:00 開始，老師講解示範 112 分鐘，同學實作 48 分鐘，00:50、01:50 各休息 10 分鐘。</p>
-<p class="hint">講師示範 Claude Code，學生用 VS Code 搭配 GitHub Copilot Free。只在下列時段動手，包含開檔、等 AI、填表與排錯。其餘時間看示範、口頭判讀。時間到就停下，保留進度，未完成的部分課後補。</p>
+<p>第一堂第 1 至 29 頁，第二堂第 30 至 58 頁。每堂預計講解與示範 112 分鐘、實作 48 分鐘、休息 20 分鐘。</p>
+<p class="hint">講師示範 Claude Code，學生用 VS Code 搭配 GitHub Copilot Free。以下為參考時段，包含開檔、等 AI、填表與排錯。離開前請先儲存進度。</p>
 <h3>第一堂　讀懂電影網站與分享需求</h3>
 <ol class="m01agenda">
 <li><b>第 5 頁　00:44–00:50　6 分鐘</b><div>在 <code>aisaclass</code> 雙擊 <code>ready.cmd</code>，核對 Python、核心、8008，再看 VS Code 登入狀態。卡住先記下錯誤，課後補裝。</div></li>
@@ -118,7 +119,7 @@ footer{padding-top:18px}
 <div id="m2" role="tabpanel" aria-labelledby="t2" tabindex="0" style="--theme:var(--g)" hidden>
 <h3>第 3、4 堂　／　選 2，開啟 PromptLab</h3>
 <p><a class="cta flat" href="./學生講義/M02_提示設計.pdf" target="_blank" rel="noopener">開啟學生講義 PDF（46 頁）</a></p>
-<p>第三、四堂各有 48 分鐘學生操作，兩堂共 96 分鐘。老師用 Claude Code 示範。請在下表時段用 VS Code 和 Copilot Free 實作，每堂重新從 00:00 計時。等回覆、核對和存檔都算入操作時間。</p>
+<p>第三、四堂各有 48 分鐘學生操作，兩堂共 96 分鐘。老師用 Claude Code 示範。學生用 VS Code 和 Copilot Free 實作。下表列出各堂的參考時段。等回覆、核對和存檔都算入操作時間。</p>
 <h3>第三堂　自由提問與查證</h3>
 <ol>
 <li><b>第 5 頁　00:10–00:14</b>　在 <code>classroom.cmd</code> 選 2，開啟 <code>workspace\PromptLab\第一次使用.html</code>，連線、自寫會議提示，保留第一稿。</li>
@@ -137,7 +138,7 @@ footer{padding-top:18px}
 <li><b>第 43 頁　02:23–02:30</b>　加入篩選與本機儲存。接著看老師示範重整和 A 至 D 的驗收。</li>
 <li><b>第 45 頁　02:45–02:51</b>　從 E 至 H 選一例和同桌互驗。存好 Todo 五檔，匯出提示、回覆及驗收紀錄，保留完整 PromptLab 供第六堂整合。</li>
 </ol>
-<p class="hint">第 39～46 頁的 Todo 單元共 75 分鐘，老師示範與講評 45 分鐘，你操作 30 分鐘，休息另計。時間到就停手，未完成請保留進度並標記「未驗」。先看示範，課後可再補練。</p>
+<p class="hint">第 39～46 頁的 Todo 單元共 75 分鐘，老師示範與講評 45 分鐘，你操作 30 分鐘，休息另計。未完成請保留進度並標記「未驗」。先看示範，課後可再補練。</p>
 </div>
 <div id="m3" role="tabpanel" aria-labelledby="t3" tabindex="0" style="--theme:var(--p)" hidden>
 <h3>第 5、6 堂　／　選 3，開啟 ContextLab</h3>
@@ -160,14 +161,14 @@ footer{padding-top:18px}
 <li><b>第 20～21 頁</b>　講師各示範 15 分鐘。先核對兩份交件，再用同一組六個案例比較程式結果。</li>
 <li><b>第 22～25 頁</b>　講師重現回報順序錯誤，示範修正與重測，再回顧四個模組如何從需求走到驗收。</li>
 </ol>
-<p><a href="./學生講義/課後補充_代理系統設計41頁.pdf" target="_blank" rel="noopener">課後選讀 41 頁完整版</a>　保留原有頁碼與練習時段。第七堂的進度請以 25 頁正式版為準。</p>
+<p><a href="./學生講義/課後補充_代理系統設計41頁.pdf" target="_blank" rel="noopener">課後選讀 41 頁完整版</a>　選讀版的頁碼與正式版不同。第七堂使用 25 頁正式版。</p>
 </div>
 <p class="alert">第一至六堂切換 VS Code 前先存檔。若選單未帶你進入指定位置，可用「檔案 → 開啟資料夾」手動切換。每個網址的收藏各自獨立，換網站後請重新設定待看清單。</p>
 </section>
 <section id="merge">
 <h2>3　第六堂第 43 頁，把分享和匯出合在一起</h2>
-<p>第五、六堂各有 <strong>48 分鐘學生操作</strong>。開檔、等 AI、存檔、排錯和互驗都在時段內。第 43 頁於 02:35 看講師示範，02:40 整合個人作品，02:55 開始互驗。</p>
-<table id="timer"><thead><tr><th>頁碼</th><th>第六堂時間</th><th>要完成的事</th></tr></thead><tbody>
+<p>第五、六堂各有 <strong>48 分鐘學生操作</strong>。開檔、等 AI、存檔、排錯和互驗都在時段內。第 43 頁示範如何整合個人作品，再與同學互驗。</p>
+<table id="timer"><thead><tr><th>頁碼</th><th>第六堂參考時段</th><th>要完成的事</th></tr></thead><tbody>
 <tr><th>36</th><td>01:00–01:25</td><td>看講師比較規劃，01:12 公布核准單，示範如何復原。</td></tr>
 <tr><th>37</th><td>01:25–01:38</td><td>學生操作 13 分鐘，先備份，用 Ask 取得四個片段並逐格核對。</td></tr>
 <tr><th>38</th><td>01:38–01:50</td><td>先看示範，學生於 01:45–01:50 執行五條命令。</td></tr>
