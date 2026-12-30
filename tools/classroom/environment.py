@@ -56,18 +56,22 @@ def free(port):
 def ready():
     print("✓ Python 3.12（64 位元）", sys.executable)
     for name, cmd, purpose in (("Git", "git", "使用 ZIP 時可略過"),
-                               ("VS Code", "code", "請從開始功能表開啟，登入 Copilot"),
+                               ("VS Code", "code", "先從開始功能表找 Visual Studio Code，若未安裝請看第 5 頁"),
                                ("Node.js", "node", "沒有 Node.js 會略過部分前端測試")):
         path = shutil.which(cmd)
         print(("✓ " if path else "○ ") + name, path or ("找不到指令。" + purpose))
-    print("Copilot 需在 VS Code 登入並有可用額度。請用自己的帳號確認。")
+    print("第 6 頁　先選 1 建立練習，再重開 classroom.cmd 選 V、1 開專案。")
     for k, p in PORTS.items():
         print(f"  {p}  {'整合' if k=='final' else '模組'+k}　" +
               ("可用" if free(p) else "已使用，請核對舊網站視窗"))
     if inspect_env() and kernel_ok():
-        print("✓ 課堂 JupyterLab 與核心已就緒。從 classroom.cmd 選擇上課模組。")
+        print("✓ 課堂 JupyterLab 與核心已就緒。")
+        print("  第 6 頁　Copilot 需另行確認。看到 render.js 後在 Ask 試問「請只回答 OK」。")
+        print(r"  第 9 頁　網站需另外啟動。雙擊 workspace\MovieLab\start.cmd，看見三張電影卡。")
+        print("未連上 AI 仍能閱讀程式與開站。其他模組請執行 classroom.cmd 選課。")
         return 0
     print("下一步：請在專案根目錄執行 setup.cmd，完成後再按 ready.cmd。")
+    print("若安裝視窗正在下載，請勿重複啟動。保留視窗，先做第 5 頁安裝 VS Code。")
     return 1
 
 
@@ -86,7 +90,7 @@ def install():
                       cwd=ROOT).returncode:
         raise ValueError("共用環境版本有誤。請先更名保存 .venv，以 Python 3.12 x64 重試。")
     if not inspect_env():
-        print("[2/3] 安裝 JupyterLab、網站和驗收工具。第一次需要網路。")
+        print("[2/3] 安裝 JupyterLab、網站和驗收工具。下載時保留此視窗，先做第 5 頁安裝 VS Code。")
         # requirements-dev includes the classroom dependencies, nbformat and nbclient.
         subprocess.run(py + ["-m", "pip", "install", "--require-virtualenv",
                              "--no-input", "--disable-pip-version-check", "--only-binary=:all:",

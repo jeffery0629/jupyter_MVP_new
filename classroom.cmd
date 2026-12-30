@@ -25,7 +25,7 @@ for /f "delims=" %%P in ('where.exe python.exe 2^>nul ^| findstr.exe /v /i /l /c
   if not errorlevel 1 set "PY312=%%P"
 )
 if defined PY312 goto :run
-echo 找不到 Python 3.12（64 位元）。請先打開「第一次使用.html」依圖安裝，重新開啟 ready.cmd。
+echo 找不到 Python 3.12（64 位元）。從 aisaclass 的「第一次使用.html」按第 3 頁圖解安裝 3.12.10，再重開 ready.cmd。
 set "RC=2"
 goto :return
 :run

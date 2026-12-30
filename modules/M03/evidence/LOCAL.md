@@ -1,6 +1,6 @@
 # 第 26 頁　先核對一組看得見的請求與回覆
 
-在檔案總管開啟有 `lab.py` 的 `ContextLab`，網址列輸入 `powershell`，按 Enter，執行下列命令。
+由講師示範，學生課後可選做。在檔案總管開啟有 `lab.py` 的 `ContextLab`，網址列輸入 `powershell`，按 Enter，執行下列命令。
 
 ```powershell
 .\py.cmd lab.py 910001 --trace

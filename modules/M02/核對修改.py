@@ -1,4 +1,4 @@
-"""PromptLab 第 14、19 頁。只讀比較本檔旁邊的 movie，完全不執行該專案。"""
+"""PromptLab 第 17、31、32 頁。只讀比較本檔旁邊的 movie，完全不執行該專案。"""
 import argparse
 import hashlib
 import json
@@ -13,10 +13,10 @@ DESCRIPTIONS = {26, 32, 34}
 EXPECTED = {'.env.example': '163a0ee70dd7333f79b11a95b80a6dce985ca1f47fe56a624d1e274742f52e09',
  '.gitignore': '940005c82c771a700a4db3080f16fb4a51c85a90e9a7817e45b490d58ad77e40',
  'AGENTS.md': '4a4ba17d280f2a3c29213fdcbfcd8a8eb2857801e861d8136ce8cd0ebda0f6ea',
- 'README.md': '5058709750c5cb7b72da2ffa5509634fdb07f2916eb51339ef6d38bb56f33d70',
+ 'README.md': '72eb64da439a950aba55b1bfe90f44c68bf03f6593e6770e029f5d5d6c898bfa',
  'build_modules.py': 'b1474f7111037d320d1838eef0bbdcfcddf1cf32dd98b386226391c558976585',
  'docs/maintainer-guide.md': 'a624d8f304c1d346bdd88a99ad6b0f1a92159c658f77a5de0b3c0943c5325306',
- 'docs/student-guide.md': 'aae3a2b358986116386cf5f531fa9c9929c2955d9aeb43c9b85fb3c754d48641',
+ 'docs/student-guide.md': '070ac06f920e7a3de054fe50e93ef640da5df262d395e6c0388b3de25f2fd814',
  'movieapp/__init__.py': '6da2c32edac1966a5102caa1a829bfefadc8477d28ceaf5411e6065a57463fed',
  'movieapp/config.py': 'cabd4298d26916c91199863600e2b2a2bcdcc75d62aeacc187a1db5368b77191',
  'movieapp/demo.py': 'f9f1f43305089928200c6dfa705020872afaec20bb9ba3f046f06d332dadf566',
@@ -255,12 +255,17 @@ def verify(mode):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     choices = parser.add_mutually_exclusive_group()
-    choices.add_argument("--start", action="store_true", help="第 14 頁，確認起始版")
-    choices.add_argument("--after", action="store_true", help="第 19 頁，重建後比對")
-    choices.add_argument("--before", action="store_true", help="重建前檢查，等同預設選項")
+    choices.add_argument("--start", action="store_true", help="第 17 頁確認起始版，第 32 頁還原後複查")
+    choices.add_argument("--after", action="store_true", help="第 31 頁，重建後比對")
+    choices.add_argument("--before", action="store_true", help="第 31 頁，重建前檢查，等同預設選項")
     flags = parser.parse_args()
     try:
         sys.exit(verify("start" if flags.start else "after" if flags.after else "before"))
+    except json.JSONDecodeError as error:
+        print("Notebook 的 JSON 格式無法解析。請先停止，不要重建。", error)
+        print("第 32 頁：另存故障稿到 movie 外，核對本輪變更，復原後用 --start 檢查起點。")
+        print("請看「第一次使用.html」的復原步驟，不要直接修改 JSON。")
+        sys.exit(2)
     except (OSError, TypeError, UnicodeError, ValueError, KeyError, AttributeError) as error:
         print("核對未完成，請檢查檔名、儲存格式及 Notebook 結構。", error)
         sys.exit(2)

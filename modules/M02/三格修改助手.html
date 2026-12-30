@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>第 32 頁｜三格修改助手</title>
+<style>
+:root{--navy:#103351;--blue:#105db4;--green:#006f64;--purple:#6434af;--brown:#924600;--edge:#bad0e3;--paper:#f3f8fd}
+*{box-sizing:border-box}body{margin:0;font:18px/1.7 "Microsoft JhengHei","PingFang TC",sans-serif;color:var(--navy);overflow-wrap:anywhere}
+header{background:var(--navy);border-bottom:.35rem solid #23b898;color:white}
+main,header>div{max-width:1030px;padding:1.4rem clamp(1rem,4vw,3rem);margin:auto}
+h1,h2,h3{line-height:1.38;margin:.4rem 0}h1{font-size:clamp(1.7rem,5vw,2.4rem)}h2{font-size:1.4rem;color:var(--blue)}h3{font-size:1.1rem}header b{font-size:1rem;color:#99e9db}
+section{padding:.7rem 0 1.8rem}section+section{border-top:1px solid var(--edge);padding-top:1.5rem}p{margin:.5rem 0}
+code,textarea,pre{font:1rem/1.6 Consolas,"Microsoft JhengHei",monospace}code{color:var(--blue);background:var(--paper);padding:.1rem .25rem}
+ol{padding-left:1.55rem}li{margin:.35rem 0}button,input{font:inherit;max-width:100%}
+input[type=file]{display:block;padding:.5rem 0;margin:.3rem 0}input[type=checkbox]{width:1.1rem;height:1.1rem;vertical-align:middle}
+button{padding:.48rem 1.15rem;background:var(--blue);color:white;border:0;border-radius:5px;font-weight:bold;cursor:pointer}
+button:hover{background:var(--navy)}button:disabled{background:#61768b;color:white;cursor:not-allowed}
+#download:enabled{background:var(--green)}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #e59b09;outline-offset:3px}
+label{display:block;font-weight:bold;margin:1.1rem 0 .3rem}a{color:var(--blue);font-weight:bold;text-underline-offset:.2rem}
+textarea{resize:vertical;width:100%;display:block;padding:1rem;margin:.2rem 0 1.2rem;min-height:8rem;color:var(--navy);border:1px solid #77a0c4;border-radius:4px;background:var(--paper)}
+pre{margin:.5rem 0 1rem;padding:.8rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4fc;border-left:4px solid #5b83b3}
+pre.change{background:#e2f6ed;border-color:var(--green);color:#064940}
+.notice{padding:.7rem 1rem;border-left:4px solid var(--purple);background:#f4effc}
+.msg{font-weight:bold;color:var(--green)}.msg.bad{color:#8c3315;background:#fff2e5;padding:.5rem 1rem;border-left:4px solid #b55601}
+summary{font-weight:bold;cursor:pointer;color:var(--purple)}details{padding:.7rem 0}
+article{margin:1.4rem 0;padding-top:.5rem}article h3{color:var(--purple)}#diff{scroll-margin-top:1rem}
+@media(max-width:640px){body{font-size:17px}pre,code,textarea{font-size:.96rem}}
+</style>
+</head>
+<body>
+<header><div><b>PromptLab　／　第 32 頁　／　B 路線</b><h1>三格修改助手</h1>
+<p>先看 18 分鐘示範。00:30–00:42 重啟網站、把審過的三段程式放回 Notebook 05 並執行五步核對，時間到先保留進度。全程在此分頁處理，只產生下載檔，不會上傳、執行片段或覆寫原稿。</p></div></header>
+<main>
+<section>
+<h2>1　先確認練習副本已回到起點</h2>
+<ol>
+<li>保留第 25 頁放在 <code>movie</code> 外的乾淨備份。如果 AI 的修改失敗，先將故障稿另存，再<a href="第一次使用.html#rescue">依說明復原本輪修改</a>。不要把其他作品一起復原。</li>
+<li>在 <code>workspace\PromptLab\movie</code> 開啟 PowerShell，輸入下方指令。若有錯誤，先停下並保留結果。</li>
+</ol>
+<pre>..\py.cmd ..\核對修改.py --start</pre>
+<label for="original">看到「起點符合課堂版本」後，從 movie\notebooks 選擇 05_接成服務.ipynb</label>
+<input type="file" id="original" accept=".ipynb">
+<p id="fileMsg" class="msg" role="status">尚未選取檔案。</p>
+</section>
+<section>
+<h2>2　分開貼入 Copilot 提供的三段程式</h2>
+<p>用 Ask 請 AI 按照你的規格提供三段可直接插入的純文字。只貼新增內容，不貼原本整格、<code>%%writefile</code>、Markdown 圍欄或解說。三段請沿用同一套名稱。</p>
+<p class="notice">片段由你審查。確認沒有額外按鈕、外傳、網路存取或刪除資料的操作。若看不懂，請先讓 AI 解釋，再和同桌核對。離開本頁前請另存需要的文字。</p>
+<label for="css">第 27 格　styles.css　按鈕與對話框樣式</label>
+<p>助手會加在 <code>.watchlist-count</code> 區塊之後。請確認 CSS 選擇器與按鈕、對話框用的名稱相同。</p>
+<textarea id="css" rows="5" spellcheck="false" placeholder="貼上本次新增的 CSS 規則" autocomplete="off"></textarea>
+<label for="action">第 33 格　actions.js　點擊後執行的分享函式</label>
+<p>助手會加在 <code>removeFromWatchlist()</code> 之後。請檢查點擊時才讀取 <code>state.watchlist</code>，每行一部。零筆要能顯示「目前沒有待看電影」。</p>
+<textarea id="action" rows="7" spellcheck="false" placeholder="貼上完整的具名分享函式，含開頭與結尾" autocomplete="off"></textarea>
+<label for="button">第 35 格　render.js　待看區的分享按鈕</label>
+<p>只貼一個 <code>el("button", …)</code> 表達式，包含按鈕文字和 <code>onClick</code>。助手會將它接到待看筆數之後，自動處理外層逗號與括號。</p>
+<textarea id="button" rows="4" spellcheck="false" placeholder="貼上 el(...)，不要複製整段 renderWatchlist" autocomplete="off"></textarea>
+<button id="preview" type="button" disabled>預覽三處差異</button>
+<p id="previewMsg" class="msg" role="status"></p>
+</section>
+<section id="diff" hidden>
+<h2>3　檢查插入位置與前後文</h2>
+<p>每處都顯示修改前與修改後。請特別檢查按鈕的函式名稱、括號及逗號。預覽只確認結構與插入範圍，還要自己執行五步核對與瀏覽器驗收。</p>
+<div id="comparison"></div>
+<label><input type="checkbox" id="approved"> 我已保留原稿，確認只改這三格，並逐段審查過內容。</label>
+<button id="download" type="button" disabled>下載 05_接成服務.ipynb</button>
+<p role="status" class="msg" id="result"></p>
+</section>
+<section>
+<h2>4　下載後只替換自己的練習檔</h2>
+<ol>
+<li>確認下載成功，先關閉編輯器中舊的 Notebook 05。檔名若有「(1)」等附加字樣，先在檔案總管開啟副檔名顯示，確認名稱和副檔名完全正確。</li>
+<li>只替換 <code>workspace\PromptLab\movie\notebooks\05_接成服務.ipynb</code>。不要修改根目錄的原始 Notebook，保留獨立備份。</li>
+<li>回到同一個 <code>movie</code> 的 PowerShell，照第 31 頁逐行執行。第一行不加 <code>--start</code>。遇錯就停，核對差異後再處理。</li>
+</ol>
+<pre id="commands">..\py.cmd ..\核對修改.py
+..\py.cmd build_modules.py
+..\py.cmd ..\核對修改.py --after
+..\py.cmd build_modules.py --check
+..\py.cmd -m unittest discover -s tests -v</pre>
+<p>重建後先讓 8010 的分頁載入一次新版。<a href="第一次使用.html#test">回到第 35 頁驗收</a>，在同一分頁依序分享兩部、一部、零部，中間不重整。01:11 前留存三次分享結果，回到網站視窗按 Ctrl+C。收藏重整和網路請求由講師另外示範。</p>
+</section>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const inputs=[$('css'),$('action'),$('button')];
+const originalHash="8a6647520c23662175dbf6fefd2404a23853196556da1b28db99585e0ccbb75d";
+const filename="05_接成服務.ipynb";
+let book=null, edited=null, revision=0;
+function say(id,message,bad=false){$(id).textContent=message;$(id).classList.toggle('bad',bad)}
+function invalidate(){
+ edited=null;$('approved').checked=false;$('diff').hidden=true;
+ $('download').disabled=true;$('comparison').replaceChildren();
+ say('result','');say('previewMsg','');
+}
+function normalized(s){return s.replace(/\r\n?/g,"\n")}
+function source(cell){
+ if(typeof cell.source==='string')return normalized(cell.source);
+ if(Array.isArray(cell.source)&&cell.source.every(x=>typeof x==='string'))return normalized(cell.source.join(''));
+ throw Error('有儲存格缺少文字。請核對第 25 頁保留的乾淨備份。');
+}
+function stable(x){
+ if(x===null||typeof x!=='object')return JSON.stringify(x);
+ if(Array.isArray(x))return '['+x.map(stable).join(',')+']';
+ return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+stable(x[k])).join(',')+'}';
+}
+async function digest(n){
+ if(!globalThis.crypto?.subtle)throw Error('此瀏覽器不能比對檔案。請在電腦上用 Edge 或 Chrome 直接開啟本頁，或改用 Notebook 編輯器逐格套入。');
+ const copy={...n,cells:n.cells.map(c=>({...c,source:source(c)}))};
+ const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(stable(copy)));
+ return Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('');
+}
+$('original').addEventListener('change',async()=>{
+ const seq=++revision;
+ book=null;invalidate();$('preview').disabled=true;
+ const file=$('original').files[0];
+ if(!file)return say('fileMsg','尚未選取檔案。');
+ say('fileMsg','正在比對原稿…');
+ try{
+  if(!/\.ipynb$/i.test(file.name)||file.size>1048576||!file.size)throw Error('請選課堂提供的 Notebook 05 起始檔，不要選 ZIP、空白檔或其他檔案。');
+  let n;
+  try{n=JSON.parse((await file.text()).replace(/^\uFEFF/,''))}catch{throw Error('Notebook 的 JSON 格式無法解析。先另存故障稿，再按第 32 頁復原，執行 --start 後重選檔案。')}
+  if(!Array.isArray(n?.cells)||n.cells.length!==57||n.cells.some(c=>!c||typeof c!=='object'))throw Error('這份檔案不符合本課 57 格的 Notebook 05。請從同一份練習的 notebooks 資料夾重新選取。');
+  if(await digest(n)!==originalHash)throw Error('原稿內容、格次、id、執行紀錄或 metadata 已改變。請保留目前作品，核對第 25 頁備份，復原後用 --start 確認，再重新選取。');
+  if(seq!==revision)return;
+  book=n;$('preview').disabled=false;say('fileMsg','已確認 57 格內容和結構符合本課原稿。請貼入三段經過審查的程式。');
+ }catch(e){if(seq===revision)say('fileMsg',e.message,true)}
+});
+for(const node of inputs)node.addEventListener('input',invalidate);
+function snippet(input,i){
+ let v=normalized(input.value).trim();
+ const num=[27,33,35][i];
+ if(!v)throw Error('請先貼入第 '+num+' 格的新增片段。');
+ if(v.length>20000||/^\s*(%%writefile|\x60{3}|~~~|<script|<style)/im.test(v)||v.includes('\0'))throw Error('第 '+num+' 格只要短片段。請移除整格、標籤、說明或程式碼圍欄。');
+ if(i===0&&(!v.includes('{')||!v.endsWith('}')||v.includes('.watchlist-count {')))throw Error('第 27 格請只貼新增的 CSS 規則，保留每組大括號，不含原來的 .watchlist-count。');
+ if(i===1&&(!/(?:\bfunction\s+[\p{ID_Start}_$]|\b(?:let|var|const)\s+[\p{ID_Start}_$])/u.test(v)||!/\bstate\s*\.\s*watchlist\b/.test(v)||/function\s+removeFromWatchlist\s*\(/.test(v)))throw Error('第 33 格請提供按下時讀取 state.watchlist 的完整具名函式，不必附上原本的移除函式。');
+ if(i===2){
+  v=v.replace(/^,\s*/,'').replace(/[,;]\s*$/,'').trim();
+  if(!/^el\s*\(\s*(['"])button\1\s*,\s*\{[\s\S]*\}\s*\)$/.test(v)||!v.includes('分享片單')||!/\bonClick\b/.test(v)||(v.match(/\bel\s*\(\s*['"]button['"]/g)||[]).length!==1)throw Error('第 35 格請只貼一個 el("button", {…})，包含「分享片單」和 onClick。不要連外層的右括號或整個表頭一起貼上。');
+ }
+ return v;
+}
+function unique(s,needle){
+ const idx=s.indexOf(needle);
+ if(idx<0||idx!==s.lastIndexOf(needle))throw Error('無法唯一定位插入點，請保留原檔並改用 Notebook 編輯器核對。');
+ return idx;
+}
+function context(s,i,j){
+ const a=s.slice(0,i).split('\n').slice(-3).join('\n');
+ const b=s.slice(j).split('\n').slice(0,3).join('\n');
+ return a+s.slice(i,j)+b;
+}
+function show(num,label,before,after){
+ const group=document.createElement('article');
+ for(const [tag,content,cls] of [['h3','第 '+num+' 格　'+label,''],['b','修改前',''],['pre',before,''],['b','修改後',''],['pre',after,'change']]){
+  const el=document.createElement(tag);el.textContent=content;if(cls)el.className=cls;group.appendChild(el);
+ }
+ $('comparison').appendChild(group);
+}
+function lines(s){return s.match(/[^\n]*\n|[^\n]+$/g)||[]}
+function preview(){
+ invalidate();
+ if(!book)return say('previewMsg','請先選取通過起點核對的 Notebook 05。',true);
+ try{
+  const [css,fn,button]=inputs.map(snippet);
+  const copy=JSON.parse(JSON.stringify(book));
+  for(const [num,anchor,block,label]of [[27,'.watchlist-count {',css,'styles.css'],[33,'function removeFromWatchlist(movie)',fn,'actions.js']]){
+   const cell=copy.cells[num-1],s=source(cell),start=unique(s,anchor),close=s.indexOf('\n}',start);
+   if(close<0)throw Error('找不到區塊結尾。請保留檔案並請講師協助。');
+   const at=close+2,add='\n\n'+block,newText=s.slice(0,at)+add+s.slice(at);
+   cell.source=lines(newText);
+   show(num,label,context(s,start,at),context(newText,start,at+add.length));
+  }
+  const cell=copy.cells[34],s=source(cell),anchor='el("span", { class: "watchlist-count", text: list.length })),';
+  const index=unique(s,anchor);
+  const changed=anchor.slice(0,-2)+',\n'+button.split('\n').map(l=>'      '+l).join('\n')+'),';
+  const newText=s.slice(0,index)+changed+s.slice(index+anchor.length);
+  cell.source=lines(newText);
+  show(35,'render.js',context(s,index,index+anchor.length),context(newText,index,index+changed.length));
+  edited=copy;$('diff').hidden=false;
+  say('previewMsg','已產生三處預覽。修改任何片段後請重新預覽。');$('diff').scrollIntoView({block:'start'});
+ }catch(e){invalidate();say('previewMsg',e.message,true)}
+}
+$('preview').addEventListener('click',preview);
+$('approved').addEventListener('change',()=>{$('download').disabled=!(edited&&$('approved').checked)});
+$('download').addEventListener('click',()=>{
+ if(!edited||!$('approved').checked)return;
+ const data=new Blob([JSON.stringify(edited,null,1)+'\n'],{type:'application/x-ipynb+json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;
+ document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+ say('result','已要求下載。請查看下載清單，核對檔名並按第 4 步操作。原始檔案仍然保留。');
+});
+</script>
+</body>
+</html>

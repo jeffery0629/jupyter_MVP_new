@@ -12,7 +12,7 @@
     "eol": "lf"
   },
   "README.md": {
-    "sha256": "5058709750c5cb7b72da2ffa5509634fdb07f2916eb51339ef6d38bb56f33d70",
+    "sha256": "72eb64da439a950aba55b1bfe90f44c68bf03f6593e6770e029f5d5d6c898bfa",
     "eol": "lf"
   },
   "build_modules.py": {
@@ -24,7 +24,7 @@
     "eol": "lf"
   },
   "docs/student-guide.md": {
-    "sha256": "aae3a2b358986116386cf5f531fa9c9929c2955d9aeb43c9b85fb3c754d48641",
+    "sha256": "070ac06f920e7a3de054fe50e93ef640da5df262d395e6c0388b3de25f2fd814",
     "eol": "lf"
   },
   "movieapp/__init__.py": {

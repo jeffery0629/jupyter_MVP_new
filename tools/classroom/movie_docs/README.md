@@ -9,7 +9,7 @@
 以下以 **Windows PowerShell、Git、Python 3.12** 為準。先安裝 Git 與 Python 3.12，再在你想放教材的資料夾開啟 PowerShell，逐行執行：
 
 ```powershell
-git clone https://github.com/fadingfire18256/jupyter_MVP_new.git aisaclass
+git clone --branch aisaclass-v1.2.0 --depth 1 https://github.com/jeffery0629/jupyter_MVP_new.git aisaclass
 cd aisaclass
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-classroom.txt

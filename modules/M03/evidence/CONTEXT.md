@@ -1,6 +1,6 @@
 # 上下文設計｜從資料選擇到請求組裝
 
-配合第 7、19、20、31 頁閱讀下列查證步驟。第 24、39 頁的練習請填寫 [SESSION.md](../student/SESSION.md)。這份資料供課堂閱讀，不需另交作業。第 36 頁做兩輪測試時，只貼固定題目與當輪的 AGENTS.md。
+配合第 7、19、20、31 頁閱讀下列查證步驟。第 24 頁的練習請填寫 [SESSION.md](../student/SESSION.md)。這份資料供課堂閱讀，不需另交作業。第 36 頁由講師做兩輪示範時，只貼固定題目與當輪的 AGENTS.md。
 
 ## 第 7 頁　拆解一次電影聊天請求
 
@@ -125,7 +125,7 @@ return searchMovies(applyFilters(mergedMovies(), state.filters), state.search);
 
 ## 第 31 頁　交接時如何保留決策
 
-打開 [DISCUSSION.md](DISCUSSION.md)，依序比較下列三種讀法。第 34 頁再把查證結果寫入四行摘要。
+打開 [DISCUSSION.md](DISCUSSION.md)，依序比較下列三種讀法。第 34 頁由講師示範把查證結果寫入四行摘要。
 
 |讀法|比較方式|核對問題|
 |---|---|---|

@@ -91,8 +91,8 @@ Git 尚不熟悉時，先把自己的 Notebook 複製到專案外的作業資料
 若講師指定版本標籤，以該標籤下載，例如：
 
 ```powershell
-# class-v1.0 是範例，請替換成講師已發布的標籤。
-git clone --branch class-v1.0 https://github.com/fadingfire18256/jupyter_MVP_new.git aisaclass-v1
+# 已下載學生整合包時可略過。下方指令會建立新副本。
+git clone --branch aisaclass-v1.2.0 --depth 1 https://github.com/jeffery0629/jupyter_MVP_new.git aisaclass-v1.2.0
 ```
 
 不要為了讓 `git pull` 成功而丟棄尚未備份的練習。作業繳交前，先檢查儲存格與輸出沒有個人金鑰。

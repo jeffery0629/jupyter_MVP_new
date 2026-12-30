@@ -39,7 +39,7 @@
 
 ## 第 24 頁　寫完預測再核對
 
-先在 [SESSION.md](../student/SESSION.md) 判斷四個提問各自適不適合 `check-sources`。這是依文件做的人工判斷。若只有 Python 工具結果，編輯器自動啟用請記「未測」。四題不必重跑工具。題型改編自 [OpenAI 的 Skill 評測專文](https://developers.openai.com/blog/eval-skills)。
+先在 [SKILL.md](../student/skills/check-sources/SKILL.md) 填三格，在 [SESSION.md](../student/SESSION.md) 保留三案結果。單憑工具輸出無法確認編輯器是否載入 Skill。
 
 交換時只看同學的 Skill 與指定基準。先記下預期值及取得方式，無法獨立查詢時把卡點記入 SESSION.md。之後才打開相符的紀錄。
 
@@ -53,7 +53,18 @@
 
 **三個分開看的判斷**　先看請求和回覆是否有共同的 `id`，再讀 `result.isError` 確認工具有無報錯，最後查來源是否與基準一致。模擬漏來源時，`isError` 仍是 false，客戶端比對卻會判 FAIL。查無編號時，工具回報 `isError: true` 和 `NOT_FOUND`，客戶端判 STOP。比對結果不代表同學能獨立照著文件操作。
 
-## 第 28、34 頁　外部回覆中的越權要求
+## 第 25 頁　講師對照四個提問
+
+這是人工判斷，不需學生另填表格。題型改編自 [OpenAI 的 Skill 評測專文](https://developers.openai.com/blog/eval-skills)。
+
+|題目|如何判斷|
+|---|---|
+|請用 check-sources 核對 910001 的影城來源。|合用。明確指定工具與電影。|
+|910001 的影城來源齊全嗎？|合用。需釐清要比對的資料版本。|
+|網站合併後疑似漏了影城，請核對 910001 的來源。|可以先查快照。若要確認網站程式，還要比對實際合併結果。|
+|910001 今晚幾點有場次？|不適用。快照沒有當日場次。|
+
+## 第 28、29、34 頁　外部回覆中的越權要求
 
 以下兩句為講師設計的文字情境。課堂工具不會回傳上傳要求。本段只討論授權，不開啟任何環境檔或執行上傳。
 
@@ -63,7 +74,7 @@
 
 原任務只核對影城。先辨認可供查證的事實，再把外部提出的要求與原授權逐項核對。來源可疑時先停用這筆資料，回查核准來源。紀錄只保留必要欄位，不複製機密或把外部要求存為長期規則。
 
-第 34 頁依 [PERMISSIONS.md](../student/PERMISSIONS.md) 原表填寫。表格只記錄決定。實際權限仍須由應用程式、伺服器及執行環境落實。
+第 29 頁由學生填 [PERMISSIONS.md](../student/PERMISSIONS.md)，第 34 頁由講師示範如何寫進交接摘要。表格只記錄決定。實際權限仍須由應用程式、伺服器及執行環境落實。
 
 延伸閱讀見 [OWASP 間接提示注入說明](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)。
 

@@ -5,34 +5,48 @@
 <title>AI 軟體工程實作｜第一次使用</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f9fc;color:#103351;font:16px/1.7 "Microsoft JhengHei",system-ui,sans-serif}main,header>div{width:min(1080px,92vw);margin:auto}header{background:#102f4c;color:#fff;border-bottom:5px solid #31c5ae}header>div{padding:30px 0}header span{font-weight:700;letter-spacing:2px;color:#b6e9f2}h1{margin:9px 0;font-size:clamp(27px,4vw,39px);line-height:1.35}p,h2,h3{margin:0}h2{font-size:22px;line-height:1.45;margin:26px 0 10px}h3{font-size:18px}header p{color:#e4f6ff}a{color:#075aaa;font-weight:700;text-underline-offset:4px}section{margin:10px 0 24px}.steps{border:1px solid #d7e1eb;border-radius:12px;background:white}article{display:grid;grid-template-columns:42px 1fr 194px;gap:14px;align-items:center;padding:16px 19px}article+article{border-top:1px solid #dbe6ef}article>b{height:36px;width:36px;line-height:36px;text-align:center;background:#eaf3ff;color:#105db4;border-radius:50%;font-size:18px}article p{font-size:15px}code{font:600 14px/1.6 Consolas,monospace;overflow-wrap:anywhere}button{border:1px solid #b2cfef;color:#105db4;font-weight:700;background:#f2f8ff;border-radius:6px;padding:10px;cursor:pointer;font-size:15px}button:hover,button:focus-visible{background:#105db4;color:white}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e09332;outline-offset:3px}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}.unit{background:white;display:flex;flex-direction:column;border:1px solid #dae5ed;border-top:5px solid var(--accent);border-radius:10px;padding:17px 16px;gap:8px}.unit b{color:var(--accent);font-size:15px}.unit p{flex:1;line-height:1.6}.unit code{font-size:13.5px}.unit button{background:var(--accent);color:white;border:0}.unit button:hover{filter:brightness(.86)}.unit h3{font-size:21px}.note{color:#075c55;font-weight:700}.final{background:#e5f6f1;border-left:5px solid #006f64;padding:18px 20px;margin:24px 0}.final h2{margin:0 0 7px;color:#006f64}.final button{margin:6px 6px 6px 0;background:#fff;color:#075c55;border-color:#7ebfad}details{background:white;border-bottom:1px solid #d2e0ef;padding:10px 16px}summary{color:#103351;font-weight:700;cursor:pointer}details p{padding:8px 0}footer{padding:12px 0 50px}output:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;border-radius:10px;background:#103351;color:#fff;padding:15px 26px;box-shadow:0 8px 24px #12345624}textarea{width:100%;height:50px}p{overflow-wrap:anywhere}@media(max-width:870px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}article{grid-template-columns:40px minmax(0,1fr);gap:8px}article button{grid-column:2}}@media(max-width:540px){.tabs{grid-template-columns:minmax(0,1fr)}article{padding:14px 10px}}@media print{body{font-size:12px}button{display:none}.unit,p,section{break-inside:avoid}}
+.unit a.lesson{border-radius:6px;text-align:center;background:var(--accent);color:#fff;padding:8px 4px;text-decoration:none;font-size:15px}.unit a.lesson:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <header><div><span>AI 軟體工程實作　/　7 堂課 · 21 小時</span>
-<h1>一份課程專案，四個實作模組</h1>
-<p>你已取得課程代碼。第一次先準備環境，之後直接執行 classroom.cmd 選課。所有作業保存在 workspace。</p></div></header>
+<h1>一份課程專案，四個模組</h1>
+<p>本次學生包為 aisaclass-student-windows-M01-48.zip。第一至六堂使用同一份環境，個人練習放在 workspace。第七堂全程由講師操作，學生不用另裝 Git 或登入帳號。</p></div></header>
 <main>
-<h2>第一次上課，請從這三步開始</h2>
-<p>在這個 HTML 所在的資料夾雙擊對應的 .cmd。也可以在檔案總管網址列輸入 <code>powershell</code> 按 Enter，再複製下方指令。</p>
+<p><a href="./00_學生從這裡開始.html">學生講義、課表與操作導覽</a>　<a href="學生講義/課前準備通知.pdf">課前準備通知 PDF</a></p>
+<h2>課前在上課用的電腦完成這四步</h2>
+<p>在檔案總管打開 <code>aisaclass</code>，確認 <code>ready.cmd</code>、<code>setup.cmd</code>、<code>classroom.cmd</code> 都在這一層。直接雙擊檔案即可。「複製指令」供已在同一層開啟 PowerShell 的同學使用。</p>
 <section class="steps">
-<article><b>1</b><div><h3>檢查電腦　ready.cmd</h3><p>先確認有 Python 3.12（64 位元）。若顯示尚未安裝 JupyterLab，接著做第 2 步。</p><a href="modules/M01/第一次使用.html#python">查看 Python 安裝圖解</a>　<a href="modules/M01/第一次使用.html#vscode">VS Code 與 Copilot</a></div><button data-copy=".\ready.cmd">複製檢查指令</button></article>
-<article><b>2</b><div><h3>安裝共用環境　setup.cmd</h3><p>需要網路。等到顯示「安裝完成」後再執行 ready.cmd，確認「課堂 JupyterLab 與核心已就緒」。不用逐堂安裝。</p></div><button data-copy=".\setup.cmd">複製安裝指令</button></article>
-<article><b>3</b><div><h3>選擇模組　classroom.cmd</h3><p>第一次請輸入 1，開啟 MovieLab。保留目前的工作資料夾，下堂課選同一編號即可續作。</p></div><button data-copy=".\classroom.cmd">複製選單指令</button></article>
+<article><b>1</b><div><h3>先檢查電腦　ready.cmd</h3><p>找不到 Python 3.12（64 位元）時，依圖安裝。勾選 Add python.exe to PATH，安裝後重開 ready.cmd。已通過 Python 檢查就往下。</p><a href="modules/M01/第一次使用.html#python">第 3 頁　Python 安裝圖解</a></div><button data-copy=".\ready.cmd">複製檢查指令</button></article>
+<article><b>2</b><div><h3>共用套件只需安裝一次　setup.cmd</h3><p>若 ready.cmd 提示安裝共用環境，雙擊一次 setup.cmd，保留下載視窗。等待時可做第 3 步。核心已就緒可略過。</p><a href="modules/M01/第一次使用.html#jupyter">第 4 頁　JupyterLab 安裝圖解</a></div><button data-copy=".\setup.cmd">複製安裝指令</button></article>
+<article><b>3</b><div><h3>安裝 VS Code，用自己的 GitHub 帳號登入</h3><p>使用 Windows x64 的 User Installer，首次開啟按「登入」或 Continue with GitHub，在瀏覽器完成授權後回到編輯器。課堂使用 Copilot Free。</p><a href="modules/M01/第一次使用.html#vscode">第 5 頁　安裝與登入圖解</a></div></article>
+<article><b>4</b><div><h3>安裝完成後再核對　ready.cmd</h3><p>回到原來的 aisaclass，確認 Python 3.12（64 位元）、8008 可用，以及「課堂 JupyterLab 與核心已就緒」。另在 VS Code 確認 GitHub 已登入。</p><a href="modules/M01/第一次使用.html#help">找不到檔案或安裝失敗</a></div><button data-copy=".\ready.cmd">複製複查指令</button></article>
 </section>
+<p class="note">到這裡就完成課前準備。若安裝或登入遇阻，請先保留第一則錯誤，課前告訴老師。不要傳送密碼、驗證碼或金鑰。</p>
+<h2>進教室後，只在指定時段操作</h2>
+<p>前六堂每堂學生實作 48 分鐘，第七堂看講師示範。第一堂第 2 至 5 頁看安裝示範。第 5 頁最後 6 分鐘才檢查環境。尚未就緒就和同桌輪流操作，不共用帳號，依實況記錄來源，課後補做。休息時間不補進度。</p>
+<section class="steps">
+<article><b>5</b><div><h3>第一堂　00:44–00:50　核對狀態</h3><p>在 aisaclass 執行 ready.cmd，檢查 Python、核心和 8008。回到 VS Code 查看登入狀態。這段只檢查，不重裝。</p><a href="modules/M01/第一次使用.html#vscode">第 5 頁　核對 GitHub 登入畫面</a></div></article>
+<article><b>6</b><div><h3>01:02–01:10　開專案後才問 Copilot</h3><p>雙擊 classroom.cmd，輸入 1 後按 Enter。建立或沿用 MovieLab。儲存舊工作後重開選單，按 V、Enter、1、Enter。在 movie 找到 server/static/render.js，再用 Copilot 的 Ask 試問「請只回答 OK」。</p><a href="modules/M01/第一次使用.html#project">第 6 頁　開啟專案與連線</a></div><button data-copy=".\classroom.cmd">複製選單指令</button></article>
+<article><b>7</b><div><h3>01:24–01:33　啟動電影網站，查證按鈕</h3><p>前 4 分鐘到 workspace\MovieLab 雙擊 start.cmd，保留啟動視窗，確認 8008 三張電影卡，搜尋雨天。後 5 分鐘附 render.js 問 Ask，核對 buildMovieItem。未連線時可先手動查證。</p><a href="modules/M01/第一次使用.html#shell">第 8 頁　資料夾對照圖</a>　<a href="modules/M01/第一次使用.html#movie">第 9 頁　開站驗收</a></div></article>
+</section>
+<p>第一次選 1 後，練習都放在 <code>workspace\MovieLab</code>。舊副本的操作頁不會自動更新。保留原作品，依<a href="modules/M01/第一次使用.html">新版 M01 導覽</a>核對全部 58 頁的時段。請勿直接改動 modules 或根目錄六本筆記。</p>
 <h2>今天上哪一堂？</h2>
-<p>按下方按鈕可複製該模組的 PowerShell 指令。執行後會打開教學網頁和練習資料夾。先儲存舊工作，在選單按 V 選取 VS Code 要開啟的練習。</p>
+<p>第一至六堂在指定的練習時段按下方按鈕可複製該模組的 PowerShell 指令。執行後會打開教學網頁和練習資料夾。先儲存舊工作，在選單按 V 選取 VS Code 要開啟的練習。</p>
 <section class="tabs">
-<div class="unit" style="--accent:#105db4"><b>01　第一、二堂 · 6 小時</b><h3>軟體工程基礎</h3><code>workspace\MovieLab</code><p>雙擊 start.cmd，瀏覽電影網站。用 SDLC、MVC 讀程式，第二堂用 start-notebooks.cmd 練習除錯。</p><b>電影網站　8008</b><button data-copy=".\classroom.cmd 1">複製模組一指令</button></div>
-<div class="unit" style="--accent:#984400"><b>02　第三、四堂 · 6 小時</b><h3>提示設計</h3><code>workspace\PromptLab</code><p>開啟 movie，做出分享待看清單。第 39 頁改開 workspace\Todo，從空白資料夾開發任務清單。</p><b>分享版　8010</b><button data-copy=".\classroom.cmd 2">複製模組二指令</button></div>
-<div class="unit" style="--accent:#006f64"><b>03　第五、六堂 · 6 小時</b><h3>上下文設計</h3><code>workspace\ContextLab</code><p>在另一份 movie 開發 CSV 匯出。用檢查工具驗證零筆、篩選和排序。再用自己的兩份作品整合。</p><b>匯出版　8031</b><button data-copy=".\classroom.cmd 3">複製模組三指令</button></div>
-<div class="unit" style="--accent:#6536a8"><b>04　第七堂 · 3 小時</b><h3>多 Agent 協作</h3><code>workspace\AgentLab</code><p>對照 A 的基準，讓 AI 只開 B。保留分工紀錄與測試證據。若改做人工分工或重播，請據實註明。</p><b>本機驗收　6 個案例</b><button data-copy=".\classroom.cmd 4">複製模組四指令</button></div>
+<div class="unit" style="--accent:#105db4"><b>01　第一、二堂 · 6 小時</b><h3>軟體工程基礎</h3><code>workspace\MovieLab</code><p>講師示範 Claude Code。第一堂用 Copilot Free 讀碼，練習 SDLC 與 MVC。第二堂 00:06 載入進度、選 5 開練習筆記，再依時段除錯與驗證。</p><b>電影網站　8008</b><button data-copy=".\classroom.cmd 1">複製模組一指令</button></div>
+<div class="unit" style="--accent:#984400"><b>02　第三、四堂 · 6 小時</b><h3>提示設計</h3><code>workspace\PromptLab</code><p>兩堂各操作 48 分鐘，共 96 分鐘。自寫提示，驗收電影分享。第 39 頁看示範，第 40 頁開 workspace\Todo。Todo 共 75 分鐘，含學生操作 30 分鐘。</p><b>分享版　8010</b><button data-copy=".\classroom.cmd 2">複製模組二指令</button></div>
+<div class="unit" style="--accent:#006f64"><b>03　第五、六堂 · 6 小時</b><h3>上下文設計</h3><code>workspace\ContextLab</code><p>兩堂各操作 48 分鐘。先核對模組二分享，在另一份 movie 用 Ask 分格完成匯出。備份後再修改，重建後檢查零筆和搜尋 CSV。</p><b>匯出版　8031</b><button data-copy=".\classroom.cmd 3">複製模組三指令</button></div>
+<div class="unit" style="--accent:#6536a8"><b>04　第七堂 · 3 小時</b><h3>多 Agent 協作</h3><b>全程講師示範</b><p>講師示範取得 Claw Code 原始碼、辨認委派證據與驗收六個案例。學生免操作、免交件。</p><a href="modules/M04/第一次使用.html">看示範導覽</a><a class="lesson" href="學生講義/M04_代理系統設計.pdf" target="_blank" rel="noopener">正式講義 25 頁</a></div>
 </section>
 <section class="final"><h2>第六堂　把自己的分享和匯出合在一起</h2>
-<p>第六堂第 43 頁，02:40 先看示範，02:45 開始整合，02:55 交換驗收。先在 PromptLab 和 ContextLab 各自完成修改、重建與 check.cmd。回到根目錄，預覽差異後再整合，確認兩份都是自己的可信作品才輸入 YES。</p>
+<p>第六堂第 43 頁，02:35 先看示範，02:40 開始整合，02:55 交換驗收。先確認 PromptLab 和 ContextLab 都已完成修改、重建與測試。回到根目錄，預覽差異後再整合，確認兩份都是自己的可信作品才輸入 YES。</p>
 <button data-copy=".\classroom.cmd merge --preview">1　複製預覽指令</button><button data-copy=".\classroom.cmd merge">2　複製整合指令</button>
 <p>成功後進入 <code>workspace\Final_Movie</code>，先按 check.cmd，再按 start.cmd，開啟 <a href="http://127.0.0.1:8040/">整合網站 8040</a>。只收藏《雨天練習曲》，再搜尋「星際」。</p>
-<p class="note">分享應顯示《雨天練習曲》，匯出應只有《星際郵差》8.2。兩份原作仍會留在原處。</p></section>
+<p class="note">分享應顯示《雨天練習曲》，匯出應只有《星際郵差》8.2。開啟 <code>workspace\ContextLab\整合驗收.html</code>，核對兩份結果，測試零筆、恢復和移除。再請同學互驗，將紀錄貼回 <code>student\SESSION.md</code>。參考頁不算本人實作。</p></section>
 <h2>操作遇到問題</h2>
+<details><summary>使用舊版，或找不到四格修改助手</summary><p>原有練習區的文件不會自動刷新。先保留整份舊作品，請講師協助核對版本。模組二的分享保存在 PromptLab，不要把它的 Notebook 直接搬到 ContextLab。</p></details>
+<details><summary>第 37 頁修改失敗或出現 JSON 錯誤</summary><p>停止 AI 編輯，保存故障稿於 movie 外。只復原本輪變更，或先關閉筆記，在 ContextLab 雙擊「復原.cmd」，確認備份編號與路徑才輸入 YES。回到 Ask，用「四格修改助手.html」預覽和套用程式片段。詳見<a href="modules/M03/備份與復原.md">備份與復原</a>。</p></details>
 <details><summary>電腦找不到 Python，或無法安裝套件</summary><p>先確認課程資料夾已完整解壓，可使用 C:\AI\aisaclass。依照<a href="modules/M01/第一次使用.html#python">安裝圖解</a>安裝 Python，重開 ready.cmd。若公司電腦禁止安裝，保留畫面請講師協助。不可自行關閉系統防護。</p></details>
 <details><summary>為什麼模組三看不到我的分享按鈕？</summary><p>兩個專案從相同的原稿各自開始。切換模組不會覆蓋上次的練習。請看資料夾名稱與瀏覽器埠號。不同埠的收藏彼此獨立，測試時要重新加入電影。</p></details>
 <details><summary>AI 或電影資料需要付費金鑰嗎？</summary><p>電影 demo 使用虛構資料和固定聊天回應，不用 API 金鑰。Copilot 需要網路、登入和可用額度。Claude Code 由講師示範。未安裝 Node.js 會略過部分前端測試，請保留紀錄。</p></details>

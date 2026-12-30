@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 
-PROGRAM = '''"""第 40 頁的故意錯誤。請先用第 4 案定位原因。"""
+PROGRAM = '''"""正式版第 22 頁、補充版第 40 頁的故意錯誤。請先用第 4 案定位原因。"""
 import json
 from pathlib import Path
 import sys

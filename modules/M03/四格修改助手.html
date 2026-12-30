@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>第 37 頁｜四格修改助手</title>
+<style>
+:root{--navy:#103351;--blue:#105db4;--green:#006f64;--purple:#6434af;--brown:#924600;--edge:#bad0e3;--paper:#f3f8fd}
+*{box-sizing:border-box}body{margin:0;font:18px/1.7 "Microsoft JhengHei","PingFang TC",sans-serif;color:var(--navy);overflow-wrap:anywhere}
+header{background:var(--navy);border-bottom:.35rem solid #23b898;color:white}
+main,header>div{max-width:1030px;padding:1.4rem clamp(1rem,4vw,3rem);margin:auto}
+h1,h2,h3{line-height:1.38;margin:.4rem 0}h1{font-size:clamp(1.7rem,5vw,2.4rem)}h2{font-size:1.4rem;color:var(--blue)}h3{font-size:1.1rem}header b{font-size:1rem;color:#99e9db}
+section{padding:.7rem 0 1.8rem}section+section{border-top:1px solid var(--edge);padding-top:1.5rem}p{margin:.5rem 0}
+code,textarea,pre{font:1rem/1.6 Consolas,"Microsoft JhengHei",monospace}code{color:var(--blue);background:var(--paper);padding:.1rem .25rem}
+ol{padding-left:1.55rem}li{margin:.35rem 0}button,input{font:inherit;max-width:100%}
+input[type=file]{display:block;padding:.5rem 0;margin:.3rem 0}input[type=checkbox]{width:1.1rem;height:1.1rem;vertical-align:middle}
+button{padding:.48rem 1.15rem;background:var(--blue);color:white;border:0;border-radius:5px;font-weight:bold;cursor:pointer}
+button:hover{background:var(--navy)}button:disabled{background:#61768b;color:white;cursor:not-allowed}
+#download:enabled{background:var(--green)}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #e59b09;outline-offset:3px}
+label{display:block;font-weight:bold;margin:1.1rem 0 .3rem}a{color:var(--blue);font-weight:bold;text-underline-offset:.2rem}
+textarea{resize:vertical;width:100%;display:block;padding:1rem;margin:.2rem 0 1.2rem;min-height:8rem;color:var(--navy);border:1px solid #77a0c4;border-radius:4px;background:var(--paper)}
+pre{margin:.5rem 0 1rem;padding:.8rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4fc;border-left:4px solid #5b83b3}
+pre.change{background:#e2f6ed;border-color:var(--green);color:#064940}
+.notice{padding:.7rem 1rem;border-left:4px solid var(--purple);background:#f4effc}
+.msg{font-weight:bold;color:var(--green)}.msg.bad{color:#8c3315;background:#fff2e5;padding:.5rem 1rem;border-left:4px solid #b55601}
+summary{font-weight:bold;cursor:pointer;color:var(--purple)}details{padding:.7rem 0}
+article{margin:1.4rem 0;padding-top:.5rem}article h3{color:var(--purple)}#diff{scroll-margin-top:1rem}
+@media(max-width:640px){body{font-size:17px}pre,code,textarea{font-size:.96rem}}
+</style>
+</head>
+<body>
+<header><div><b>ContextLab　／　第 37 頁　／　Copilot Free</b><h1>四格修改助手</h1>
+<p>01:25–01:38　讓 Ask 提供兩段說明與兩段程式，再逐格審查。這個網頁只在本機預覽並產生下載檔，不會上傳、執行程式或覆蓋原稿。</p></div></header>
+<main>
+<section>
+<h2>1　確認你在匯出練習的副本</h2>
+<p>從 <code>aisaclass\workspace\ContextLab</code> 雙擊 <code>備份.cmd</code>，記下備份名稱。若剛才 AI 改壞檔案，先停止編輯，按<a href="備份與復原.md">備份與復原說明</a>取回本輪原稿。</p>
+<p>在 <code>ContextLab\movie</code> 的 PowerShell 核對起點。遇到錯誤先保留現況，請講師協助。</p>
+<pre>..\py.cmd ..\核對修改.py --start</pre>
+<label for="original">看到「起點符合課堂版本」後，從 movie\notebooks 選取 05_接成服務.ipynb</label>
+<input type="file" id="original" accept=".ipynb">
+<p id="fileMsg" class="msg" role="status">尚未選取檔案。</p>
+</section>
+<section>
+<h2>2　向 Copilot Free 索取四段文字</h2>
+<p>VS Code 只開啟 <code>ContextLab\movie</code>。在新對話選 Ask，附上 <code>AGENTS.md</code> 與 Notebook 05，貼入以下提問。工作區外讀取請按「跳過」。</p>
+<pre id="askPrompt">只讀目前練習副本的 AGENTS.md 和 notebooks/05_接成服務.ipynb，不改檔、不下指令、不連外、不碰環境檔或工作區外的檔案。若無法讀取，請先告知。請依格次（從 1 起算含說明）只回覆四個可各別複製的區塊，依序使用 text、javascript、text、javascript。只給新增內容，不含 JSON、修補檔、%%writefile 或原始整格。
+第 32 格，補一小段繁中說明匯出可見結果及零筆行為。
+第 33 格，在 function addToWatchlist(movie) 前新增一個完整的 function exportVisibleMovies()。點擊才呼叫 visibleMovies()，保留搜尋、篩選及排序後的全部順序。欄位 title 和 meta.vote_average，評分一位小數，缺值空白。將片名內的逗號、引號、換行正確引用。用 Blob 下載 movies.csv，UTF-8 BOM、CRLF、表頭片名,評分。釋放暫存網址。零筆只顯示「目前沒有可匯出的電影」，不下載。
+第 34 格，補一小段繁中說明結果區只顯示一顆按鈕，畫面恢復時清除舊提示。
+第 35 格，在 renderMovieArea(visible) 函式開頭、原有 const stores 前插入程式，只給要插入的內容，不要附函式外框。使用現有 movie-area 和 movie-list，按鈕文字「匯出片單」，綁定 exportVisibleMovies。按鈕與提示只建立一次，使用同一套提示 id，visible.length 大於零就自動清掉舊提示。保留原有搜尋、收藏及排序。第 31 格只讀。</pre>
+<button id="copy" type="button">複製 Ask 提問</button><p id="copyMsg" class="msg" role="status"></p>
+</section>
+<section>
+<h2>3　按格次貼入新增內容</h2>
+<p>請用回覆中各區塊的複製按鈕，跳過區塊外的理由和標題。若 AI 回傳整格、JSON 或修補檔，請先要求它重新分段。</p>
+<p class="notice">助手會檢查原稿與插入位置。執行前仍要人工審查。確認沒有讀取帳號、連線、上傳、刪除資料或修改收藏的操作。無法確認時請暫停，保留回覆供講師核對。</p>
+<label for="doc32">第 32 格　按鈕按下後，匯出哪些資料？</label>
+<textarea id="doc32" rows="3" spellcheck="false" placeholder="只貼一段說明，追加到第 32 格末尾。"></textarea>
+<label for="action">第 33 格　actions.js 匯出函式</label>
+<textarea id="action" rows="7" spellcheck="false" placeholder="貼入完整的 function exportVisibleMovies() { … }，不貼 addToWatchlist。"></textarea>
+<label for="doc34">第 34 格　如何避免按鈕重複及提示殘留？</label>
+<textarea id="doc34" rows="3" spellcheck="false" placeholder="只貼一段說明，追加到第 34 格末尾。"></textarea>
+<label for="render">第 35 格　render.js 按鈕、事件與零筆提示</label>
+<textarea id="render" rows="7" spellcheck="false" placeholder="只貼 renderMovieArea(visible) 內、原有 const stores 前的新程式。不要貼函式外框。"></textarea>
+<button id="preview" type="button" disabled>預覽四處差異</button>
+<p id="previewMsg" class="msg" role="status"></p>
+</section>
+<section id="diff" hidden>
+<h2>4　確認四個插入位置及內容</h2>
+<p>核對第 33 格的資料來源、第 35 格的事件綁定與提示 id。預覽只檢查結構，下載後仍須自行重建、測試及驗收。</p>
+<div id="comparison"></div>
+<label><input type="checkbox" id="approved"> 我已保留乾淨備份，審過兩段說明及兩段程式，確認只有授權內容。</label>
+<button id="download" type="button" disabled>下載 05_接成服務.ipynb</button>
+<p role="status" class="msg" id="result"></p>
+</section>
+<section>
+<h2>5　替換本次練習的 Notebook 05</h2>
+<ol>
+<li>在檔案總管開啟副檔名顯示。確認下載的檔名為 <code>05_接成服務.ipynb</code>，若有「(1)」等附加字樣，先在下載資料夾內改成正確檔名。注意避免同名覆蓋其他人的檔案。</li>
+<li>關閉編輯器內舊的 Notebook 05。從下載資料夾複製完成稿，僅替換 <code>workspace\ContextLab\movie\notebooks\05_接成服務.ipynb</code>。不要更動根目錄或 PromptLab。備份請留在 movie 外。</li>
+<li>01:38 先看示範，01:45 開始在 <code>ContextLab\movie</code> 逐行執行。第一次核對不加 <code>--start</code>。只有第一步符合才重建，後續任一步出錯也要停下。</li>
+</ol>
+<pre id="commands">..\py.cmd ..\核對修改.py
+..\py.cmd build_modules.py
+..\py.cmd ..\核對修改.py --after
+..\py.cmd build_modules.py --check
+..\py.cmd -m unittest discover -s tests -v</pre>
+<p>回到 <a href="第一次使用.html">第 40、41 頁的指引</a>，在 8031 實際試按「匯出片單」。打開<a href="檢查CSV.html">檢查 CSV</a>，選對情境及剛下載的檔案，確認片名、評分與順序。</p>
+</section>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const inputs=[$('doc32'),$('action'),$('doc34'),$('render')];
+const originalHash="8a6647520c23662175dbf6fefd2404a23853196556da1b28db99585e0ccbb75d";
+const filename="05_接成服務.ipynb";
+let book=null, edited=null, revision=0;
+function say(id,message,bad=false){$(id).textContent=message;$(id).classList.toggle('bad',bad)}
+function invalidate(){
+ edited=null;$('approved').checked=false;$('diff').hidden=true;
+ $('download').disabled=true;$('comparison').replaceChildren();
+ say('result','');say('previewMsg','');
+}
+function normalized(s){return s.replace(/\r\n?/g,"\n")}
+function source(cell){
+ if(typeof cell.source==='string')return normalized(cell.source);
+ if(Array.isArray(cell.source)&&cell.source.every(x=>typeof x==='string'))return normalized(cell.source.join(''));
+ throw Error('有儲存格缺少文字。請核對第 37 頁保留的乾淨備份。');
+}
+function stable(x){
+ if(x===null||typeof x!=='object')return JSON.stringify(x);
+ if(Array.isArray(x))return '['+x.map(stable).join(',')+']';
+ return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+stable(x[k])).join(',')+'}';
+}
+async function digest(n){
+ if(!globalThis.crypto?.subtle)throw Error('此瀏覽器不能比對檔案。請在電腦上用 Edge 或 Chrome 直接開啟本頁，或改用 Notebook 編輯器逐格套入。');
+ const copy={...n,cells:n.cells.map(c=>({...c,source:source(c)}))};
+ const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(stable(copy)));
+ return Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('');
+}
+$('original').addEventListener('change',async()=>{
+ const seq=++revision;
+ book=null;invalidate();$('preview').disabled=true;
+ const file=$('original').files[0];
+ if(!file)return say('fileMsg','尚未選取檔案。');
+ say('fileMsg','正在比對原稿…');
+ try{
+  if(!/\.ipynb$/i.test(file.name)||file.size>1048576||!file.size)throw Error('請選課堂提供的 Notebook 05 起始檔，不要選 ZIP、空白檔或其他檔案。');
+  let n;
+  try{n=JSON.parse((await file.text()).replace(/^\uFEFF/,''))}catch{throw Error('Notebook 的 JSON 格式無法解析。先另存故障稿，再按第 37 頁指引復原，執行 --start 後重選檔案。')}
+  if(!Array.isArray(n?.cells)||n.cells.length!==57||n.cells.some(c=>!c||typeof c!=='object'))throw Error('這份檔案不符合本課 57 格的 Notebook 05。請從同一份練習的 notebooks 資料夾重新選取。');
+  if(await digest(n)!==originalHash)throw Error('原稿內容、格次、id、執行紀錄或 metadata 已改變。請保留目前作品，核對第 37 頁備份，復原後用 --start 確認，再重新選取。');
+  if(seq!==revision)return;
+  book=n;$('preview').disabled=false;say('fileMsg','已確認 57 格內容和結構符合本課原稿。請貼入兩段說明及兩段新增程式。');
+ }catch(e){if(seq===revision)say('fileMsg',e.message,true)}
+});
+for(const node of inputs)node.addEventListener('input',invalidate);
+
+$('copy').addEventListener('click',async()=>{
+ const el=$('askPrompt');
+ try{await navigator.clipboard.writeText(el.textContent);say('copyMsg','已複製。請貼到 Copilot Free 的 Ask 對話。')}
+ catch{const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r);say('copyMsg','已選取提問。請按 Ctrl+C 複製，再貼到 Ask。')}
+});
+function snippet(input,i){
+ const num=32+i;
+ const v=normalized(input.value).replace(/^(?:[ \t]*\n)+/,'').trimEnd();
+ if(!v)throw Error('請貼入第 '+num+' 格的新增片段。');
+ if(v.length>20000||/^\s*(%%writefile|\x60{3}|~~~|<script|<style|\*\*\* (?:Begin|End) Patch|@@|["']source["']\s*:)/im.test(v)||v.includes('\0'))throw Error('第 '+num+' 格只要新增片段。請移除原始整格、圍欄、JSON 或修補檔格式。');
+ if(i===0||i===2){
+  if(v.length>1300||/^\s*(?:function\s+\w+\s*\(|const\s+|let\s+|###\s+5\.)/im.test(v)||/<\/?[a-z][^>]*>|!\[[^\]]*\]\(/i.test(v))throw Error('第 '+num+' 格只貼一小段說明，請移除原標題、圖片、標籤或程式碼。');
+  return v.trim();
+ }
+ if(/\b(?:eval|fetch|require|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|innerHTML|insertAdjacentHTML)\b|https?:\/\/|\bstate\s*\.\s*watchlist\b/.test(v))throw Error('第 '+num+' 格出現超出本輪範圍的操作。請改用本機下載與文字提示，保留原有收藏。');
+ if(i===1){
+  if(!/^\s*function\s+exportVisibleMovies\s*\(\s*\)\s*\{/.test(v)||!/\}\s*;?$/.test(v)||!/visibleMovies\s*\(\s*\)/.test(v)||!v.includes('movies.csv')||!v.includes('目前沒有可匯出的電影')||!v.includes('Blob')||!v.includes('revokeObjectURL')||/function\s+addToWatchlist\s*\(/.test(v)||(v.match(/function\s+exportVisibleMovies\s*\(/g)||[]).length!==1)throw Error('第 33 格要貼一個完整的 exportVisibleMovies() 函式。核對 visibleMovies()、零筆提示、Blob、movies.csv 及釋放暫存網址，不要帶入其他原有函式。');
+ }else if(/function\s+renderMovieArea|const\s+stores\s*=|function\s+exportVisibleMovies/.test(v)||!v.includes('movie-area')||!v.includes('exportVisibleMovies')||!v.includes('匯出片單')||!/visible\s*\.\s*length/.test(v)){
+  throw Error('第 35 格只貼函式內新增的按鈕與提示控制。檢查 movie-area、匯出片單、事件綁定與 visible.length，移除函式外框及 const stores。');
+ }
+ return v;
+}
+function unique(s,needle){
+ const idx=s.indexOf(needle);
+ if(idx<0||idx!==s.lastIndexOf(needle))throw Error('無法唯一定位插入點，請保留原檔並改用 Notebook 編輯器核對。');
+ return idx;
+}
+function context(s,i,j){
+ const a=s.slice(0,i).split('\n').slice(-3).join('\n');
+ const b=s.slice(j).split('\n').slice(0,3).join('\n');
+ return a+s.slice(i,j)+b;
+}
+function show(num,label,before,after){
+ const group=document.createElement('article');
+ for(const [tag,content,cls] of [['h3','第 '+num+' 格　'+label,''],['b','修改前',''],['pre',before,''],['b','修改後',''],['pre',after,'change']]){
+  const el=document.createElement(tag);el.textContent=content;if(cls)el.className=cls;group.appendChild(el);
+ }
+ $('comparison').appendChild(group);
+}
+function lines(s){return s.match(/[^\n]*\n|[^\n]+$/g)||[]}
+
+function preview(){
+ invalidate();
+ if(!book)return say('previewMsg','請先選取通過起點核對的 Notebook 05。',true);
+ try{
+  const blocks=inputs.map(snippet);
+  const copy=JSON.parse(JSON.stringify(book));
+  const labels=['匯出說明','actions.js','顯示說明','render.js'];
+  for(const [i,block] of blocks.entries()){
+   const num=i+32,cell=copy.cells[num-1],s=source(cell);
+   let at=s.length,add=(s.endsWith('\n')?'\n':'\n\n')+block+'\n';
+   if(num===33){
+    at=unique(s,'function addToWatchlist(movie) {');
+    add=block+'\n\n';
+   }
+   if(num===35){
+    const anchor='function renderMovieArea(visible) {\n';
+    at=unique(s,anchor)+anchor.length;
+    if(!s.slice(at).startsWith('  const stores ='))throw Error('第 35 格原有插入點不同，請重新確認版本。');
+    add=block+'\n\n';
+   }
+   const after=s.slice(0,at)+add+s.slice(at);
+   cell.source=lines(after);
+   show(num,labels[i],context(s,at,at),context(after,at,at+add.length));
+  }
+  const strips=n=>({...n,cells:n.cells.map((c,i)=>i>=31&&i<=34?{...c,source:''}:c)});
+  if(stable(strips(book))!==stable(strips(copy)))throw Error('格次、結構或其他內容發生變動，已停止下載。');
+  edited=copy;$('diff').hidden=false;
+  say('previewMsg','已保留第 31 格、識別碼、metadata 與其餘內容。修改任一片段後，請重新預覽。');$('diff').scrollIntoView({block:'start'});
+ }catch(e){invalidate();say('previewMsg',e.message,true)}
+}
+$('preview').addEventListener('click',preview);
+$('approved').addEventListener('change',()=>{$('download').disabled=!(edited&&$('approved').checked)});
+$('download').addEventListener('click',()=>{
+ if(!edited||!$('approved').checked)return;
+ const data=new Blob([JSON.stringify(edited,null,1)+'\n'],{type:'application/x-ipynb+json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;
+ document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+ say('result','已要求下載。請查看下載清單，核對檔名並按第 5 步操作。原始檔案仍然保留。');
+});
+</script>
+</body>
+</html>

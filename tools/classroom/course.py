@@ -172,7 +172,11 @@ def main(argv):
     for n in (LABS if dest=="all" else (dest,)):
         loc = workspace(n)
         print("課程導覽", loc / "第一次使用.html")
-        print("VS Code 開啟", loc / ("B" if n=="4" else "movie"))
+        print("VS Code 工作資料夾", loc / ("B" if n=="4" else "movie"))
+        if n=="1":
+            print("儲存目前工作。重新開啟 classroom.cmd，輸入 V 按 Enter，再輸入 1 按 Enter。")
+            print("展開 server → static → render.js，再用 Ask 試問「請只回答 OK」。")
+            print("第 9 頁從 MovieLab 執行 start.cmd。若只看到 movie 內的檔案，請往上一層。")
         if n=="2":
             print("第 39 頁起使用", WORK / "Todo")
         if act in LABS and os.name=="nt" and not opts.no_open and not os.environ.get("CLASSROOM_HEADLESS"):

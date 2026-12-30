@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 43 頁　整合驗收｜分享與匯出</title>
+<style>
+:root{font:18px/1.58 "Microsoft JhengHei","PingFang TC",sans-serif;--ink:#122f4d;--blue:#105db4;--teal:#006f64;--purple:#6434b6;--amber:#934105;--line:#c2d5e7;--paper:#f3f7fb;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body,header,h1,h2,h3,p,ol,fieldset{margin:0}
+header{background:var(--ink);color:white}
+header>div,main{max-width:1080px;margin:auto;padding:23px 34px}
+header p{font-size:17px;color:#abe2ff;font-weight:700;letter-spacing:.06em}
+h1{font-size:clamp(26px,4vw,37px);line-height:1.4;letter-spacing:.02em;margin:.16em 0}
+p{overflow-wrap:anywhere}
+main{background:white;padding-bottom:44px}
+a,summary{color:var(--blue);font-weight:700}
+a{text-underline-offset:.18em}
+nav{display:flex;flex-wrap:wrap;gap:7px 25px;font-size:17px}
+section{padding:23px 0;border-bottom:1px solid var(--line);scroll-margin:10px}
+section:last-child{border-bottom:0;padding-bottom:0}
+h2{font-size:clamp(21px,3.2vw,26px);line-height:1.45;color:var(--ink);margin-bottom:10px}
+h2 span{color:var(--blue);font-size:.87em;letter-spacing:.04em;padding-right:.75em}
+h3{font-size:20px;color:var(--teal);margin-bottom:.3em}
+ol{padding-left:1.45em}
+li{padding:.22em .3em}
+li::marker{color:var(--blue);font-weight:bold}
+code{font:700 17px/1.5 Consolas,"Microsoft JhengHei",monospace;overflow-wrap:anywhere}
+.command,.action,.source{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.command{justify-content:space-between;background:var(--paper);padding:8px 14px;margin:6px 0;border-left:4px solid var(--blue)}
+button,select,input,textarea{font:inherit;color:var(--ink)}
+button,select{font-weight:700;max-width:100%;cursor:pointer}
+button,select,textarea{border:1px solid #7a96b6;border-radius:5px;background:#fff;padding:7px 12px}
+button{color:var(--blue);font-size:17px;line-height:1.4;border-color:var(--blue)}
+button:hover{background:#eff6ff}
+button.primary{color:white;background:var(--teal);border-color:var(--teal)}
+button.primary:hover{background:#01594e}
+:focus-visible{outline:3px solid #f19925;outline-offset:3px}
+.hint{color:#205376;font-size:17px;margin-block:7px}
+details{background:#f6f2ff;padding:10px 16px;margin-top:12px}
+summary{color:var(--purple);cursor:pointer}
+details p{margin-top:9px}
+.source label,.column label{display:block;font-weight:700}
+.source select{border:2px solid var(--purple);color:var(--purple);font-size:17px}
+fieldset{border:none;min-width:0;padding:0}
+.conditions{border-left:4px solid var(--teal);padding:9px 14px;margin:16px 0 14px;background:#e7f6f2}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.column{min-width:0}
+.column:nth-child(2) h3{color:var(--blue)}
+.column label{font-size:17px}
+textarea{display:block;width:100%;height:81px;margin:9px 0 6px;resize:vertical}
+#pick{margin:9px 8px 6px 0;background:var(--blue);color:white}
+#pick:disabled{background:#f3f7fb;color:var(--ink);border-color:#7a96b6}
+#filename{font-size:17px;overflow-wrap:anywhere}
+#result{margin-bottom:10px}
+:disabled{cursor:default;background-color:#f3f7fb}
+.status{font-size:17px;font-weight:700;overflow-wrap:anywhere;color:var(--purple)}
+.status.ok,.ok{color:var(--teal)}
+.status.fail,.fail{color:var(--amber)}
+.rows label{display:grid;grid-template-columns:minmax(0,1fr) 138px;align-items:center;gap:4px 18px;padding:10px 0;border-top:1px solid #d7e4ee}
+.rows select{font-size:17px;font-weight:700;width:100%}
+.rows label b{color:var(--purple);margin-right:.55em}
+#result{background:#edf4fd;border-left:4px solid currentColor;padding:11px 16px;font-size:19px;line-height:1.5}
+#record{height:232px;line-height:1.5;font-size:16px;background:#f7faff}
+#follow{height:60px;font-size:17px}
+.action{margin:12px 0 0}
+#copyhint{font-weight:700;font-size:17px}
+@media(max-width:740px){.split{grid-template-columns:1fr}.rows label{grid-template-columns:1fr}.rows select{max-width:190px}main,header>div{padding:18px 15px}nav{gap:5px 18px}ol{padding-left:1.25em}.command{padding:8px 10px}code{font-size:16px}.rows label b{display:block}}
+@media print{main,header>div{padding:10px}body,header,header p{color:#122f4d;background:white}button,nav,.action{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div>
+<p>模組三　／　第六堂　第 43 頁</p>
+<h1>收藏雨天，搜尋星際，兩份片單各有哪一部？</h1>
+<div>02:35 看講師示範　　02:40 整合自己的網站　　02:55 同學互驗　　03:00 交接</div>
+</div></header>
+<main>
+<nav aria-label="驗收步驟"><a href="#merge">整合與開站</a><a href="#evidence">核對兩份結果</a><a href="#manual">檢查異常與互驗</a><a href="#save">保存紀錄</a></nav>
+<section id="merge">
+<h2><span>01</span>在 aisaclass 根目錄預覽差異，再整合</h2>
+<ol>
+<li>先確認自己的 <code>PromptLab</code> 分享與 <code>ContextLab</code> 匯出都已重建並驗證。打開有 <code>classroom.cmd</code> 的資料夾，在檔案總管網址列輸入 <code>powershell</code> 後按 Enter。</li>
+<li>複製並貼上預覽指令後按 Enter。檢查來源是否是自己的兩份作品，再確認第 33、35 格中，兩份修改的位置有沒有重疊。
+<div class="command"><code id="preview">.\classroom.cmd merge --preview</code><button type="button" data-copy="preview">複製預覽指令</button></div>
+</li>
+<li>預覽成功後，再執行下一行。確認差異才輸入 <code>YES</code> 後按 Enter。要取消就直接按 Enter。
+<div class="command"><code id="mergecmd">.\classroom.cmd merge</code><button type="button" data-copy="mergecmd">複製整合指令</button></div>
+</li>
+<li>開啟 <code>workspace\Final_Movie</code>，先雙擊 <code>check.cmd</code>，通過後再雙擊 <code>start.cmd</code>。保留網站視窗，開啟 <a href="http://127.0.0.1:8040/" target="_blank" rel="noopener noreferrer">整合網站 8040</a>，確認有「分享片單」和「匯出片單」兩顆按鈕。</li>
+</ol>
+<details><summary>無法整合、按鈕消失或缺少前一堂作品時，先看這裡</summary>
+<p><b>尚未重建或有多餘檔案</b>　確認自己正在修改正確的 Notebook。將自行建立的備份移到 <code>movie</code> 外，再於各自的練習副本核對與重建。</p>
+<p><b>改動重疊</b>　保留兩份原作，記下訊息指出的檔案和位置。各自調整函式插入位置並重建，重新預覽。切勿整本覆蓋。</p>
+<p><b>已有另一份成果</b>　按 Ctrl+C 停止原有 8040 服務，將舊 <code>Final_Movie</code> 重新命名保存，之後再整合。若只有一顆按鈕，先確認分頁網址是 8040，再按 Ctrl+F5。</p>
+<p><b>個人作品仍未完成</b>　可改用<a href="整合驗收/電影網站.html" target="_blank" rel="noopener">離線參考頁</a>演練。在下方選「離線參考」，另記待補的步驟。參考頁無法證明個人整合成功。</p>
+</details>
+</section>
+<section id="evidence">
+<h2><span>02</span>用同一個分頁，取得兩份結果</h2>
+<div class="source"><label for="version">這次驗哪一版？</label>
+<select id="version" autocomplete="off"><option value="pending">尚未實測</option><option value="own">本人作品　8040</option><option value="demo">離線參考　固定範例</option></select>
+<span class="status" id="sourcehint" role="status">請先選擇實際操作的版本。</span></div>
+<p class="hint">本頁只在瀏覽器內核對你貼的文字和選的檔案，不上傳。更換版本或重整前請先保存紀錄。</p>
+<div class="conditions">先清空待看、搜尋和篩選，排序回到預設。<strong>只收藏《雨天練習曲》，再搜尋「星際」</strong>。畫面只剩一部電影，保持這個條件。</div>
+<fieldset id="inputs" disabled aria-label="自動核對分享與匯出">
+<div class="split">
+<div class="column">
+<h3>分享讀取收藏</h3>
+<label for="share">按「分享片單」，複製整段原文貼在下方。</label>
+<textarea id="share" spellcheck="false" maxlength="512" autocomplete="off" placeholder="在分享視窗內全選、複製，回到這裡貼上"></textarea>
+<p id="sharestatus" class="status" role="status">尚未貼上分享文字</p>
+</div>
+<div class="column">
+<h3>匯出讀取搜尋結果</h3>
+<label for="csv">關閉分享視窗，按「匯出片單」，選剛下載的 CSV。</label>
+<input type="file" id="csv" accept=".csv,text/csv" hidden>
+<button type="button" id="pick">選取本次 CSV</button><span id="filename"></span>
+<p id="csvstatus" class="status" role="status">尚未選擇檔案</p>
+<p class="hint">相同檔名可能多了編號。請依下載時間選最新檔，勿先用試算表重新儲存。</p>
+</div>
+</div>
+</fieldset>
+</section>
+<section id="manual">
+<h2><span>03</span>自己看畫面與下載紀錄，最後請同學互驗</h2>
+<p class="hint">本頁無法讀取網站、下載歷程或確認檔案來源。做完一項再選結果，遇到差異請選「不符」。</p>
+<fieldset id="observations" disabled aria-label="人工驗收" class="rows">
+<label for="origin"><span><b>條件</b>核對版本與網址。兩顆按鈕都在，分享文字和 CSV 都來自剛才同一輪操作。</span><select id="origin" aria-label="版本與操作來源" autocomplete="off"></select></label>
+<label for="zero"><span><b>零筆</b>搜尋「不存在」，按匯出。看見「目前沒有可匯出的電影」，按 Ctrl+J 確認沒多一筆下載，回到原分頁再分享仍只有《雨天練習曲》。</span><select id="zero" aria-label="零筆、無下載及分享" autocomplete="off"></select></label>
+<label for="restore"><span><b>恢復</b>關閉分享、清空搜尋。先別按匯出，應回到三部電影，舊提示自行消失。</span><select id="restore" aria-label="清空搜尋與提示恢復" autocomplete="off"></select></label>
+<label for="remove"><span><b>移除</b>從待看清單移除最後一部再按分享，應顯示「目前沒有待看電影」。關閉分享再匯出，CSV 仍有三部電影，順序和畫面相同。可用<a href="檢查CSV.html" target="_blank" rel="noopener">檢查 CSV</a>選「三部示範電影，預設順序」。</span><select id="remove" aria-label="移除最後一部收藏" autocomplete="off"></select></label>
+<label for="peer"><span><b>02:55 互驗</b>請同學對照剛才的分享文字與第一份 CSV，確認只有《雨天練習曲》和《星際郵差》8.2，且兩者來源不同。</span><select id="peer" aria-label="同學互驗" autocomplete="off"></select></label>
+</fieldset>
+</section>
+<section id="save">
+<h2><span>04</span>保存這一輪的紀錄</h2>
+<p id="result" class="status" role="status">尚未實測</p>
+<label for="follow"><strong>差異與下一步</strong>　可補上最早失敗的位置、重測方法或交接事項。</label>
+<textarea id="follow" maxlength="280" autocomplete="off" placeholder="如有失敗，請先保留結果再重測。請勿填入帳號或密碼。"></textarea>
+<p class="hint">將下方內容貼到 <code>student\SESSION.md</code> 第 43 頁，保留本次 CSV 和畫面證據。更換版本、重測或關閉頁面前都請先複製。</p>
+<textarea id="record" readonly spellcheck="false" aria-label="可複製的課堂紀錄"></textarea>
+<div class="action"><button type="button" class="primary" data-copy="record">複製紀錄</button><span role="status" id="copyhint"></span></div>
+</section>
+</main>
+<script>
+"use strict";
+const node=id=>document.getElementById(id);
+
+function parseCSV(text){
+ let rows=[],row=[],cell="",quoted=false,end=false,crlf=true,newline=0;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(quoted){
+   if(c==='"'){
+    if(text[i+1]==='"'){cell+='"';i++}
+    else{quoted=false;end=true}
+   }else cell+=c;
+  }else if(c===','){row.push(cell);cell='';end=false}
+  else if(c==='\n'||c==='\r'){
+   newline++;
+   if(c==='\r'&&text[i+1]==='\n')i++;
+   else crlf=false;
+   row.push(cell);rows.push(row);row=[];cell="";end=false
+  }else if(end){throw Error('引號結尾之後出現多餘字元。')}
+  else if(c==='"'){
+   if(cell)throw Error('欄位中的引號應成對跳脫。');
+   quoted=true
+  }else cell+=c;
+ }
+ if(quoted)throw Error('有一個欄位的引號沒有結束。');
+ if(cell||row.length||end)rows.push([...row,cell]);
+ return {rows,crlf:crlf&&newline>0};
+}
+
+// CSV 讀取與第 41 頁共用同一組處理引號、跳脫及換行的規則。
+// 此頁只驗收「搜尋星際」這一個情境。
+const mode=node('version'), share=node('share'), csv=node('csv');
+const labels={origin:'同一版、同一輪',zero:'零筆無下載且分享不變',restore:'清空回三部且提示消失',remove:'移除後分享為空且仍匯出三筆',peer:'同學互驗'};
+const manual=Object.keys(labels), verdict={'':'未驗',pass:'符合',fail:'不符'};
+let serial=0, csvState='', csvDetails='未驗', csvName='';
+for(const k of manual){
+ const el=node(k);
+ for(const [value,title] of Object.entries(verdict))el.add(new Option(title,value));
+ el.addEventListener('change',()=>{
+  if(k!=='peer')node('peer').value='';
+  update();
+ });
+}
+function setMessage(el,kind,msg){el.className='status '+(kind==='pass'?'ok':kind==='fail'?'fail':'');el.textContent=msg}
+function safe(s){return s.replace(/[\u0000-\u001f\u007f]+/g,' ').replace(/[<>\[\]`\\|*_{}]/g,'\\$&').slice(0,300)}
+function update(){
+ node('filename').textContent=csvName;
+ const source=mode.value, personal=source==='own', known=source!=='pending';
+ const text=share.value.replace(/\r?\n$/,'');
+ const ss=!share.value?'':text==='雨天練習曲'?'pass':'fail';
+ const shareMsg=ss==='pass'?'符合。只有《雨天練習曲》。':ss==='fail'?'不符。只收藏《雨天練習曲》，再複製整段分享原文。':'尚未貼上分享文字';
+ setMessage(node('sharestatus'),ss,shareMsg);
+ setMessage(node('csvstatus'),csvState,csvDetails==='未驗'?'尚未選擇檔案':csvDetails);
+ const auto=[ss,csvState], man=manual.map(k=>node(k).value);
+ const count=a=>a.filter(x=>x==='pass').length;
+ const mismatch=[...auto,...man].includes('fail');
+ const done=count(auto)===2&&count(man)===manual.length;
+ for(const key of manual){const e=node(key);e.className=e.value==='pass'?'ok':e.value}
+ const outcome=!known?'個人整合未驗':!personal?'離線參考演練，個人整合未驗':mismatch?'本人作品有差異，請保留紀錄後重測':done?'本人作品完成課堂驗收，含人工確認與同學互驗':'本人作品尚待驗收';
+ const score='自動核對 '+count(auto)+'/2　人工確認 '+count(man)+'/'+manual.length;
+ setMessage(node('result'),mismatch?'fail':personal&&done?'pass':'',outcome+'　'+score);
+ const lines=[
+  '### 第 43 頁　'+outcome,
+  '- 驗收版本　'+(!known?'未驗':personal?'本人作品 http://127.0.0.1:8040/':'離線參考頁，無法證明本人作品')+'　'+score,
+  '- 指定條件　只收藏《雨天練習曲》，搜尋「星際」。',
+  '- 分享文字　'+verdict[ss]+(ss==='pass'?'　只有《雨天練習曲》':ss==='fail'?'　貼入內容與預期不同':''),
+  '- 下載檔案　'+(csvName?safe(csvName)+'　':'')+csvDetails,
+  '- 人工確認　'+manual.map(k=>labels[k]+'（'+verdict[node(k).value]+'）').join('、'),
+  '- 差異與下一步　'+(safe(node('follow').value.trim())||'未填')
+ ];
+ node('record').value=lines.join('\n');
+ node('copyhint').textContent='';
+}
+function changeVersion(){
+ serial++;
+ const disabled=mode.value==='pending';
+ node('inputs').disabled=disabled;node('observations').disabled=disabled;
+ node('sourcehint').textContent=disabled?'請先選擇實際操作的版本。':mode.value==='own'?'只記本人 8040 網站上的結果。':'參考頁僅供演練，個人整合仍記為未驗。';
+ share.value='';csv.value='';csvName='';csvState='';csvDetails='未驗';node('follow').value='';
+ for(const k of manual)node(k).value='';
+ update();
+}
+function invalidateEvidence(){
+ for(const k of manual)node(k).value='';
+ update();
+}
+function validate(bytes){
+ if(!(bytes[0]===239&&bytes[1]===187&&bytes[2]===191))throw Error('未找到 UTF-8 BOM，請檢查匯出編碼。');
+ const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+ const data=parseCSV(text),[head,...list]=data.rows;
+ if(!data.crlf)throw Error('請確認資料列使用 CRLF 換行。');
+ if(JSON.stringify(head)!==JSON.stringify(['片名','評分']))throw Error('第一列欄名應依序為「片名」和「評分」。');
+ if(list.length!==1)throw Error('讀到 '+list.length+' 筆。請核對搜尋、篩選和下載時間，應只有一筆。');
+ if(list[0].length!==2)throw Error('每一列應只有兩欄。');
+ if(list[0][0]!=='星際郵差')throw Error('應只有《星際郵差》。請檢查匯出是否取用了待看清單。');
+ if(list[0][1]!=='8.2')throw Error('《星際郵差》的評分應是 8.2，保留一位小數。');
+}
+async function checkCSV(file){
+ const token=++serial;
+ csvState='';csvDetails=file?'正在讀取，尚未完成驗收':'未驗';csvName=file?file.name:'';
+ invalidateEvidence();if(!file)return;
+ try{
+  if(!/\.csv$/i.test(file.name))throw Error('請選本次下載的 CSV 原檔。');
+  if(file.size>65536)throw Error('檔案比預期大，請選這次搜尋「星際」下載的檔案。');
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  if(token!==serial)return;
+  validate(bytes);
+  csvState='pass';csvDetails='符合。只有《星際郵差》8.2，UTF-8 BOM、CRLF 與兩欄表頭均正確。';
+ }catch(e){
+  if(token!==serial)return;
+  csvState='fail';csvDetails='不符。'+(e instanceof TypeError?'檔案無法用 UTF-8 讀取。請重選原檔。':e instanceof DOMException?'檔案讀取失敗，請重新下載。':e.message);
+ }
+ update();
+}
+async function copyText(button) {
+ const target=node(button.dataset.copy), record=target===node('record');
+ const str=record?target.value:target.textContent;
+ const title=button.textContent;
+ let copied=false;
+ try{await navigator.clipboard.writeText(str);copied=true}catch{}
+ if(!copied){
+  if(record){target.focus();target.select()}
+  else{const sel=window.getSelection(),r=document.createRange();r.selectNodeContents(target);sel.removeAllRanges();sel.addRange(r)}
+  try{copied=document.execCommand('copy')}catch{}
+ }
+ if(record){node('copyhint').textContent=copied?'已複製，請貼到 SESSION.md 並存檔。':'已選取文字，請按 Ctrl+C，再貼到 SESSION.md。';return}
+ button.disabled=true;button.textContent=copied?'已複製':'已選取，按 Ctrl+C';
+ setTimeout(()=>{button.textContent=title;button.disabled=false},2400);
+}
+for(const button of document.querySelectorAll('[data-copy]'))button.addEventListener('click',()=>copyText(button));
+mode.addEventListener('change',changeVersion);
+share.addEventListener('input',invalidateEvidence);
+node('pick').addEventListener('click',()=>csv.click());
+csv.addEventListener('change',()=>{const file=csv.files[0];csv.value='';if(file)checkCSV(file)});
+node('follow').addEventListener('input',update);
+mode.value='pending';changeVersion();
+</script>
+</body>
+</html>
