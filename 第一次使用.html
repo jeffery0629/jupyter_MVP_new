@@ -2,16 +2,16 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI 軟體工程實作｜第一次使用</title>
+<title>AI 系統架構設計｜第一次使用</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f9fc;color:#103351;font:16px/1.7 "Microsoft JhengHei",system-ui,sans-serif}main,header>div{width:min(1080px,92vw);margin:auto}header{background:#102f4c;color:#fff;border-bottom:5px solid #31c5ae}header>div{padding:30px 0}header span{font-weight:700;letter-spacing:2px;color:#b6e9f2}h1{margin:9px 0;font-size:clamp(27px,4vw,39px);line-height:1.35}p,h2,h3{margin:0}h2{font-size:22px;line-height:1.45;margin:26px 0 10px}h3{font-size:18px}header p{color:#e4f6ff}a{color:#075aaa;font-weight:700;text-underline-offset:4px}section{margin:10px 0 24px}.steps{border:1px solid #d7e1eb;border-radius:12px;background:white}article{display:grid;grid-template-columns:42px 1fr 194px;gap:14px;align-items:center;padding:16px 19px}article+article{border-top:1px solid #dbe6ef}article>b{height:36px;width:36px;line-height:36px;text-align:center;background:#eaf3ff;color:#105db4;border-radius:50%;font-size:18px}article p{font-size:15px}code{font:600 14px/1.6 Consolas,monospace;overflow-wrap:anywhere}button{border:1px solid #b2cfef;color:#105db4;font-weight:700;background:#f2f8ff;border-radius:6px;padding:10px;cursor:pointer;font-size:15px}button:hover,button:focus-visible{background:#105db4;color:white}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e09332;outline-offset:3px}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}.unit{background:white;display:flex;flex-direction:column;border:1px solid #dae5ed;border-top:5px solid var(--accent);border-radius:10px;padding:17px 16px;gap:8px}.unit b{color:var(--accent);font-size:15px}.unit p{flex:1;line-height:1.6}.unit code{font-size:13.5px}.unit button{background:var(--accent);color:white;border:0}.unit button:hover{filter:brightness(.86)}.unit h3{font-size:21px}.note{color:#075c55;font-weight:700}.final{background:#e5f6f1;border-left:5px solid #006f64;padding:18px 20px;margin:24px 0}.final h2{margin:0 0 7px;color:#006f64}.final button{margin:6px 6px 6px 0;background:#fff;color:#075c55;border-color:#7ebfad}details{background:white;border-bottom:1px solid #d2e0ef;padding:10px 16px}summary{color:#103351;font-weight:700;cursor:pointer}details p{padding:8px 0}footer{padding:12px 0 50px}output:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;border-radius:10px;background:#103351;color:#fff;padding:15px 26px;box-shadow:0 8px 24px #12345624}textarea{width:100%;height:50px}p{overflow-wrap:anywhere}@media(max-width:870px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}article{grid-template-columns:40px minmax(0,1fr);gap:8px}article button{grid-column:2}}@media(max-width:540px){.tabs{grid-template-columns:minmax(0,1fr)}article{padding:14px 10px}}@media print{body{font-size:12px}button{display:none}.unit,p,section{break-inside:avoid}}
 .unit a.lesson{border-radius:6px;text-align:center;background:var(--accent);color:#fff;padding:8px 4px;text-decoration:none;font-size:15px}.unit a.lesson:hover{text-decoration:underline}
 </style>
-</head>
+<style>a[download]{overflow-wrap:anywhere}</style></head>
 <body>
 <header><div><span>AI 軟體工程實作　/　7 堂課 · 21 小時</span>
 <h1>一份課程專案，四個模組</h1>
-<p>學生包 v1.2.3（模組四 45 頁）的檔名為 aisaclass-student-windows-M01-48.zip。第一至六堂使用同一份環境，個人練習放在 workspace。第七堂全程由講師操作，學生不用另裝 Git 或登入帳號。</p></div></header>
+<p>學生包 v1.2.4（模組四 45 頁）的檔名為 <a href="https://github.com/jeffery0629/jupyter_MVP_new/releases/download/aisaclass-v1.2.4/aisaclass-student-windows-v1.2.4.zip" download>aisaclass-student-windows-v1.2.4.zip</a>。第一至六堂使用同一份環境，個人練習放在 workspace。第七堂全程由講師操作，學生不用另裝 Git 或登入帳號。</p></div></header>
 <main>
 <p><a href="./00_學生從這裡開始.html">學生講義、課表與操作導覽</a>　<a href="學生講義/課前準備通知.pdf">課前準備通知 PDF</a></p>
 <h2>課前在上課用的電腦完成這四步</h2>
@@ -27,7 +27,7 @@
 <p>模組一至三建議每堂練習 48 分鐘，模組四由講師示範。以下為預估操作時間，請依現場安排。安裝圖解見模組一第 2 至 5 頁。尚未就緒就和同桌輪流操作，不共用帳號，依實況記錄來源，課後補做。</p>
 <section class="steps">
 <article><b>5</b><div><h3>核對環境與登入（6 分鐘）</h3><p>在 aisaclass 執行 ready.cmd，檢查 Python、核心和 8008。回到 VS Code 查看登入狀態。這段只檢查，不重裝。</p><a href="modules/M01/第一次使用.html#vscode">第 5 頁　核對 GitHub 登入畫面</a></div></article>
-<article><b>6</b><div><h3>開啟專案並測試 Copilot（8 分鐘）</h3><p>雙擊 classroom.cmd，輸入 1 後按 Enter。建立或沿用 MovieLab。儲存舊工作後重開選單，按 V、Enter、1、Enter。在 movie 找到 server/static/render.js，再用 Copilot 的 Ask 試問「請只回答 OK」。</p><a href="modules/M01/第一次使用.html#project">第 6 頁　開啟專案與連線</a></div><button data-copy=".\classroom.cmd">複製選單指令</button></article>
+<article><b>6</b><div><h3>開啟專案並測試 Copilot（8 分鐘）</h3><p>雙擊 classroom.cmd，輸入 1 後按 Enter。建立或沿用 MovieLab。儲存舊工作後重開選單，按 V、Enter、1、Enter。核對來源與完整路徑，確認是本次的 workspace\MovieLab\movie 才選「Yes, I trust the authors」，上層資料夾保持未勾選。若顯示「受限模式」，按該提示後選「管理工作區信任」，重新核對再決定。在 movie 找到 server/static/render.js，再用 Copilot 的 Ask 試問「請只回答 OK」。</p><a href="modules/M01/第一次使用.html#project">第 6 頁　開啟專案與連線</a></div><button data-copy=".\classroom.cmd">複製選單指令</button></article>
 <article><b>7</b><div><h3>啟動網站、查證按鈕（9 分鐘）</h3><p>開站約 4 分鐘。在  workspace\MovieLab 雙擊 start.cmd，保留啟動視窗，確認 8008 三張電影卡，搜尋雨天。查證約 5 分鐘。附上  render.js 問 Ask，核對 buildMovieItem。未連線時可先手動查證。</p><a href="modules/M01/第一次使用.html#shell">第 8 頁　資料夾對照圖</a>　<a href="modules/M01/第一次使用.html#movie">第 9 頁　開站驗收</a></div></article>
 </section>
 <p>第一次選 1 後，練習都放在 <code>workspace\MovieLab</code>。舊副本的操作頁不會自動更新。保留原作品，依<a href="modules/M01/第一次使用.html">新版 M01 導覽</a>查閱 58 頁的操作步驟。請勿直接改動 modules 或根目錄六本筆記。</p>

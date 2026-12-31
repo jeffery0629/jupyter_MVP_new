@@ -32,7 +32,12 @@ def guard(source):
     # 不接收額外內容，即使它不改變 AST（如分號、編碼註解、空語句）。
     if not re.fullmatch(r"def[ \t]+fits[ \t]*\([ \t]*minutes[ \t]*\)[ \t]*:[ \t]*\n"
                         r"[ \t]+return[ \t]+minutes[ \t]*<=?[ \t]*30[ \t]*\n*", source):
-        raise PreserveWork("變更超出練習範圍。請核對兩行程式、縮排與 30 分鐘上限。")
+        raise PreserveWork(
+            "變更超出練習範圍。本題只在第 2 行加一個等號，保留 30，請勿加註解或其他行。\n"
+            "即使結果相同，檢查和自動還原都會保留範圍外的修改。\n"
+            "先在 meeting 以外另存自己的版本。回到這份 duration.py，對照下方兩行手動回復原文。\n"
+            + ORIGINAL + "按 Ctrl+S 後再開 test-change.cmd。看到 2/3 通過就是起點，再依第 50 頁重試。"
+        )
     try:
         tree = ast.dump(ast.parse(source))
     except (SyntaxError, ValueError) as exc:
@@ -146,6 +151,6 @@ if __name__ == "__main__":
         status = main(sys.argv[1] if len(sys.argv) == 2 else "")
     except (OSError, UnicodeError, subprocess.SubprocessError, PreserveWork) as ex:
         print(ex if isinstance(ex, PreserveWork) else "請檢查檔案、權限和 Python 環境。")
-        print("已停止操作。請先保留自己的副本，再請老師協助。")
+        print("已停止操作。保留自己的副本，若仍無法排除請老師協助。")
         status = 2
     sys.exit(status)

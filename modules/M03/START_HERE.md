@@ -50,11 +50,10 @@
 
 ### 備用　環境確認與啟動原版
 
-只在 `ContextLab` 操作。Windows 使用共用的 Python 3.12，部分前端測試需 Node.js。雙擊 `start.cmd` 成功者跳過這段。已修改過的副本不要跑 `--start`。遇錯停在第一行錯誤。
+只在 `ContextLab` 操作。Windows 使用共用的 Python 3.12，Node.js 為選用工具，沒有安裝也能完成課堂操作。雙擊 `start.cmd` 成功者跳過這段。已修改過的副本不要跑 `--start`。遇錯停在第一行錯誤。
 
 ```powershell
 .\py.cmd --version
-node --version
 Set-Location -LiteralPath .\movie
 ..\py.cmd ..\核對修改.py --start
 ..\py.cmd build_modules.py --check
@@ -80,7 +79,7 @@ $env:MOVIEAPP_MODE = "demo"
 |View 畫面|35 格|顯示結果區、按鈕和提示。|
 |Controller 動作|33 格及 35 格的事件綁定|按下按鈕時才取值。第 31 格保留原樣。|
 
-**第 15 頁　建議 15 分鐘。** 寫 [student/AGENTS.md](student/AGENTS.md)，避開 `movie/AGENTS.md`。下列三段都留在同一份文件。
+**第 15 頁　建議 15 分鐘。** 寫 [student/AGENTS.md](student/AGENTS.md)，避開 `movie/AGENTS.md`。下列三段都留在同一份文件。請同學判斷能否依你的規則預測匯出結果。第 37 頁會把其中一句手動交給 Copilot。
 
 1. 說明規則（4 分鐘）　用自己的話說明資料來源、取值時機及順序。
 2. 定位程式（6 分鐘）　在第 31、33 格選一個前端目標，第 18、20 格選一個後端目標。寫出路徑與責任。找到後端程式不表示可以修改。
@@ -143,12 +142,12 @@ $env:MOVIEAPP_MODE = "demo"
 
 ## 第 37 頁　用 Ask 取得四段內容
 
-**建議 13 分鐘，含備份與排錯。** 學生以 Copilot Free 的 Ask 為主。AI 提供片段，人決定是否採用。第 31 格、後端、測試和產生檔保持原樣。
+**建議 13 分鐘，含備份與排錯。** 學生以 Copilot Free 的 Ask 為主。AI 提供片段，人決定是否採用。本題不用選核心或執行 Notebook 05。若顯示 metadata 或執行紀錄變更，先保留故障稿，關閉舊分頁，再依「備份與復原」取回本輪備份。第 31 格、後端、測試和產生檔保持原樣。
 
 1. 在 `ContextLab` 雙擊 `備份.cmd`，確認成功，記下本輪編號。保留 `movie` 外的「備份紀錄」。
-2. 開啟 [四格修改助手](四格修改助手.html#askPrompt)，複製提問。回 `movie` 開新 Ask 對話，只附專案規則和 Notebook 05。不要把 JSON、整格原文、修補標記或額外外框貼回助手。
+2. 開啟 [四格修改助手](四格修改助手.html#myRule)。從 student/AGENTS.md 選一句和同學核對過、符合匯出核准單的取值規則，手動貼入四格助手的「我的規則」。這份草稿在 movie 外，不會自動跟著附件送出。把「我的規則」與提問一起複製。新 Ask 對話只附 movie 內的 AGENTS.md 與 Notebook 05，貼上前確認規則確實在內文。若規則和核准單不同，先問清楚再送出。只貼四段新增內容，勿貼原整格、%%writefile 或 JSON。第 33 格要完整的新函式，第 35 格只收函式內新增的片段。
 3. 助手選 `movie\notebooks\05_接成服務.ipynb` 的乾淨原稿，貼四段新增內容。第 32、34 格是說明，第 33 格在 `addToWatchlist` 前加匯出函式，第 35 格在 `renderMovieArea(visible)` 內、原有 `const stores` 前加按鈕及提示。確認保留原順序、點擊才取值、零筆不下載、恢復時清提示。
-4. 預覽差異，確認只有核准內容，勾選後下載。顯示副檔名，將下載檔名還原為 `05_接成服務.ipynb`。關閉編輯器舊分頁。只替換 `workspace\ContextLab\movie\notebooks` 內同名檔，原目錄仍是六本。不要把編號檔或備份放進去。
+4. 預覽差異，核對 AI 在哪一行遵守你的規則。若不符就先拒絕，改寫規則再請 Ask 修正。確認只有核准內容，勾選後下載。顯示副檔名，將下載檔名還原為 `05_接成服務.ipynb`。關閉編輯器舊分頁。只替換 `workspace\ContextLab\movie\notebooks` 內同名檔，原目錄仍是六本。不要把編號檔或備份放進去。
 
 ### 若遇到修補失敗或 JSON 格式錯誤
 
@@ -182,7 +181,7 @@ Set-Location -LiteralPath .\movie
 ..\py.cmd -m unittest discover -s tests -v
 ```
 
-預期只改指定四格，29 個產出檔不同步數為 0。記錄實際測試數與略過數。本次 42 項通過，仍要驗證下載及分享。若先前已經重建，先看 [核對步驟與重測](提示範本.md)。
+預期只改指定四格，29 個產出檔不同步數為 0。記錄實際測試數與略過數。講師範例的 42 項通過，仍要驗證下載及分享。有 Node.js 時，--after 會檢查 actions.js 和 render.js 語法。沒有 Node.js 仍可繼續，若有兩項前端測試跳過，請照實記錄。回 8031 按 Ctrl+F5，清空搜尋和篩選。若電影卡全空，按 F12 選 Console（主控台），記下第一個錯誤和行號，檢查第 33、35 格。若先前已經重建，先看 [核對步驟與重測](提示範本.md)。
 
 **第 39、40 頁　空片單提示殘留案例。** 舊版曾在恢復電影後留下無資料提示。追到第 35 格檢查重新渲染是否主動清掉提示。請先看證據，未重現就無須套用補丁。
 

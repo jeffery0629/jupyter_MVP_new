@@ -1,98 +1,40 @@
-# 學生操作指南
+# AI 系統架構設計　學生操作與復原指南
 
-安裝入口統一使用 [README](../README.md)。本指南以 Windows、Python 3.12 為準。
+一份學生包、一份環境。找到同時有 ready.cmd、setup.cmd 和 classroom.cmd 的 aisaclass。若正在 ZIP 視窗內，請先對 ZIP 按右鍵，選「全部解壓縮」到新的空資料夾。
 
-## 確認你正在使用哪個 Python
+**根目錄的六本筆記與網站檔案都是原稿。不要在原稿上執行、修改或儲存。** 原稿一旦改變，下一個模組可能無法建立練習副本。
 
-從 README 指令啟動 JupyterLab，在 Notebook 執行：
+## 找到要做的練習
 
-```python
-import sys
-print(sys.executable)
-```
+課前先執行 ready.cmd。若缺少 Python，打開課程根目錄的「第一次使用.html」查看第 3 頁安裝圖解。有 Python 但缺課堂環境時，執行 setup.cmd 一次，等完成再用 ready.cmd 核對。登入或付費資料不必交給任何人。
 
-路徑應包含這份教材的 `.venv\Scripts\python.exe`。若選到其他環境，關閉 JupyterLab，從教材根目錄重新執行：
+| 我要做什麼 | 從 aisaclass 開啟 classroom.cmd | 在哪裡看結果 |
+|---|---|---|
+| 查看電影網站程式 | 選 1 建立 MovieLab。再開選單，選 V，再選 1 | VS Code 左邊是 movie。展開 server → static → render.js |
+| 練習 JupyterLab | 選 5 | MovieLab 的 practice 內只有「第一次驗證」與「評分篩選」兩本練習 |
+| 分享待看清單 | 選 2 建立 PromptLab。選 V 再選 2 | 在 PromptLab 的 movie 副本讀碼，回上一層開「三格修改助手.html」 |
+| 製作 Todo | 選 2 後，選 V 再選 todo | 從獨立的 workspace/Todo 空白資料夾建立五個檔案 |
+| 匯出片單 | 選 3 建立 ContextLab。選 V 再選 3 | 在 ContextLab 的 movie 副本讀碼，回上一層開「四格修改助手.html」 |
+| 核對分享與匯出 | 先在各練習區驗收，再依模組三第 43 頁預覽合併 | Final_Movie 會另建一份網站。兩份個人作品保留 |
+| 觀看多代理示範 | 模組四由講師操作 | 學生不用操作、安裝或交件 |
 
-```powershell
-.\.venv\Scripts\python.exe -m jupyter lab notebooks
-```
+選單 V 會在原 VS Code 視窗切換資料夾，請先儲存工作。核對來源與完整路徑後，只信任當前練習資料夾。若有疑問，保持受限模式並請講師確認。
 
-每本 Notebook 請使用自己的 kernel。換章節時從開頭執行；重新啟動 kernel 後，變數與匯入模組都需要重新建立。
+## JupyterLab 與電影網站各自怎麼用
 
-## 逐格操作
+- **兩本練習**可用 Shift+Enter 跑一格。課堂核心選 Python 3 (ipykernel)。結束前按 Ctrl+S 儲存，再從 File 選 Shut Down。若畫面列出 00 至 05 六本，先停下並關閉該頁，不要按 Run All。回到 classroom.cmd 選 5。
+- **電影專案**採用虛構電影和固定的示範聊天回覆。網站不用真實金鑰，程式註解中的「共用金鑰」不適用於這門課。AI 練習在 VS Code 中使用自己的 GitHub 帳號。
+- **啟動網站**請從 workspace 下對應資料夾按兩下 start.cmd，保留終端機。MovieLab 用 8008，PromptLab 用 8010，ContextLab 用 8031，Final_Movie 用 8040。各站的收藏資料不共用。離開時在自己的終端機按 Ctrl+C。
+- **修改功能**先備份。只改自己練習副本的第 05 本中核准的格次。不要在編輯器內執行該筆記或選擇核心。兩個助手均在個別練習區內，依提示貼入新增片段。檢查差異後，僅替換該副本的同名筆記。由人在 movie 目錄使用上層的 py.cmd，依各模組講義逐行執行核對與重建指令。請勿直接編輯 server/static。
 
-- `Shift+Enter`：執行目前儲存格並往下移。
-- 收合的程式格：選取橫條後仍要執行。`Writing`／`Overwriting` 是正常訊息。
-- `assert`：固定案例的驗證；沒有錯誤輸出代表通過。
-- 「小練習」：先改一個條件，觀察結果，再回到原始案例確認規則。
-- 若只想驗證完整流程，可使用 Run → Run All Cells；上課仍建議逐格閱讀。
+## 卡住時如何保留成果
 
-六本講義預設 `MODE = "demo"`。demo 的電影是虛構資料，聊天是固定程式回應，沒有真正的模型推理或多輪記憶。
-
-## 直接看完成品
-
-先完成 README 的環境安裝，在教材根目錄執行：
-
-```powershell
-$env:MOVIEAPP_MODE = "demo"
-.\.venv\Scripts\python.exe server/manage.py runserver 127.0.0.1:8008 --noreload
-```
-
-開啟 http://127.0.0.1:8008。關閉時回到這個終端機按 Ctrl+C。
-這種啟動方式與第 05 章二選一；同一個埠號不能同時啟動兩份服務。
-
-## 第 05 章的服務啟停
-
-「啟動服務」格使用獨立行程，並把 PID、建立時間與埠號記錄在 `.classroom-server.json`。
-重跑會先確認原行程的身分，再重啟。kernel 重開後，重新執行本章，仍可找到原服務。
-最後的「關閉服務」格也能獨立執行，不依賴 kernel 內保存的 `server` 變數。
-
-若提示「無法確認或停止原服務」：
-
-1. 若服務從終端機啟動，回到原終端機按 Ctrl+C。
-2. 若是舊版講義留下的背景服務，在工作管理員確認啟動指令包含本教材的 `server/manage.py` 或在本教材 `server` 目錄執行的 `manage.py runserver`，再結束該行程。不要依照名稱一次結束所有 Python。
-3. 確認原服務已停止後，刪除教材根目錄的 `.classroom-server.json` 與舊版 `.classroom-server.pid`（若存在），再重跑啟動格。
-
-若埠號 8008 已被其他程式使用，可在第 05 章啟動格之前設定：
-
-```python
-import os
-os.environ["MOVIEAPP_PORT"] = "8010"
-```
-
-之後以啟動格印出的網址為準。啟動失敗的詳細內容在 `.classroom-server.log`。
-
-## 切換 live 模式
-
-先完成 demo。真實模式才會連接影城、TMDB 與 Gemini，可能受服務狀態、帳戶配額及費用影響。
-
-1. 使用教材建立的 `.env` 填入自己的 `TMDB_READ_ACCESS_TOKEN` 與 `GEMINI_API_KEY`；也可在本機網頁的「API 金鑰」視窗設定。`.env.example` 請保持空白範本。
-2. 在需要連線的 Notebook 開頭設定 `MODE = "live"`，重跑開場與相關載入格。各本 Notebook 的模式要分別設定。
-3. 第 05 章改模式後重跑啟動服務格；若從終端機啟動，先 Ctrl+C，再設定 `$env:MOVIEAPP_MODE = "live"` 後重啟。
-
-不要把金鑰寫進 Notebook 或保存到輸出。`.env` 已被 `.gitignore` 排除。
-Gemini 配額以 [Google 官方說明](https://ai.google.dev/gemini-api/docs/rate-limits) 與帳戶狀態為準。
-
-## 常見狀況
-
-| 狀況 | 處理方式 |
+| 畫面 | 先做這件事 |
 |---|---|
-| `git` 或 `py` 找不到 | 安裝 Git／Python 3.12 後重新開終端機；README 提供 `python` 替代指令 |
-| `ModuleNotFoundError` | 先確認 kernel 路徑，再由根目錄重跑 README 的套件安裝指令 |
-| 看不到程式，只看到橫條 | 那是收合的完整程式格，可以展開；仍需要執行 |
-| 修改完整函式卻沒生效 | 重跑對應 `%%writefile` 格；重啟 kernel 並從頭執行；網頁後端則重啟服務 |
-| demo 電影沒有海報 | 正常，三部虛構電影沒有外部海報，畫面使用預設版面 |
-| live 回 401 或 429 | 401 檢查個人金鑰，429 查看服務配額；可先切回 demo 繼續課程 |
+| 看見「共用來源已改動」或「範本已改動」 | 關閉網站與筆記。整個舊資料夾原封保留，同版 ZIP 解壓到另一個新位置，重新檢查並安裝環境。在新位置建立副本，再請講師核對要帶回的個人作品。不要直接搬移 .venv 或覆蓋舊 workspace。 |
+| 筆記或某一格被拒絕 | 記下第一個錯誤並保存工作。核對路徑、格號與備份。若選過核心或執行過第 05 本，先依該模組的復原指引回到本次備份，再使用助手。 |
+| 測試通過但沒有電影卡 | 核對網址與連接埠。按 F12 選 Console，重新整理，保存第一則錯誤及檔名，再回到 Notebook 對應格查證。未執行的測試與跳過的測試請分開記錄。 |
+| 開站失敗或連接埠已使用 | 若確認是自己啟動的網站，回原視窗或按 Ctrl+C 後再啟動。不要關閉不認識的程式。 |
+| 無法登入或 AI 沒有回覆 | 先人工閱讀程式或輪流操作，照實記錄來源，不共用帳號。若未驗證，保留為「未驗」。 |
 
-## 保留作業後再更新教材
-
-Notebook 執行與練習都會改動檔案。更新前先關閉服務、儲存講義，使用 `git status` 查看修改。
-Git 尚不熟悉時，先把自己的 Notebook 複製到專案外的作業資料夾，再將新版 clone 到另一個新資料夾；不要覆蓋原本的作業。
-若講師指定版本標籤，以該標籤下載，例如：
-
-```powershell
-# 已下載學生整合包時可略過。下方指令會建立新副本。
-git clone --branch aisaclass-v1.2.3 --depth 1 https://github.com/jeffery0629/jupyter_MVP_new.git aisaclass-v1.2.3
-```
-
-不要為了讓 `git pull` 成功而丟棄尚未備份的練習。作業繳交前，先檢查儲存格與輸出沒有個人金鑰。
+更新版本前先保留完整資料夾、已下載的紀錄、筆記與作品。只交講師指定的檔案，不要傳送帳號、金鑰或環境資料。

@@ -31,7 +31,7 @@ article{margin:1.4rem 0;padding-top:.5rem}article h3{color:var(--purple)}#diff{s
 </head>
 <body>
 <header><div><b>ContextLab　／　第 37 頁　／　Copilot Free</b><h1>四格修改助手</h1>
-<p>建議練習 13 分鐘，含備份與排錯。先確認核准範圍，再讓 Ask 提供兩段說明與兩段程式，再逐格審查。這個網頁只在本機預覽並產生下載檔，不會上傳、執行程式或覆蓋原稿。</p></div></header>
+<p>建議練習 13 分鐘，含備份與排錯。先確認核准範圍，請 Ask 提供兩段說明與兩段程式，逐格審查。這個網頁只在本機預覽並產生下載檔，不會上傳、執行程式或覆蓋原稿。</p></div></header>
 <main>
 <section>
 <h2>1　確認你在匯出練習的副本</h2>
@@ -43,14 +43,17 @@ article{margin:1.4rem 0;padding-top:.5rem}article h3{color:var(--purple)}#diff{s
 <p id="fileMsg" class="msg" role="status">尚未選取檔案。</p>
 </section>
 <section>
-<h2>2　向 Copilot Free 索取四段文字</h2>
-<p>VS Code 只開啟 <code>ContextLab\movie</code>。在新對話選 Ask，附上 <code>AGENTS.md</code> 與 Notebook 05，貼入以下提問。工作區外讀取請按「跳過」。</p>
-<pre id="askPrompt">只讀目前練習副本的 AGENTS.md 和 notebooks/05_接成服務.ipynb，不改檔、不下指令、不連外、不碰環境檔或工作區外的檔案。若無法讀取，請先告知。請依格次（從 1 起算含說明）只回覆四個可各別複製的區塊，依序使用 text、javascript、text、javascript。只給新增內容，不含 JSON、修補檔、%%writefile 或原始整格。
+<h2>2　把自己的規則交給 Copilot Free</h2>
+<p>從 student/AGENTS.md 選一句和同學核對過、符合匯出核准單的取值規則，手動貼入四格助手的「我的規則」。這份草稿在 movie 外，不會自動跟著附件送出。</p>
+<label for="myRule">我的規則（只貼核准的取值規則，不要貼個資或整份文件）</label>
+<textarea id="myRule" rows="2" maxlength="480" autocomplete="off" placeholder="你要匯出哪份片單？什麼時候讀取？要保留什麼順序？"></textarea>
+<p>VS Code 只開啟 <code>ContextLab\movie</code>。在新對話選 Ask，附上 <code>movie/AGENTS.md</code> 與 Notebook 05，貼上含規則的提問。確認規則和核准單一致再送出。工作區外讀取請按「跳過」。</p>
+<pre id="askPrompt"><span id="rulePrefix"></span>只讀目前練習副本的 AGENTS.md 和 notebooks/05_接成服務.ipynb，不改檔、不下指令、不連外、不碰環境檔或工作區外的檔案。若無法讀取，或我的規則與下列要求有衝突，請停止並說明原因。請依格次（從 1 起算含說明）只回覆四個可各別複製的區塊，依序使用 text、javascript、text、javascript。只給新增內容，不含 JSON、修補檔、%%writefile 或原始整格。
 第 32 格，補一小段繁中說明匯出可見結果及零筆行為。
-第 33 格，在 function addToWatchlist(movie) 前新增一個完整的 function exportVisibleMovies()。點擊才呼叫 visibleMovies()，保留搜尋、篩選及排序後的全部順序。欄位 title 和 meta.vote_average，評分一位小數，缺值空白。將片名內的逗號、引號、換行正確引用。用 Blob 下載 movies.csv，UTF-8 BOM、CRLF、表頭片名,評分。釋放暫存網址。零筆只顯示「目前沒有可匯出的電影」，不下載。
+第 33 格，在 function addToWatchlist(movie) 前新增一個完整的 function exportVisibleMovies()。點擊才呼叫 visibleMovies()，保留搜尋、篩選及排序後的全部順序。欄位 title 和 meta.vote_average，評分一位小數，0 要輸出 0.0，缺值空白。將片名內的逗號、引號、換行正確引用。用 Blob 下載 movies.csv，UTF-8 BOM、CRLF、表頭片名,評分。釋放暫存網址。零筆只在 export-status 顯示「目前沒有可匯出的電影」，不下載。
 第 34 格，補一小段繁中說明結果區只顯示一顆按鈕，畫面恢復時清除舊提示。
-第 35 格，在 renderMovieArea(visible) 函式開頭、原有 const stores 前插入程式，只給要插入的內容，不要附函式外框。使用現有 movie-area 和 movie-list，按鈕文字「匯出片單」，綁定 exportVisibleMovies。按鈕與提示只建立一次，使用同一套提示 id，visible.length 大於零就自動清掉舊提示。保留原有搜尋、收藏及排序。第 31 格只讀。</pre>
-<button id="copy" type="button">複製 Ask 提問</button><p id="copyMsg" class="msg" role="status"></p>
+第 35 格，在 renderMovieArea(visible) 函式開頭、原有 const stores 前插入程式，只給要插入的內容，不要附函式外框。使用現有 movie-area 和 movie-list，按鈕文字「匯出片單」，綁定 exportVisibleMovies。按鈕與提示只建立一次。提示請用專屬的 span 元素，id 設為 export-status。原程式會移除 p.status，請勿用這個樣式。visible.length 大於零就自動清掉舊提示。保留原有搜尋、收藏及排序。第 31 格只讀。</pre>
+<button id="copy" type="button">複製規則與 Ask 提問</button><p id="copyMsg" class="msg" role="status"></p>
 </section>
 <section>
 <h2>3　按格次貼入新增內容</h2>
@@ -69,7 +72,7 @@ article{margin:1.4rem 0;padding-top:.5rem}article h3{color:var(--purple)}#diff{s
 </section>
 <section id="diff" hidden>
 <h2>4　確認四個插入位置及內容</h2>
-<p>核對第 33 格的資料來源、第 35 格的事件綁定與提示 id。預覽只檢查結構，下載後仍須自行重建、測試及驗收。</p>
+<p>請指出第 33 格哪一行對應「我的規則」，第 35 格怎麼避免提示被清除。不符合就退回 Ask 修正。預覽只檢查結構，下載後仍須自行重建、測試及驗收。</p>
 <div id="comparison"></div>
 <label><input type="checkbox" id="approved"> 我已保留乾淨備份，審過兩段說明及兩段程式，確認只有授權內容。</label>
 <button id="download" type="button" disabled>下載 05_接成服務.ipynb</button>
@@ -87,6 +90,8 @@ article{margin:1.4rem 0;padding-top:.5rem}article h3{color:var(--purple)}#diff{s
 ..\py.cmd ..\核對修改.py --after
 ..\py.cmd build_modules.py --check
 ..\py.cmd -m unittest discover -s tests -v</pre>
+<p class="notice">本題不用選核心或執行 Notebook 05。若顯示 metadata 或執行紀錄變更，先保留故障稿，關閉舊分頁，再依「備份與復原」取回本輪備份。</p>
+<p>有 Node.js 時，--after 會檢查 actions.js 和 render.js 語法。沒有 Node.js 仍可繼續，若有兩項前端測試跳過，請照實記錄。回 8031 按 Ctrl+F5，清空搜尋和篩選。若電影卡全空，按 F12 選 Console（主控台），記下第一個錯誤和行號，檢查第 33、35 格。</p>
 <p>回到 <a href="第一次使用.html">第 40、41 頁的指引</a>，在 8031 實際試按「匯出片單」。打開<a href="檢查CSV.html">檢查 CSV</a>，選對情境及剛下載的檔案，確認片名、評分與順序。</p>
 </section>
 </main>
@@ -138,9 +143,18 @@ $('original').addEventListener('change',async()=>{
 });
 for(const node of inputs)node.addEventListener('input',invalidate);
 
+$('myRule').addEventListener('input',()=>{
+ const text=$('myRule').value.trim();
+ $('rulePrefix').textContent=text?'我的取值規則　'+text+'\n':'';
+ say('copyMsg','');
+});
 $('copy').addEventListener('click',async()=>{
+ if(!$('myRule').value.trim()){
+  say('copyMsg','請先貼入自己已核對的取值規則，再複製提問。',true);
+  $('myRule').focus();return
+ }
  const el=$('askPrompt');
- try{await navigator.clipboard.writeText(el.textContent);say('copyMsg','已複製。請貼到 Copilot Free 的 Ask 對話。')}
+ try{await navigator.clipboard.writeText(el.textContent);say('copyMsg','已複製規則與提問。貼到 Copilot Free 的 Ask，先看第一行有沒有你的規則。')}
  catch{const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r);say('copyMsg','已選取提問。請按 Ctrl+C 複製，再貼到 Ask。')}
 });
 function snippet(input,i){

@@ -82,7 +82,7 @@ textarea{display:block;width:100%;height:81px;margin:9px 0 6px;resize:vertical}
 <h2><span>01</span>在 aisaclass 根目錄預覽差異，再整合</h2>
 <ol>
 <li>先確認自己的 <code>PromptLab</code> 分享與 <code>ContextLab</code> 匯出都已重建並驗證。打開有 <code>classroom.cmd</code> 的資料夾，在檔案總管網址列輸入 <code>powershell</code> 後按 Enter。</li>
-<li>複製並貼上預覽指令後按 Enter。檢查來源是否是自己的兩份作品，再確認第 33、35 格中，兩份修改的位置有沒有重疊。
+<li>複製並貼上預覽指令後按 Enter。檢查來源是否是自己的兩份作品，再確認第 33、35 格中，兩份修改的位置有沒有重疊。檢查兩份新增程式有沒有重複的函式名稱。
 <div class="command"><code id="preview">.\classroom.cmd merge --preview</code><button type="button" data-copy="preview">複製預覽指令</button></div>
 </li>
 <li>預覽成功後，再執行下一行。確認差異才輸入 <code>YES</code> 後按 Enter。要取消就直接按 Enter。
@@ -108,7 +108,7 @@ textarea{display:block;width:100%;height:81px;margin:9px 0 6px;resize:vertical}
 <div class="split">
 <div class="column">
 <h3>分享讀取收藏</h3>
-<label for="share">按「分享片單」，複製整段原文貼在下方。</label>
+<label for="share">按「分享片單」，複製整段原文。片名前後不加書名號、序號或空格。</label>
 <textarea id="share" spellcheck="false" maxlength="512" autocomplete="off" placeholder="在分享視窗內全選、複製，回到這裡貼上"></textarea>
 <p id="sharestatus" class="status" role="status">尚未貼上分享文字</p>
 </div>
@@ -195,7 +195,7 @@ function update(){
  const source=mode.value, personal=source==='own', known=source!=='pending';
  const text=share.value.replace(/\r?\n$/,'');
  const ss=!share.value?'':text==='雨天練習曲'?'pass':'fail';
- const shareMsg=ss==='pass'?'符合。只有《雨天練習曲》。':ss==='fail'?'不符。只收藏《雨天練習曲》，再複製整段分享原文。':'尚未貼上分享文字';
+ const shareMsg=ss==='pass'?'符合。分享原文只有雨天練習曲。':ss==='fail'?'不符。只收藏雨天練習曲，確認分享原文沒有標題、編號、書名號或多餘空格。若是程式加上的，請修正分享功能再測，不要手改驗收文字。':'尚未貼上分享文字';
  setMessage(node('sharestatus'),ss,shareMsg);
  setMessage(node('csvstatus'),csvState,csvDetails==='未驗'?'尚未選擇檔案':csvDetails);
  const auto=[ss,csvState], man=manual.map(k=>node(k).value);

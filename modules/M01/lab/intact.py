@@ -11,6 +11,11 @@ for path in movie.rglob("*"):
     if not path.is_file() or "__pycache__" in path.parts or path.suffix == ".pyc":
         continue
     key = path.relative_to(movie).as_posix()
+    if key not in original and (key == ".vscode/settings.json" or
+                                (key.startswith("notebooks/.ipynb_checkpoints/") and
+                                 key.endswith("-checkpoint.ipynb"))):
+        print("略過編輯器的本機設定或筆記暫存", key)
+        continue
     # app 啟動時 Django 會建立固定的空白 .env。只容許此版本，絕不印出內容。
     if key == ".env" and sha256(path.read_bytes().replace(b"\r\n",b"\n")).hexdigest() == "15ae6cbd83ab53df0c2900c4a4531622eb6bae71ea9f9f2388978c2233d967cb":
         continue
@@ -32,4 +37,4 @@ for key in sorted(set(current) | set(original)):
 if errors:
     print("保留差異供核對。請先備份練習，再由講師協助比對原始檔案，避免覆寫自己的進度。")
     sys.exit(1)
-print(f"核對完成。電影起始版 {len(current)} 個檔案均與模組二相同。")
+print(f"核對完成。電影起始版 {len(current)} 個檔案均與課程原稿相同。")

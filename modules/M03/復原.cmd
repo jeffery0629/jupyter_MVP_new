@@ -6,7 +6,7 @@ if not exist "py.cmd" (
   if not defined CLASSROOM_HEADLESS pause
   exit /b 1
 )
-call py.cmd -I restore05.py restore
+call "%~dp0py.cmd" -I restore05.py restore
 set "rc=%errorlevel%"
 popd
 if not defined CLASSROOM_HEADLESS pause

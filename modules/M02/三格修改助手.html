@@ -30,11 +30,12 @@ article{margin:1.4rem 0;padding-top:.5rem}article h3{color:var(--purple)}#diff{s
 </style>
 </head>
 <body>
-<header><div><b>PromptLab　／　第 32 頁　／　B 路線</b><h1>三格修改助手</h1>
+<header><div><b>PromptLab　／　第 32 頁　／　學生預設 B 路線</b><h1>三格修改助手</h1>
 <p>示範約 18 分鐘，建議實作 12 分鐘。確認備份與授權後，重啟網站，將審過的三段程式放回 Notebook 05。執行五步核對並保留結果。全程在此分頁處理，只產生下載檔，不會上傳、執行片段或覆寫原稿。</p></div></header>
 <main>
 <section>
-<h2>1　先確認練習副本已回到起點</h2>
+<h2>1　確認練習副本及備份</h2>
+<p class="notice">這次只修改練習副本。不要選核心、執行 Notebook 05 或重存原稿。若出現 metadata 或執行紀錄變更，保留故障稿，關閉舊分頁，按復原步驟核對本輪備份。</p>
 <ol>
 <li>保留第 25 頁放在 <code>movie</code> 外的乾淨備份。如果 AI 的修改失敗，先將故障稿另存，再<a href="第一次使用.html#rescue">依說明復原本輪修改</a>。不要把其他作品一起復原。</li>
 <li>在 <code>workspace\PromptLab\movie</code> 開啟 PowerShell，輸入下方指令。若有錯誤，先停下並保留結果。</li>
@@ -46,7 +47,9 @@ article{margin:1.4rem 0;padding-top:.5rem}article h3{color:var(--purple)}#diff{s
 </section>
 <section>
 <h2>2　分開貼入 Copilot 提供的三段程式</h2>
-<p>用 Ask 請 AI 按照你的規格提供三段可直接插入的純文字。只貼新增內容，不貼原本整格、<code>%%writefile</code>、Markdown 圍欄或解說。三段請沿用同一套名稱。</p>
+<p>用 Ask 請 AI 按照你的規格提供三段可直接插入的純文字。只貼新增內容，不貼原本整格、<code>%%writefile</code>、Markdown 圍欄或解說。三段請沿用同一套名稱。助手會把分享程式放在與匯出不同的位置，方便模組三整合。</p>
+<details><summary>寫好自己的需求後，再比對格式與限制</summary><p>請依我提供的分享規格，只讀目前專案的 AGENTS.md 和 notebooks/05_接成服務.ipynb。不要改檔、執行命令、連外或讀取其他位置。只回覆三段能分別複製的新增內容。第 27 格給 CSS，第 33 格給一個點擊才讀取 state.watchlist 的完整具名分享函式，第 35 格只給一個 el("button", {…})，含「分享片單」及 onClick。三段的樣式、按鈕與函式名稱要對得上。不附原整格、%%writefile 或外層括號。每行只放一部片名，保留原文順序，勿加標題、編號或書名號。</p></details>
+<p>檢查分享視窗是否只顯示純文字。</p>
 <p class="notice">片段由你審查。確認沒有額外按鈕、外傳、網路存取或刪除資料的操作。若看不懂，請先讓 AI 解釋，再和同桌核對。離開本頁前請另存需要的文字。</p>
 <label for="css">第 27 格　styles.css　按鈕與對話框樣式</label>
 <p>助手會加在 <code>.watchlist-count</code> 區塊之後。請確認 CSS 選擇器與按鈕、對話框用的名稱相同。</p>
@@ -80,6 +83,7 @@ article{margin:1.4rem 0;padding-top:.5rem}article h3{color:var(--purple)}#diff{s
 ..\py.cmd ..\核對修改.py --after
 ..\py.cmd build_modules.py --check
 ..\py.cmd -m unittest discover -s tests -v</pre>
+<p class="notice">沒有 Node.js 也能繼續。若 42 項測試中有 2 項顯示 skipped，其餘通過，請記「40 通過、2 跳過」。按 Ctrl+F5 載入 8010，清空搜尋和篩選。若電影卡仍全空，按 F12 選 Console（主控台），記下第一個錯誤、檔名和行號。actions.js 對照第 33 格，render.js 對照第 35 格。修正來源格並審查後，若已重建就從第二行重建指令重跑到第五行，再回瀏覽器驗收。</p>
 <p>重建後先讓 8010 的分頁載入一次新版。<a href="第一次使用.html#test">檢查分享功能（第 35 頁）</a>，在同一分頁依序分享兩部、一部、零部，中間不重整。留存三次分享結果，回到網站視窗按 Ctrl+C。收藏重整和網路請求由講師另外示範。</p>
 </section>
 </main>

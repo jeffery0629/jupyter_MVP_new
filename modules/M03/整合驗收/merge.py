@@ -2,6 +2,7 @@
 import argparse
 import importlib.util
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -62,6 +63,15 @@ def baseline(check):
 
 
 def combine(name, base, copies):
+    if name.endswith(".js"):
+        # 僅比對本課片段採用的行首具名宣告。保留原有非重疊合併與瀏覽器驗收。
+        decl = re.compile(r"^(?:(?:async\s+)?function|const|let|var)\s+([$\w]+)\b", re.M)
+        existing = set(decl.findall(base))
+        a, b = (set(decl.findall(text)) - existing for text in copies)
+        collision = a & b
+        if collision:
+            raise ValueError(f"{name} 兩份新增程式有同名宣告　{'、'.join(sorted(collision))}。"
+                             "請分別為分享與匯出命名，連同呼叫處一併修正，重建後再預覽。")
     original = base.splitlines(keepends=True)
     edits = []
     for module, changed in enumerate(copies, 2):
@@ -103,7 +113,7 @@ def integrate(base, share, export, preview):
 def produce(files, book):
     local(FINAL)
     if not shutil.which("node"):
-        print("未找到 Node.js，略過 JavaScript 語法檢查，需另行驗收。")
+        print("未找到 Node.js，略過 JavaScript 語法檢查。開啟 8040 後按 Ctrl+F5 確認三張卡與兩個按鈕，空白時按 F12 查看 Console。")
     with tempfile.TemporaryDirectory(prefix=".merge-", dir=WORK) as tmp:
         dest = Path(tmp) / "movie"
         for name, content in files.items():

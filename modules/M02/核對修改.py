@@ -1,6 +1,9 @@
 """PromptLab 第 17、31、32 頁。只讀比較本檔旁邊的 movie，完全不執行該專案。"""
 import argparse
 import hashlib
+import os
+import shutil
+import subprocess
 import json
 import sys
 from pathlib import Path
@@ -12,11 +15,11 @@ DESCRIPTIONS = {26, 32, 34}
 # 這批指紋來自本梯次打包前的 movie。JSON 排版、source 拆行和換行格式不影響比較。
 EXPECTED = {'.env.example': '163a0ee70dd7333f79b11a95b80a6dce985ca1f47fe56a624d1e274742f52e09',
  '.gitignore': '940005c82c771a700a4db3080f16fb4a51c85a90e9a7817e45b490d58ad77e40',
- 'AGENTS.md': '4a4ba17d280f2a3c29213fdcbfcd8a8eb2857801e861d8136ce8cd0ebda0f6ea',
- 'README.md': '23b741498312ab83ef4ff4f91d1aa38486c8958ea46cf9928b19f31760a5e773',
+ 'AGENTS.md': '70c6baf9b89316541e0a24c08950978b9f1fb1a86e2bca81b8a1b321b978ef73',
+ 'README.md': '1739559aeba7c2606bc6be4c9ab6609dd93112921255155636c5fe49407bfebd',
  'build_modules.py': 'b1474f7111037d320d1838eef0bbdcfcddf1cf32dd98b386226391c558976585',
  'docs/maintainer-guide.md': 'a624d8f304c1d346bdd88a99ad6b0f1a92159c658f77a5de0b3c0943c5325306',
- 'docs/student-guide.md': '32da659ae6fd9e00ff49bc3fd145a3ae8ab9a2a882764028f260ff383cbf2891',
+ 'docs/student-guide.md': '0526d5df1601c4729349f207faf78510914393bc8f3b7747fd801e2091d68513',
  'movieapp/__init__.py': '6da2c32edac1966a5102caa1a829bfefadc8477d28ceaf5411e6065a57463fed',
  'movieapp/config.py': 'cabd4298d26916c91199863600e2b2a2bcdcc75d62aeacc187a1db5368b77191',
  'movieapp/demo.py': 'f9f1f43305089928200c6dfa705020872afaec20bb9ba3f046f06d332dadf566',
@@ -189,6 +192,34 @@ def read_text(name):
     return path.read_text(encoding="utf-8-sig")
 
 
+def javascript_check():
+    """只讓 Node 解析標準輸入。檢查的來源與剛比對的快照相同，不載入專案。"""
+    node = shutil.which("node")
+    if not node or Path(node).resolve().is_relative_to(ROOT.parent.resolve()):
+        print("未找到可用的 Node.js，略過 JavaScript 語法檢查，無須另外安裝。")
+        print("先完成比對和測試，再按 Ctrl+F5 載入網站。若沒有三張電影卡，按 F12，在 Console 記下第一個錯誤。")
+        return True
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith("NODE_")}
+    for n in (33, 35):
+        js = TARGETS[n]
+        try:
+            result = subprocess.run([node, "--check", "-"], env=env,
+                                    input=read_text("server/static/" + js),
+                                    encoding="utf-8", errors="replace", capture_output=True,
+                                    timeout=10, check=False)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            print(f"{js} 語法檢查未完成，請保留錯誤訊息並請講師協助。{exc}")
+            return False
+        if result.returncode:
+            detail = result.stderr.strip().replace("[stdin]", js)
+            print(f"{js} 語法檢查失敗。回到 Notebook 05 第 {n} 格，核對括號、逗號和新片段。")
+            print(detail[:700])
+            print("請先保留故障稿。修正並審查來源格後，重新執行重建、--after、--check 和測試。")
+            return False
+    print("actions.js 與 render.js 語法檢查通過。仍需在瀏覽器驗收功能。")
+    return True
+
+
 def verify(mode):
     problems = []
     print(f"課堂專案　{ROOT}")
@@ -242,13 +273,21 @@ def verify(mode):
         if not DESCRIPTIONS.intersection(changed):
             print("請檢查是否需補充相鄰說明。")
     if problems:
+        if not changed and len(problems) == 1 and "尚未全數更新" in problems[0]:
+            print("起點可用，尚未完成分享。請看第 32 頁的三格修改助手。")
+        if any("metadata" in p or "執行紀錄" in p for p in problems):
+            print("本題不用選核心或執行 Notebook 05。存檔可能會連帶修改執行紀錄。")
+            print("將故障稿另存到 movie 外，關閉舊分頁。若只有 Notebook 05 變動且未重建，取回第 25 頁乾淨備份，用 --start 核對。")
+            print("已經重建或另有修改時，先保留檔案並請講師協助。")
         for problem in problems:
             print("請核對　" + problem)
         print("先保留副本，比對差異後再繼續。沒有覆蓋任何檔案。")
         return 1
+    if mode == "after" and not javascript_check():
+        return 1
     print({"start": "起點符合課堂版本。", "before": "修改範圍符合，請先人工查閱差異再重建。",
            "after": "三個產生檔對應目前的來源格。再執行 --check、既有測試與瀏覽器驗收。"}[mode])
-    print("只比較課堂原檔與 Notebook 清單。額外檔案、程式行為與網路活動請另查。")
+    print("核對範圍限課堂原檔與 Notebook 清單。額外檔案、程式行為與網路活動請另查。")
     return 0
 
 

@@ -105,7 +105,7 @@ def start():
         if busy:
             raise HelpNeeded(
                 "8008 已被使用。\n"
-                "若已開啟 MovieLab，請回到原本的電影網頁。\n"
+                "若已確認是自己啟動的 MovieLab，請回到 http://127.0.0.1:8008/ 。\n"
                 "若找不到已開啟的網站，請找講師協助，不要關閉不認識的程式。"
             ) from exc
         raise HelpNeeded(
@@ -131,7 +131,7 @@ def start():
 
             print("電影網站已啟動。")
             print(URL)
-            print("\n請保留這個視窗。關閉視窗即可停止網站。", flush=True)
+            print("\n請保留這個視窗。停止網站請在此視窗按 Ctrl+C。", flush=True)
             if os.environ.get("MOVIELAB_NO_BROWSER") != "1" and os.environ.get("MOVIELAB_HEADLESS") != "1":
                 try:
                     os.startfile(URL)

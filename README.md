@@ -1,12 +1,12 @@
-# AI 軟體工程實作課程｜Windows 學生版 v1.2.3
+# AI 系統架構設計｜Windows 學生版 v1.2.4
 
-## [下載模組一至四學生整合包（ZIP）](https://github.com/jeffery0629/jupyter_MVP_new/releases/download/aisaclass-v1.2.3/aisaclass-student-windows-M01-48.zip)
+## [下載模組一至四學生整合包（ZIP）](https://github.com/jeffery0629/jupyter_MVP_new/releases/download/aisaclass-v1.2.4/aisaclass-student-windows-v1.2.4.zip)
 
-只要下載這一份 ZIP。內含四份學生講義（共 192 頁）、七堂課參考課程表、課前準備通知和 aisaclass 實作包。檔名中的 `M01-48` 沿用安裝圖解的範例，整包可用到第七堂。
+只要下載這一份 ZIP。內含四份學生講義（共 192 頁）、七堂課參考課程表、課前準備通知和 aisaclass 實作包。請確認檔名與上方版本一致。
 
-1. 下載 `aisaclass-student-windows-M01-48.zip`。請略過 GitHub 另外提供的 Source code。
-2. 對 ZIP 按右鍵，選「全部解壓縮」，解壓到新的空資料夾，例如 `C:\AI\v123`。保留原資料夾和已完成的作業。
-3. 打開 `aisaclass`，雙擊 **`00_學生從這裡開始.html`**。確認頁首顯示 **v1.2.3** 與「模組四 45 頁」，依網頁圖解準備環境。需要看講義時，開啟「學生講義」資料夾。
+1. 下載 `aisaclass-student-windows-v1.2.4.zip`。請略過 GitHub 另外提供的 Source code。
+2. 對 ZIP 按右鍵，選「全部解壓縮」，解壓到新的空資料夾，例如 `C:\AI\v124`。保留原資料夾和已完成的作業。
+3. 打開 `aisaclass`，雙擊 **`00_學生從這裡開始.html`**。確認頁首顯示 **v1.2.4** 與「模組四 45 頁」，依網頁圖解準備環境。需要看講義時，開啟「學生講義」資料夾。
 4. 模組一至三共用同一份環境。模組四由講師示範，正式內容在第 1～25 頁，補充選讀在第 26～45 頁，不用另外安裝 Git、實作或交件。
 
 全課 21 小時，共七堂。課表和練習分鐘數供參考，實際進度依講師現場安排。電影網站使用虛構資料與固定示範回覆，無須電影或付費 API 金鑰。
@@ -15,7 +15,7 @@
 
 ## 第一至六堂的課前準備
 
-1. 先確認 Windows 64 位元電腦有安裝權限，能上網、登入個人 GitHub 並接收驗證碼。用檔案總管找到三個檔案同層的 `aisaclass`，內含 `ready.cmd`、`setup.cmd` 和 `classroom.cmd`。建議路徑為 `C:\AI\aisaclass`。
+1. 先確認 Windows 64 位元電腦有安裝權限，能上網、登入個人 GitHub 並接收驗證碼。用檔案總管找到三個檔案同層的 `aisaclass`，內含 `ready.cmd`、`setup.cmd` 和 `classroom.cmd`。建議路徑為 `C:\AI\v124\aisaclass`。
 2. 打開 [第一次使用.html](第一次使用.html)。雙擊 `ready.cmd`。若缺少 Python，依[第 3 頁安裝圖解](modules/M01/第一次使用.html#python)安裝 Python 3.12（64 位元），勾選 Add python.exe to PATH，完成後再次檢查。
 3. Python 檢查通過後，若提示安裝共用環境，雙擊一次 `setup.cmd`，保留視窗。[第 4 頁安裝圖解](modules/M01/第一次使用.html#jupyter)說明如何辨識安裝狀態。課堂核心已就緒就略過安裝。
 4. 等套件下載時，[安裝 VS Code 並登入 GitHub](modules/M01/第一次使用.html#vscode)。選「Continue with GitHub」，在瀏覽器授權後回到 VS Code，確認已登入自己的帳號。
@@ -27,7 +27,7 @@
 
 建議每堂講解與示範 112 分鐘、學生實作 48 分鐘、休息 20 分鐘。第 2 至 5 頁保留講師安裝圖解與示範。第 5 頁說明如何核對環境狀態。學生用 VS Code 與 GitHub Copilot Free，講師用 Claude Code。開檔、等候 AI、填表及排錯均計入操作時間。其他時間看示範或口頭判讀。離開前記得儲存進度。
 
-- 第 6 頁說明如何從根目錄開啟 `classroom.cmd`，按 1、Enter 建立或沿用 `workspace\MovieLab`。儲存舊工作後重開選單，按 V、Enter、1、Enter。在 `movie` 找到 `server/static/render.js`，再到 Copilot 選 Ask 送出「請只回答 OK」。
+- 第 6 頁說明如何從根目錄開啟 `classroom.cmd`，按 1、Enter 建立或沿用 `workspace\MovieLab`。儲存舊工作後重開選單，按 V、Enter、1、Enter。核對完整路徑和來源後，只信任當前練習副本。遇到「受限模式」可按該標記再次核對，詳見[安裝排錯](modules/M01/安裝異常排除.md)。在 movie 找到 `server/static/render.js`，再到 Copilot 選 Ask 送出「請只回答 OK」。
 - 第 9 頁到 `workspace\MovieLab` 雙擊 `start.cmd`，看到 8008 三張電影卡。AI 未連線仍可開站，先手動查證並如實記錄。第 18 頁保存 SDLC 需求與驗收答案，第 29 頁保存 3/10 的進度 JSON。
 - 第 30 頁介紹如何載入 JSON、核對已存進度（參考進度 3/10），並從根目錄 `classroom.cmd` 選 5 開啟兩本練習。第 58 頁用第 18 頁的答案完成交接，確認 10/10，下載 MD 和 JSON。
 - 原有工作副本的操作頁不會自動更新。請保留完整個人工作區，依[新版 M01 導覽](modules/M01/第一次使用.html)查閱各頁的操作方式。在自己的 `workspace` 動手，根目錄的六本原稿及 `modules` 範本保持原樣。每次切換專案前先存檔。
@@ -55,7 +55,7 @@
 
 - 每個模組只在自己的 `workspace` 副本工作。再選同一模組會沿用作業。請勿直接修改根目錄的六本原稿或 `modules` 範本。
 - 分享與匯出都改各自的 `movie/notebooks/05_接成服務.ipynb` 來源格。把 `server/static` 當成建置產物，單改它會在重建時被覆蓋。
-- 依各模組操作頁檢查範圍，人工審閱後重建，再按各自的 `check.cmd`。在 movie 內可用 `..\py.cmd build_modules.py` 重建，`..\py.cmd build_modules.py --check` 只核對。從練習區呼叫 Python 請使用 `.\py.cmd`。
+- 依各模組操作頁檢查範圍，人工審閱後重建，再按各自的 `check.cmd`。按規格改動對應的格次，不執行 Notebook 05。模組二先請 Copilot Ask 分段回覆，再用三格修改助手。模組三請先貼入同伴核對過的規則，再用四格修改助手。在 movie 內可用 `..\py.cmd build_modules.py` 重建，`..\py.cmd build_modules.py --check` 只核對。從練習區呼叫 Python 請使用 `.\py.cmd`。
 - 整合時回到課程根目錄，在 PowerShell 執行以下兩行。預覽差異，審查後再輸入 YES。
 
 ```powershell
@@ -65,20 +65,20 @@
 
 整合會讀取本機兩份核對通過的作品，以第 05 本的原始版本逐格比對。若同一段程式有衝突，先保存兩份作品，依訊息比較及修正，再各自重建和測試。若已有不同的整合成果，先按 Ctrl+C 停止舊站，將舊 Final_Movie 更名保存。選單第 7 項也能執行整合。
 
-成功後依序執行 `workspace\Final_Movie\check.cmd`、`start.cmd`，開啟 [整合網站](http://127.0.0.1:8040/)。只收藏《雨天練習曲》，再搜尋「星際」。分享應為《雨天練習曲》，CSV 應只有《星際郵差》8.2。在 `workspace/ContextLab/整合驗收.html` 選本人 8040，貼分享文字、讀本輪 CSV，再測零筆、提示清除及移除收藏。交換核對，將結果貼回 `student/SESSION.md`。若使用離線參考頁，個人作品維持未驗。
+成功後依序執行 `workspace\Final_Movie\check.cmd`、`start.cmd`，開啟 [整合網站](http://127.0.0.1:8040/)。只收藏《雨天練習曲》，再搜尋「星際」。分享原文應只有「雨天練習曲」五個字，不含書名號、編號或標題。CSV 應只有《星際郵差》8.2。在 `workspace/ContextLab/整合驗收.html` 選本人 8040，貼分享文字、讀本輪 CSV，再測零筆、提示清除及移除收藏。交換核對，將結果貼回 `student/SESSION.md`。若使用離線參考頁，個人作品維持未驗。
 
 ## 保留第一至六堂的作業
 
-學生作品在 `workspace/`，不會自動提交到 Git。交作業時另存練習與紀錄，請勿交付 .env、.venv 或個人帳號資料。學期中保留相同課程版本。重練請先完整備份並更名原練習資料夾，再由選單建立新副本。若選單提示範本或原稿已變動，先保存個人作業再向講師確認版本。
+學生作品在 `workspace/`，不會自動提交到 Git。交作業時另存練習與紀錄，請勿交付 .env、.venv 或個人帳號資料。學期中保留相同課程版本。重練請先完整備份並更名原練習資料夾，再由選單建立新副本。若選單提示範本或原稿已變動，請保留現有資料夾，在新位置完整解壓縮同一版 ZIP。先核對版本再請講師協助移轉個人作業，勿搬動 .venv。
 
-[維護四個模組](docs/classroom.md) · [電影網站的進階操作](docs/student-guide.md)
+[維護四個模組](docs/classroom.md) · [學生操作與復原指南](docs/student-guide.md)
 
 ## 其他下載方式
 
 熟悉 Git 的同學可在空資料夾開啟終端機，執行下方指令取得相同版本。已下載 ZIP 的同學可略過這一步。
 
 ```powershell
-git clone --depth 1 --branch aisaclass-v1.2.3 https://github.com/jeffery0629/jupyter_MVP_new.git aisaclass
+git clone --depth 1 --branch aisaclass-v1.2.4 https://github.com/jeffery0629/jupyter_MVP_new.git aisaclass
 ```
 
-[查閱上一版教材](https://github.com/jeffery0629/jupyter_MVP_new/releases/tag/aisaclass-v1.2.2)
+[查閱歷次發布的教材](https://github.com/jeffery0629/jupyter_MVP_new/releases)

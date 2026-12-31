@@ -1,5 +1,6 @@
 """課程入口。所有路徑均依照程式位置解析，從任意目錄呼叫皆可。"""
 import argparse
+import unicodedata
 import os
 import subprocess
 import sys
@@ -112,9 +113,21 @@ def code(target, no_open):
     raise ValueError("找不到 VS Code，請從開始功能表開啟，再用「檔案 → 開啟資料夾」選擇上方路徑。")
 
 
+def read_choice(prompt, choices):
+    while True:
+        try:
+            raw = input(prompt)
+        except EOFError:
+            return "0"
+        choice = unicodedata.normalize("NFKC", raw).strip().lower()
+        if choice in choices:
+            return choice
+        print("看不到這個選項。請輸入 " + "、".join(choices) + "，再按 Enter。")
+
+
 def menu():
     print("""
-  AI 軟體工程實作課程  ｜  21 小時
+  AI 系統架構設計  ｜  21 小時
   1  MovieLab    軟體工程與電影網站
   2  PromptLab   分享待看清單與獨立 Todo
   3  ContextLab  匯出 CSV 與情境驗收
@@ -127,11 +140,14 @@ def menu():
   V  VS Code     在同一視窗開啟指定練習
   0  離開
 """)
-    a = input("選擇項目再按 Enter > ").strip()
-    if a.lower() == "v":
-        return ["code", input("先儲存工作。輸入 1、2、3、4、todo 或 final > ").strip().lower()]
+    a = read_choice("選擇項目再按 Enter > ", [*"123456789", "v", "0"])
+    if a == "v":
+        target = read_choice("先儲存工作。輸入 1、2、3、4、todo、final 或 0 離開 > ",
+                             [*LABS, "todo", "final", "0"])
+        return ["0"] if target == "0" else ["code", target]
     if a == "6":
-        return ["start", input("輸入 1、2、3 或 final > ").strip().lower()]
+        target = read_choice("輸入 1、2、3、final 或 0 離開 > ", ["1","2","3","final","0"])
+        return ["0"] if target == "0" else ["start", target]
     return [{"5":"notebooks", "7":"merge", "8":"status", "9":"ready"}.get(a,a)]
 
 
@@ -193,6 +209,9 @@ if __name__ == "__main__":
         sys.exit(e.returncode or 1)
     except (OSError, ValueError, EOFError) as e:
         print(f"無法繼續：{e}", file=sys.stderr)
+        if str(e).startswith(("共用來源", "範本 ", "找不到來源")):
+            print("先保留整份舊資料夾。將同版 ZIP 全部解壓縮到新位置，重做環境檢查與安裝。", file=sys.stderr)
+            print("在新資料夾用 classroom.cmd 建立練習。已有作品時請講師比對副本，勿覆蓋 workspace 或搬移 .venv。", file=sys.stderr)
         sys.exit(1)
     except KeyboardInterrupt:
         print("\n已停止。")
