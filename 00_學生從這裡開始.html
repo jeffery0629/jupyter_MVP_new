@@ -131,8 +131,8 @@ footer{padding-top:18px}
 </ol>
 <h3>電影分享與 Todo</h3>
 <ol>
-<li><b>第 32 頁　12 分鐘</b>　重開原副本與 8010。先確認備份，核准後改檔，按第 31 頁跑五步。格式錯誤先停，按手冊復原、核對起點，再選「三格修改助手.html」或手動逐格套用。</li>
-<li><b>第 35 頁　6 分鐘</b>　載入新版後，同一分頁測兩部、一部、空片單，中途不按 F5。保存紀錄，按 Ctrl+C 停站。可參照重整與網路檢查示範。</li>
+<li><b>第 32 頁　18 分鐘</b>　重開 8010，核對副本與備份（3 分鐘）。用 Copilot Ask 取得三段程式，在「三格修改助手.html」核對、套用並存檔（9 分鐘）。按第 31 頁執行五步，通過後重載 8010，收藏一部電影再按「分享片單」。記下分享原文或第一個錯誤，回到網站終端機按 Ctrl+C 停站（6 分鐘）。格式錯誤先保留故障稿，依手冊復原並核對起點。</li>
+<li><b>第 35 頁　講師示範</b>　觀察講師在同一分頁連續分享兩部、一部、零部電影，中途不重整。比較三次分享的文字，本頁不用操作或交紀錄。</li>
 <li><b>第 40 頁　5 分鐘</b>　重開選單按 V、Enter，再輸入 <code>todo</code> 按 Enter。核對空資料夾 <code>workspace\Todo</code>，只信任確認過的副本。開啟 <code>PromptLab\Todo實作.html</code>，自選情境並規劃五檔。</li>
 <li><b>第 42 頁　12 分鐘</b>　建立第一版，測試新增和編輯，找出第一個差異。</li>
 <li><b>第 43 頁　7 分鐘</b>　加入篩選與本機儲存。用 A 至 D 的驗收範例檢查重整結果。</li>
@@ -147,7 +147,7 @@ footer{padding-top:18px}
 <li><b>確認分享與開站</b>　查閱自己的分享紀錄。若未完成，記為待驗。開啟 <code>workspace\ContextLab</code> 的「第一次使用.html」與 <code>start.cmd</code>，進入 <a href="http://127.0.0.1:8031/" target="_blank" rel="noopener">匯出練習網站 8031</a>。這份副本一開始沒有分享或匯出按鈕，不要從 PromptLab 搬入 Notebook。</li>
 <li>選單按 V、Enter，再按 3、Enter。VS Code 只開 <code>ContextLab\movie</code>。第 8、13 頁讀 <code>movie\AGENTS.md</code>，第 15 頁只寫外層 <code>student\AGENTS.md</code>。第 24 頁查快照要在 ContextLab，第 29 頁記錄權限並存檔。</li>
 <li><b>先備份，再讓 Ask 分格建議</b>　參考第 36、37 頁的 Claude Code 示範與操作說明。雙擊 <code>備份.cmd</code>，用 Copilot Free 的 Ask 取得片段，以「四格修改助手.html」預覽並核對指定修改。格式錯誤先停，保留故障稿後再使用「復原.cmd」。</li>
-<li>第 38 頁在 <code>ContextLab\movie</code> 逐行執行核對、重建和測試的五條指令。第 40、41 頁驗零筆與恢復，再用「檢查CSV.html」檢查新檔。</li>
+<li>第 38 頁在 <code>ContextLab\movie</code> 逐行執行核對、重建和測試的五條指令。第 40 頁看講師示範搜尋結果為零時的處理。第 41 頁自己在 8031 匯出搜尋結果，用「檢查CSV.html」核對新檔。</li>
 <li>整合兩份作品時，回到課程根目錄，<a href="#merge">預覽並合併自己的兩份作品</a>。在 8040 重新收藏電影，開啟 <code>workspace\ContextLab\整合驗收.html</code> 交叉驗收。</li>
 </ol>
 </div>
@@ -169,14 +169,15 @@ footer{padding-top:18px}
 <h2>3　把分享和匯出合在一起（模組三第 43 頁）</h2>
 <p>模組三建議每堂練習 <strong>48 分鐘</strong>，包含開檔、等 AI、存檔、排錯和互驗。下表整理匯出與整合的驗收重點，頁碼可用來查閱講義。</p>
 <table id="timer"><thead><tr><th>頁碼</th><th>建議練習時間</th><th>驗收重點</th></tr></thead><tbody>
+<tr><th>30</th><td>3 分鐘</td><td>查看分享紀錄，開啟 ContextLab 的 8031 網站，確認是匯出練習副本。</td></tr>
 <tr><th>36</th><td>示範</td><td>比較兩份計畫，核對匯出核准單與復原方法。</td></tr>
-<tr><th>37</th><td>13 分鐘</td><td>先備份，用 Ask 取得四個片段，再逐格核對。</td></tr>
+<tr><th>37</th><td>17 分鐘</td><td>備份（3 分鐘）、用 Ask 取得四段程式（5 分鐘）、逐格比對（6 分鐘）、置換並存檔（3 分鐘）。</td></tr>
 <tr><th>38</th><td>5 分鐘</td><td>逐行執行五條命令，遇到錯誤先保留第一則錯誤訊息。重建成功後保留網站視窗。</td></tr>
 <tr><th>39</th><td>示範</td><td>重現電影已恢復、舊提示仍殘留的問題。</td></tr>
-<tr><th>40</th><td>4 分鐘</td><td>確認零筆不下載，清空搜尋後舊提示消失。</td></tr>
-<tr><th>41</th><td>3 分鐘</td><td>下載搜尋結果，比對 CSV 的片名、評分與順序。</td></tr>
+<tr><th>40</th><td>講師示範</td><td>觀察零筆時不下載，清空搜尋後舊提示消失。本頁不用操作。</td></tr>
+<tr><th>41</th><td>3 分鐘</td><td>在 8031 下載搜尋結果，比對 CSV 的片名、評分與順序。</td></tr>
 <tr><th>42</th><td>示範</td><td>核對排序、特殊字元及 201 筆資料。</td></tr>
-<tr><th>43</th><td>20 分鐘</td><td>講師示範約 5 分鐘。個人整合 15 分鐘，同學互驗 5 分鐘。</td></tr>
+<tr><th>43</th><td>20 分鐘</td><td>講師另示範約 5 分鐘。自己在 8040 整合與驗收分享、匯出（15 分鐘），再和同學互驗（5 分鐘）。</td></tr>
 </tbody></table>
 <h3>第一步　回到最外層的課程資料夾</h3>
 <p>確認 PromptLab、ContextLab 都已依講義重建，各自的核對和測試通過。找到有 <code>classroom.cmd</code> 的資料夾，在檔案總管的網址列輸入 <code>powershell</code>，按 Enter。下列每次只複製一行，按 Ctrl+V 貼上，再按 Enter。</p>
