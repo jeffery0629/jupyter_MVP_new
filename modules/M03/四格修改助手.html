@@ -31,7 +31,7 @@ article{margin:1.4rem 0;padding-top:.5rem}article h3{color:var(--purple)}#diff{s
 </head>
 <body>
 <header><div><b>ContextLab　／　第 37 頁　／　Copilot Free</b><h1>四格修改助手</h1>
-<p>建議練習 13 分鐘，含備份與排錯。先確認核准範圍，請 Ask 提供兩段說明與兩段程式，逐格審查。這個網頁只在本機預覽並產生下載檔，不會上傳、執行程式或覆蓋原稿。</p></div></header>
+<p>建議練習 17 分鐘，含等待與排錯。備份 3 分鐘、提問 5 分鐘、比對 6 分鐘、置換 3 分鐘。先確認核准範圍，請 Ask 提供兩段說明與兩段程式，逐格審查。這個網頁只在本機預覽並產生下載檔，不會上傳、執行程式或覆蓋原稿。</p></div></header>
 <main>
 <section>
 <h2>1　確認你在匯出練習的副本</h2>
@@ -50,9 +50,9 @@ article{margin:1.4rem 0;padding-top:.5rem}article h3{color:var(--purple)}#diff{s
 <p>VS Code 只開啟 <code>ContextLab\movie</code>。在新對話選 Ask，附上 <code>movie/AGENTS.md</code> 與 Notebook 05，貼上含規則的提問。確認規則和核准單一致再送出。工作區外讀取請按「跳過」。</p>
 <pre id="askPrompt"><span id="rulePrefix"></span>只讀目前練習副本的 AGENTS.md 和 notebooks/05_接成服務.ipynb，不改檔、不下指令、不連外、不碰環境檔或工作區外的檔案。若無法讀取，或我的規則與下列要求有衝突，請停止並說明原因。請依格次（從 1 起算含說明）只回覆四個可各別複製的區塊，依序使用 text、javascript、text、javascript。只給新增內容，不含 JSON、修補檔、%%writefile 或原始整格。
 第 32 格，補一小段繁中說明匯出可見結果及零筆行為。
-第 33 格，在 function addToWatchlist(movie) 前新增一個完整的 function exportVisibleMovies()。點擊才呼叫 visibleMovies()，保留搜尋、篩選及排序後的全部順序。欄位 title 和 meta.vote_average，評分一位小數，0 要輸出 0.0，缺值空白。將片名內的逗號、引號、換行正確引用。用 Blob 下載 movies.csv，UTF-8 BOM、CRLF、表頭片名,評分。釋放暫存網址。零筆只在 export-status 顯示「目前沒有可匯出的電影」，不下載。
+第 33 格，在 function addToWatchlist(movie) 前新增一個完整的 function exportVisibleMovies()。點擊才呼叫 visibleMovies()，保留搜尋、篩選及排序後的全部順序。欄位 title 和 meta.vote_average，評分一位小數，0 要輸出 0.0，缺值空白。將片名內的逗號、引號、換行正確引用。用 Blob 下載 movies.csv，UTF-8 BOM、CRLF、表頭片名,評分。釋放暫存網址。用 $("export-status") 取得第 35 格建立的提示元素。零筆只顯示「目前沒有可匯出的電影」，不下載。
 第 34 格，補一小段繁中說明結果區只顯示一顆按鈕，畫面恢復時清除舊提示。
-第 35 格，在 renderMovieArea(visible) 函式開頭、原有 const stores 前插入程式，只給要插入的內容，不要附函式外框。使用現有 movie-area 和 movie-list，按鈕文字「匯出片單」，綁定 exportVisibleMovies。按鈕與提示只建立一次。提示請用專屬的 span 元素，id 設為 export-status。原程式會移除 p.status，請勿用這個樣式。visible.length 大於零就自動清掉舊提示。保留原有搜尋、收藏及排序。第 31 格只讀。</pre>
+第 35 格，只回覆 renderMovieArea(visible) 開頭要插入的程式。不要附函式外框，不要重複原有的 const stores 那一行。使用現有 movie-area 和 movie-list，按鈕文字「匯出片單」，綁定 exportVisibleMovies，零筆時仍可點擊。按鈕與提示只建立一次。提示請用專屬的 span 元素，id 設為 export-status。原程式會移除 p.status，請勿用這個樣式。visible.length 大於零就自動清掉舊提示。保留原有搜尋、收藏及排序。第 31 格只讀。</pre>
 <button id="copy" type="button">複製規則與 Ask 提問</button><p id="copyMsg" class="msg" role="status"></p>
 </section>
 <section>
@@ -66,12 +66,14 @@ article{margin:1.4rem 0;padding-top:.5rem}article h3{color:var(--purple)}#diff{s
 <label for="doc34">第 34 格　如何避免按鈕重複及提示殘留？</label>
 <textarea id="doc34" rows="3" spellcheck="false" placeholder="只貼一段說明，追加到第 34 格末尾。"></textarea>
 <label for="render">第 35 格　render.js 按鈕、事件與零筆提示</label>
+<p>第 33 格讀取、第 35 格建立的提示都要用 <code>export-status</code>。補問時沿用同一個 Ask 對話，請它一起核對兩格。若換了對話，請重新提供規則和附件，採用同一次回覆的兩段程式。</p>
 <textarea id="render" rows="7" spellcheck="false" placeholder="只貼 renderMovieArea(visible) 內、原有 const stores 前的新程式。不要貼函式外框。"></textarea>
 <button id="preview" type="button" disabled>預覽四處差異</button>
 <p id="previewMsg" class="msg" role="status"></p>
 </section>
 <section id="diff" hidden>
 <h2>4　確認四個插入位置及內容</h2>
+<p id="duplicateMsg" class="notice" hidden>第 35 格最後一行與原稿的 <code>const stores</code> 相同。預覽和下載檔已略過這一行，保留原稿的宣告。請確認修改後只出現一次。</p>
 <p>請指出第 33 格哪一行對應「我的規則」，第 35 格怎麼避免提示被清除。不符合就退回 Ask 修正。預覽只檢查結構，下載後仍須自行重建、測試及驗收。</p>
 <div id="comparison"></div>
 <label><input type="checkbox" id="approved"> 我已保留乾淨備份，審過兩段說明及兩段程式，確認只有授權內容。</label>
@@ -92,7 +94,12 @@ article{margin:1.4rem 0;padding-top:.5rem}article h3{color:var(--purple)}#diff{s
 ..\py.cmd -m unittest discover -s tests -v</pre>
 <p class="notice">本題不用選核心或執行 Notebook 05。若顯示 metadata 或執行紀錄變更，先保留故障稿，關閉舊分頁，再依「備份與復原」取回本輪備份。</p>
 <p>有 Node.js 時，--after 會檢查 actions.js 和 render.js 語法。沒有 Node.js 仍可繼續，若有兩項前端測試跳過，請照實記錄。回 8031 按 Ctrl+F5，清空搜尋和篩選。若電影卡全空，按 F12 選 Console（主控台），記下第一個錯誤和行號，檢查第 33、35 格。</p>
-<p>回到 <a href="第一次使用.html">第 40、41 頁的指引</a>，在 8031 實際試按「匯出片單」。打開<a href="檢查CSV.html">檢查 CSV</a>，選對情境及剛下載的檔案，確認片名、評分與順序。</p>
+<p>測試通過後，依<a href="第一次使用.html#verify">瀏覽器驗收指引</a>確認實際結果。第 40 頁由講師示範零筆與恢復，學生免交該次紀錄。</p>
+<ol>
+<li>第 41 頁，在自己的 8031 網站清空篩選，只收藏《雨天練習曲》，搜尋「星際」，按「匯出片單」。用<a href="檢查CSV.html">檢查 CSV</a>開啟剛下載的檔案，確認只有「星際郵差」一筆，評分 8.2。</li>
+<li>第 43 頁，在自己的 <a href="http://127.0.0.1:8040/" target="_blank" rel="noopener noreferrer">8040 整合站</a>核對分享與下載後，搜尋「不存在」，按匯出。要看到「目前沒有可匯出的電影」，且沒有新下載。</li>
+<li>清空搜尋，確認三張電影卡恢復、提示自行消失，匯出按鈕仍只有一顆。請用<a href="整合驗收.html">整合驗收工具</a>記錄結果。若點擊沒反應，請先核對第 33、35 格的 <code>export-status</code> 和主控台第一個錯誤。</li>
+</ol>
 </section>
 </main>
 <script>
@@ -105,6 +112,7 @@ let book=null, edited=null, revision=0;
 function say(id,message,bad=false){$(id).textContent=message;$(id).classList.toggle('bad',bad)}
 function invalidate(){
  edited=null;$('approved').checked=false;$('diff').hidden=true;
+ $('duplicateMsg').hidden=true;
  $('download').disabled=true;$('comparison').replaceChildren();
  say('result','');say('previewMsg','');
 }
@@ -159,7 +167,7 @@ $('copy').addEventListener('click',async()=>{
 });
 function snippet(input,i){
  const num=32+i;
- const v=normalized(input.value).replace(/^(?:[ \t]*\n)+/,'').trimEnd();
+ let v=normalized(input.value).replace(/^(?:[ \t]*\n)+/,'').trimEnd();
  if(!v)throw Error('請貼入第 '+num+' 格的新增片段。');
  if(v.length>20000||/^\s*(%%writefile|\x60{3}|~~~|<script|<style|\*\*\* (?:Begin|End) Patch|@@|["']source["']\s*:)/im.test(v)||v.includes('\0'))throw Error('第 '+num+' 格只要新增片段。請移除原始整格、圍欄、JSON 或修補檔格式。');
  if(i===0||i===2){
@@ -169,10 +177,25 @@ function snippet(input,i){
  if(/\b(?:eval|fetch|require|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|innerHTML|insertAdjacentHTML)\b|https?:\/\/|\bstate\s*\.\s*watchlist\b/.test(v))throw Error('第 '+num+' 格出現超出本輪範圍的操作。請改用本機下載與文字提示，保留原有收藏。');
  if(i===1){
   if(!/^\s*function\s+exportVisibleMovies\s*\(\s*\)\s*\{/.test(v)||!/\}\s*;?$/.test(v)||!/visibleMovies\s*\(\s*\)/.test(v)||!v.includes('movies.csv')||!v.includes('目前沒有可匯出的電影')||!v.includes('Blob')||!v.includes('revokeObjectURL')||/function\s+addToWatchlist\s*\(/.test(v)||(v.match(/function\s+exportVisibleMovies\s*\(/g)||[]).length!==1)throw Error('第 33 格要貼一個完整的 exportVisibleMovies() 函式。核對 visibleMovies()、零筆提示、Blob、movies.csv 及釋放暫存網址，不要帶入其他原有函式。');
- }else if(/function\s+renderMovieArea|const\s+stores\s*=|function\s+exportVisibleMovies/.test(v)||!v.includes('movie-area')||!v.includes('exportVisibleMovies')||!v.includes('匯出片單')||!/visible\s*\.\s*length/.test(v)){
-  throw Error('第 35 格只貼函式內新增的按鈕與提示控制。檢查 movie-area、匯出片單、事件綁定與 visible.length，移除函式外框及 const stores。');
+ }else{
+  // Only omit a single trailing copy of the verified original line. Leave the pasted text untouched.
+  const anchor=source(book.cells[34]).match(/^  const stores = .+$/m)?.[0];
+  if(anchor&&v.endsWith('\n'+anchor)){
+   v=v.slice(0,-anchor.length-1).trimEnd();
+   $('duplicateMsg').hidden=false;
+  }
+  if(/function\s+renderMovieArea|const\s+stores\s*=|function\s+exportVisibleMovies/.test(v)||!v.includes('movie-area')||!v.includes('exportVisibleMovies')||!v.includes('匯出片單')||!/visible\s*\.\s*length/.test(v)){
+   throw Error('第 35 格只貼函式內新增的按鈕與提示控制。檢查 movie-area、匯出片單、事件綁定與 visible.length，移除函式外框及 const stores。');
+  }
  }
  return v;
+}
+function checkStatus(action,render){
+ // Match the literal lookup and creation forms taught in this exercise. No pasted code is executed.
+ const reads=/(?:\$|\bgetElementById)\s*\(\s*(["'\x60])export-status\1\s*\)|\bquerySelector\s*\(\s*(["'\x60])#export-status\2\s*\)/.test(action);
+ const sets=/(?:\bid\s*:|["']id["']\s*:|\.id\s*=|\bsetAttribute\s*\(\s*["']id["']\s*,)\s*(["'\x60])export-status\1/.test(render);
+ const span=/(?:\bel|\bcreateElement)\s*\(\s*(["'\x60])span\1/.test(render);
+ if(!reads||!sets||!span)throw Error('請一起核對第 33、35 格。第 33 格用 $("export-status") 讀取提示，第 35 格建立 span 並直接指定 id 為 "export-status"。在同一個 Ask 對話補問兩格，別把不同回覆的片段混在一起。');
 }
 function unique(s,needle){
  const idx=s.indexOf(needle);
@@ -198,6 +221,7 @@ function preview(){
  if(!book)return say('previewMsg','請先選取通過起點核對的 Notebook 05。',true);
  try{
   const blocks=inputs.map(snippet);
+  checkStatus(blocks[1],blocks[3]);
   const copy=JSON.parse(JSON.stringify(book));
   const labels=['匯出說明','actions.js','顯示說明','render.js'];
   for(const [i,block] of blocks.entries()){

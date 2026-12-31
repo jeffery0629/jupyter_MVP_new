@@ -1,12 +1,12 @@
-# AI 系統架構設計｜Windows 學生版 v1.2.4
+# AI 系統架構設計｜Windows 學生版 v1.2.5
 
-## [下載模組一至四學生整合包（ZIP）](https://github.com/jeffery0629/jupyter_MVP_new/releases/download/aisaclass-v1.2.4/aisaclass-student-windows-v1.2.4.zip)
+## [下載模組一至四學生整合包（ZIP）](https://github.com/jeffery0629/jupyter_MVP_new/releases/download/aisaclass-v1.2.5/aisaclass-student-windows-v1.2.5.zip)
 
 只要下載這一份 ZIP。內含四份學生講義（共 192 頁）、七堂課參考課程表、課前準備通知和 aisaclass 實作包。請確認檔名與上方版本一致。
 
-1. 下載 `aisaclass-student-windows-v1.2.4.zip`。請略過 GitHub 另外提供的 Source code。
-2. 對 ZIP 按右鍵，選「全部解壓縮」，解壓到新的空資料夾，例如 `C:\AI\v124`。保留原資料夾和已完成的作業。
-3. 打開 `aisaclass`，雙擊 **`00_學生從這裡開始.html`**。確認頁首顯示 **v1.2.4** 與「模組四 45 頁」，依網頁圖解準備環境。需要看講義時，開啟「學生講義」資料夾。
+1. 下載 `aisaclass-student-windows-v1.2.5.zip`。請略過 GitHub 另外提供的 Source code。
+2. 對 ZIP 按右鍵，選「全部解壓縮」，解壓到新的空資料夾，例如 `C:\AI\v125`。保留原資料夾和已完成的作業。
+3. 打開 `aisaclass`，雙擊 **`00_學生從這裡開始.html`**。確認頁首顯示 **v1.2.5** 與「模組四 45 頁」，依網頁圖解準備環境。需要看講義時，開啟「學生講義」資料夾。
 4. 模組一至三共用同一份環境。模組四由講師示範，正式內容在第 1～25 頁，補充選讀在第 26～45 頁，不用另外安裝 Git、實作或交件。
 
 全課 21 小時，共七堂。課表和練習分鐘數供參考，實際進度依講師現場安排。電影網站使用虛構資料與固定示範回覆，無須電影或付費 API 金鑰。
@@ -15,7 +15,7 @@
 
 ## 第一至六堂的課前準備
 
-1. 先確認 Windows 64 位元電腦有安裝權限，能上網、登入個人 GitHub 並接收驗證碼。用檔案總管找到三個檔案同層的 `aisaclass`，內含 `ready.cmd`、`setup.cmd` 和 `classroom.cmd`。建議路徑為 `C:\AI\v124\aisaclass`。
+1. 先確認 Windows 64 位元電腦有安裝權限，能上網、登入個人 GitHub 並接收驗證碼。用檔案總管找到三個檔案同層的 `aisaclass`，內含 `ready.cmd`、`setup.cmd` 和 `classroom.cmd`。建議路徑為 `C:\AI\v125\aisaclass`。
 2. 打開 [第一次使用.html](第一次使用.html)。雙擊 `ready.cmd`。若缺少 Python，依[第 3 頁安裝圖解](modules/M01/第一次使用.html#python)安裝 Python 3.12（64 位元），勾選 Add python.exe to PATH，完成後再次檢查。
 3. Python 檢查通過後，若提示安裝共用環境，雙擊一次 `setup.cmd`，保留視窗。[第 4 頁安裝圖解](modules/M01/第一次使用.html#jupyter)說明如何辨識安裝狀態。課堂核心已就緒就略過安裝。
 4. 等套件下載時，[安裝 VS Code 並登入 GitHub](modules/M01/第一次使用.html#vscode)。選「Continue with GitHub」，在瀏覽器授權後回到 VS Code，確認已登入自己的帳號。
@@ -78,7 +78,7 @@
 熟悉 Git 的同學可在空資料夾開啟終端機，執行下方指令取得相同版本。已下載 ZIP 的同學可略過這一步。
 
 ```powershell
-git clone --depth 1 --branch aisaclass-v1.2.4 https://github.com/jeffery0629/jupyter_MVP_new.git aisaclass
+git clone --depth 1 --branch aisaclass-v1.2.5 https://github.com/jeffery0629/jupyter_MVP_new.git aisaclass
 ```
 
 [查閱歷次發布的教材](https://github.com/jeffery0629/jupyter_MVP_new/releases)

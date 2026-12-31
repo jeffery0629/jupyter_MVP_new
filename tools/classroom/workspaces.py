@@ -1,8 +1,10 @@
 """Build missing lab copies from versioned inputs. Never refresh student files in place."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import tempfile
+import time
 from environment import ROOT
 
 LABS = {"1": "MovieLab", "2": "PromptLab", "3": "ContextLab", "4": "AgentLab"}
@@ -92,6 +94,26 @@ exit /b %rc%
                 f.write(text)
 
 
+def publish_lab(staged, target):
+    """Retry only a short-lived Windows lock on the final rename."""
+    for delay in (0.2, 0.5, 1.0, None):
+        if os.path.lexists(target):
+            raise ValueError(f"{target.name} 已在其他視窗建立。請重新選擇模組，確認原作品。")
+        try:
+            staged.rename(target)
+            return
+        except OSError as exc:
+            if getattr(exc, "winerror", None) not in (5, 32, 33):
+                raise
+            if delay is None:
+                raise ValueError(
+                    f"建立 {target.name} 時存取被拒，已重試 3 次。"
+                    "請關閉占用該資料夾的視窗，重開 classroom.cmd 再選一次模組。"
+                    "若仍失敗，保留 workspace，請講師協助。"
+                ) from exc
+            time.sleep(delay)
+
+
 def workspace(n):
     ensure_folder(WORK, create=True)
     path = WORK / LABS[n]
@@ -108,7 +130,8 @@ def workspace(n):
             ensure_folder(path / "movie")
         print("沿用原作品，不覆蓋。", path)
         return path
-    with tempfile.TemporaryDirectory(prefix=".init-", dir=WORK) as tmp:
+    # A locked staging file can also prevent cleanup. Keep the actionable error.
+    with tempfile.TemporaryDirectory(prefix=".init-", dir=WORK, ignore_cleanup_errors=True) as tmp:
         new = Path(tmp) / LABS[n]
         for key, content in materials(n):
             file = new / key
@@ -116,7 +139,7 @@ def workspace(n):
             file.write_bytes(content)
         shortcuts(new, n)
         (new / ".course.json").write_text(json.dumps({"module":n,"lab":LABS[n]}), encoding="utf-8")
-        new.rename(path)
+        publish_lab(new, path)
     print("已建立獨立練習區。", path)
     return path
 

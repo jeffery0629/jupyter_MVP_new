@@ -253,18 +253,33 @@ def verify(mode):
                 problems.append(f"第 {index} 格的寫入目標有變，應是 ../{name}。")
             expect_after[name] = digest(content.rstrip("\n") + "\n")
 
+    stale_outputs = []
     for name, original in EXPECTED.items():
         actual = digest(read_text(name))
         if mode == "after" and name in expect_after:
             if actual != expect_after[name]:
                 problems.append("產生檔和來源格不同步　" + name)
         elif actual != original:
-            if name in expect_after:
+            if mode == "start" and name in expect_after:
+                stale_outputs.append(name)
+            elif name in expect_after:
                 problems.append("重建前產生檔已改動　" + name + "。若已重建，改用 --after。")
             else:
                 problems.append("超出本輪修改範圍　" + name)
 
     print("Notebook 05 文字異動格　" + ("、".join(map(str, changed)) or "無"))
+    if stale_outputs:
+        # 只有回到原始來源、其餘原檔均吻合時，才能提示人工重建。
+        for name in stale_outputs:
+            print("網站產生檔與起點不同　" + name)
+        if not problems:
+            print("來源符合，僅網站產生檔不同步。尚未通過起點核對，未寫入任何檔案。")
+            print("確認已取回本輪乾淨備份，且上述差異全是本輪重建結果。要保留的檔案先另存到 movie 外。")
+            print("若有手動修改或不確定，請停止。確認可覆蓋後，才在這份 movie 內執行下列命令。")
+            print(r"..\py.cmd build_modules.py")
+            print("重建成功後再執行下列命令。看到「起點符合課堂版本」才繼續。")
+            print(r"..\py.cmd ..\核對修改.py --start")
+            return 1
     if mode != "start":
         for i, file in TARGETS.items():
             print(f"第 {i} 格　{file}　" + ("有修改" if i in changed else "未見修改"))
@@ -277,10 +292,12 @@ def verify(mode):
             print("起點可用，尚未完成匯出。請看第 37 頁的四格修改助手。")
         if any("metadata" in p or "執行紀錄" in p for p in problems):
             print("本題不用選核心或執行 Notebook 05。存檔可能會連帶修改執行紀錄。")
-            print("關閉舊分頁，先備份成果，再用 ContextLab 的復原.cmd 選取本輪備份。若還沒重建且備份為原稿，用 --start 核對。")
-            print("已經重建或另有修改時，先保留檔案並請講師協助。")
+            print("將故障稿另存到 movie 外，關閉舊分頁。用 ContextLab 的復原.cmd 選本輪乾淨備份，再用 --start 核對。")
+            print("若另有其他來源變更或無乾淨備份，先保存作品並請講師協助。")
         for problem in problems:
             print("請核對　" + problem)
+        if mode == "start":
+            print("起點尚未符合。先核對所選的備份與其他差異，暫時不要重建。")
         print("先保留副本，比對差異後再繼續。沒有覆蓋任何檔案。")
         return 1
     if mode == "after" and not javascript_check():

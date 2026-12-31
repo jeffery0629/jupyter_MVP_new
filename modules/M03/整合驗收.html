@@ -74,7 +74,7 @@ textarea{display:block;width:100%;height:81px;margin:9px 0 6px;resize:vertical}
 <header><div>
 <p>模組三　／　整合驗收　第 43 頁</p>
 <h1>收藏雨天，搜尋星際，兩份片單各有哪一部？</h1>
-<div>建議練習 20 分鐘　　整合與驗收 15 分鐘　　同學互驗 5 分鐘</div>
+<div>講師示範 5 分鐘　　學生實作 20 分鐘，含整合與驗收 15 分鐘、同學互驗 5 分鐘</div>
 </div></header>
 <main>
 <nav aria-label="驗收步驟"><a href="#merge">整合與開站</a><a href="#evidence">核對兩份結果</a><a href="#manual">檢查異常與互驗</a><a href="#save">保存紀錄</a></nav>
@@ -222,7 +222,7 @@ function changeVersion(){
  serial++;
  const disabled=mode.value==='pending';
  node('inputs').disabled=disabled;node('observations').disabled=disabled;
- node('sourcehint').textContent=disabled?'請先選擇實際操作的版本。':mode.value==='own'?'只記本人 8040 網站上的結果。':'參考頁僅供演練，個人整合仍記為未驗。';
+ node('sourcehint').textContent=disabled?'請先選擇實際操作的版本。':mode.value==='own'?'只記自己在 8040 網站測到的結果。請親自核對零筆時不下載、清空搜尋後恢復三部且提示消失。':'參考頁僅供演練，個人整合仍記為未驗。';
  share.value='';csv.value='';csvName='';csvState='';csvDetails='未驗';node('follow').value='';
  for(const k of manual)node(k).value='';
  update();

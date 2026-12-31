@@ -79,6 +79,12 @@ def backup():
     print('已確認能讀回備份。是否符合課堂起點，仍需用 --start 核對。')
 
 
+def next_check():
+    print(r'若選的是本輪乾淨備份，請在 movie 內執行 ..\py.cmd ..\核對修改.py --start。')
+    print('若提示「來源符合，僅網站產生檔不同步」，按核對提示確認差異後重建，再核對起點。')
+    print('若有其他差異或要保留的修改，停下來先另存作品，詳見「備份與復原.md」。')
+
+
 def restore():
     slots = sorted(ARCHIVE.glob('備份_*'), key=lambda p:p.name, reverse=True)
     if not slots:
@@ -96,6 +102,7 @@ def restore():
     previous = NOTEBOOK.read_bytes() if NOTEBOOK.exists() else None
     if previous == data:
         print('目前檔案與所選備份完全相同，無須替換。')
+        next_check()
         return
     print('選定的備份　',slot.name)
     print('將復原至　',NOTEBOOK)
@@ -121,8 +128,7 @@ def restore():
     finally:
         temp.unlink(missing_ok=True)
     print('Notebook 05 已復原。其他檔案及網站產出未變動。')
-    print('若復原的是乾淨起點，請在 movie 內執行 ..\\py.cmd ..\\核對修改.py --start。')
-    print('若網站已重建過，請參考「備份與復原.md」處理不同步的產生檔。')
+    next_check()
 
 
 if __name__ == '__main__':
