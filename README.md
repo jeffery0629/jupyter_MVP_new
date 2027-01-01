@@ -1,15 +1,24 @@
-# AI 系統架構設計｜Windows 學生版 v1.2.6
+# AI 系統架構設計｜Windows 學生版 v1.2.7
 
-## [下載模組一至四學生整合包（ZIP）](https://github.com/jeffery0629/jupyter_MVP_new/releases/download/aisaclass-v1.2.6/aisaclass-student-windows-v1.2.6.zip)
+## [下載模組一至四學生整合包（ZIP）](https://github.com/jeffery0629/jupyter_MVP_new/releases/download/aisaclass-v1.2.7/aisaclass-student-windows-v1.2.7.zip)
 
 只要下載這一份 ZIP。內含四份學生講義（共 192 頁）、七堂課參考課程表、課前準備通知和 aisaclass 實作包。請確認檔名與上方版本一致。
 
-1. 下載 `aisaclass-student-windows-v1.2.6.zip`。請略過 GitHub 另外提供的 Source code。
-2. 對 ZIP 按右鍵，選「全部解壓縮」，解壓到新的空資料夾，例如 `C:\AI\v126`。保留原資料夾和已完成的作業。
-3. 打開 `aisaclass`，雙擊 **`00_學生從這裡開始.html`**。確認頁首顯示 **v1.2.6** 與「模組四 45 頁」，依網頁圖解準備環境。需要看講義時，開啟「學生講義」資料夾。
+1. 下載 `aisaclass-student-windows-v1.2.7.zip`。請略過 GitHub 另外提供的 Source code。
+2. 對 ZIP 按右鍵，選「全部解壓縮」，解壓到新的空資料夾，例如 `C:\AI\v127`。保留原資料夾和已完成的作業。
+3. 打開 `aisaclass`，雙擊 **`00_學生從這裡開始.html`**。確認頁首顯示 **v1.2.7** 與「模組四 45 頁」，依網頁圖解準備環境。需要看講義時，開啟「學生講義」資料夾。
 4. 模組一至三共用同一份環境。模組四由講師示範，正式內容在第 1～25 頁，補充選讀在第 26～45 頁，不用另外安裝 Git、實作或交件。
 
 全課 21 小時，共七堂。課表和練習分鐘數供參考，實際進度依講師現場安排。電影網站使用虛構資料與固定示範回覆，無須電影或付費 API 金鑰。
+
+## 模組一的電影示範
+
+先安裝共用環境，再從檔案總管開啟 `aisaclass\電影示範`。程式會在本機開啟網頁，請保留啟動視窗。
+
+- **01 無分享按鈕**　學生先使用 8008，親手收藏、搜尋及刪除。已有 MovieLab 在這個網址執行時直接用原分頁即可。
+- **02 含分享按鈕**　按兩下 `02_啟動電影網站_含分享功能.cmd`，可在 8009 查看「分享片單」完成版。兩站的待看清單各自儲存。
+- [第 18 頁 SDLC 練習單（列印版）](modules/M01/SDLC七階段練習單.pdf)　網頁作答請開同名 HTML。先記錄 5B、5C 的預測，再核對示範結果。
+- 示範版只供對照。模組二作業仍在 PromptLab 進行，請勿拿完成版覆蓋自己的作品。
 
 **已經有練習紀錄的同學**請保留原本的 `workspace`，將新版解壓至另一個位置。若已有模組二作品，先請講師核對版本，確認同一份 `aisaclass` 下的 `workspace/PromptLab` 能開啟分享作品，再選 3 建立獨立 `ContextLab`。舊副本缺少新工具時，保留完整原作，請講師協助換版。依[模組三操作說明](modules/M03/START_HERE.md)整合兩份作品，再交換驗收。原有副本不會自動被覆蓋。
 
@@ -24,7 +33,7 @@
 
 ## 第一至六堂的課前準備
 
-1. 先確認 Windows 64 位元電腦有安裝權限，能上網、登入個人 GitHub 並接收驗證碼。用檔案總管找到三個檔案同層的 `aisaclass`，內含 `ready.cmd`、`setup.cmd` 和 `classroom.cmd`。建議路徑為 `C:\AI\v126\aisaclass`。
+1. 先確認 Windows 64 位元電腦有安裝權限，能上網、登入個人 GitHub 並接收驗證碼。用檔案總管找到三個檔案同層的 `aisaclass`，內含 `ready.cmd`、`setup.cmd` 和 `classroom.cmd`。建議路徑為 `C:\AI\v127\aisaclass`。
 2. 打開 [第一次使用.html](第一次使用.html)。雙擊 `ready.cmd`。若缺少 Python，依[第 3 頁安裝圖解](modules/M01/第一次使用.html#python)安裝 Python 3.12（64 位元），勾選 Add python.exe to PATH，完成後再次檢查。
 3. Python 檢查通過後，若提示安裝共用環境，雙擊一次 `setup.cmd`，保留視窗。[第 4 頁安裝圖解](modules/M01/第一次使用.html#jupyter)說明如何辨識安裝狀態。課堂核心已就緒就略過安裝。
 4. 等套件下載時，[安裝 VS Code 並登入 GitHub](modules/M01/第一次使用.html#vscode)。選「Continue with GitHub」，在瀏覽器授權後回到 VS Code，確認已登入自己的帳號。
@@ -87,7 +96,7 @@
 熟悉 Git 的同學可在空資料夾開啟終端機，執行下方指令取得相同版本。已下載 ZIP 的同學可略過這一步。
 
 ```powershell
-git clone --depth 1 --branch aisaclass-v1.2.6 https://github.com/jeffery0629/jupyter_MVP_new.git aisaclass
+git clone --depth 1 --branch aisaclass-v1.2.7 https://github.com/jeffery0629/jupyter_MVP_new.git aisaclass
 ```
 
 [查閱歷次發布的教材](https://github.com/jeffery0629/jupyter_MVP_new/releases)

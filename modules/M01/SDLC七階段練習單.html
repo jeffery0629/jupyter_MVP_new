@@ -1,45 +1,218 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SDLC 七階段練習單</title><style>*{box-sizing:border-box}body{font-family:"Microsoft JhengHei","Noto Sans TC",Arial,sans-serif;margin:0;color:#103351;background:#f2f7fc;line-height:1.52}
-main{max-width:1020px;margin:20px auto 30px;padding:26px 38px 34px;background:#fff;border-top:5px solid #105DB4}
-header{display:flex;align-items:center;flex-wrap:wrap;gap:16px;max-width:1020px;margin:0 auto;padding:18px 6px 0}a{font-weight:700;color:#105db4;text-underline-offset:4px;text-decoration-thickness:1px}
-button,select{padding:8px 14px;border:0;background:#105db4;color:#fff;font:inherit;cursor:pointer;border-radius:5px}
-button:hover,button:focus{background:#103351}
-h1,h2,h3,p{margin:0}h1{font-size:29px;line-height:1.4;margin:5px 0 9px}
-h2{font-size:20px;margin:15px 0 8px;color:#105db4}
-h3{font-size:18px}p{margin-bottom:8px}small{font-size:15px}
-.line{color:#006f64;font-weight:700;font-size:16px}.hint{background:#eaf3ff;border-left:4px solid #105db4;padding:10px 14px;margin:8px 0 12px}
-table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.48}
-td,th{text-align:left;border-bottom:1px solid #cedcea;padding:8px 9px;vertical-align:middle}
-th{background:#163b5f;color:white;font-size:16px}
-tbody tr:nth-child(odd){background:#f4f8fc}
-.key{font-weight:700;color:#105db4;white-space:nowrap}.key small{display:block;font-size:.86em}
-tr:nth-child(3) .key,tr:nth-child(4) .key{color:#9d4a00}
-tr:nth-child(5) .key{color:#6434af}
-tr:nth-child(6) .key,tr:nth-child(7) .key{color:#006f64}
-.lab{font-weight:700;color:#006f64;background:#e3f5f1!important}
-.prompt{width:30%}td textarea,textarea{width:100%;font:inherit;border:1px solid #7d9fbe;min-height:56px;resize:vertical;display:block;padding:5px 8px;color:#103351;border-radius:3px}
-label{display:block;font-weight:bold;color:#105db4;margin-top:8px}
-.printed{display:none}.bottom{margin-top:14px;padding-top:8px;border-top:1px solid #b0c9df;color:#173c60}
-.guide{font-size:15px;overflow-x:auto}.guide table{font-size:15px}.guide td{padding:5px 8px}
-.guide td:nth-child(-n+4),.guide th{white-space:nowrap;text-align:center}
-.guide td:nth-child(5){text-align:left}.part{margin-top:16px}
-@media(max-width:760px){main{padding:14px 12px}header{padding:15px 10px 0}h1{font-size:24px}table,td,th,textarea{font-size:14px}td,th{padding:6px 4px}.guide table{min-width:660px}}
-@page{size:A4 portrait;margin:12mm 12mm 10mm}
-@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{background:#fff;font-size:10.7pt;line-height:1.4}header,.noprint,button,textarea,td textarea{display:none!important}main{margin:0;padding:0;border:none;max-width:none}
-h1{font-size:17.5pt;line-height:1.3;margin:1mm 0 3mm}h2{font-size:13pt;margin:3mm 0 2mm}
-p,.line,small{font-size:10pt;margin:0 0 2mm}.hint{margin:2mm 0 3mm;padding:2mm 3mm}
-table,th,td{font-size:10.2pt;line-height:1.35}td,th{padding:1.5mm 2mm}
-tr{break-inside:avoid}main:not(.guide) th:first-child{width:17%}main:not(.guide) tbody tr:nth-child(5) .printed{min-height:25mm}#p8{min-height:21mm}.printed{display:block;min-height:15mm;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #9cb7d1}
-.bottom{margin-top:3mm;padding-top:2mm;font-size:9pt}
-.guide{overflow:visible;font-size:9.8pt}.guide table{width:100%;min-width:0;font-size:9.5pt}.guide td,.guide th{font-size:9.5pt;line-height:1.2;padding:1.34mm 1.4mm}.part{margin-top:0}.part+.part{break-before:page}
-.key small{margin:0}.small{font-size:8.5pt}}@media print{main:not(.guide) tbody tr:nth-child(5) .printed{min-height:18mm}.printed{min-height:14mm}}</style></head>
- <body><header><button type="button" onclick="window.print()">列印或存成 PDF</button><button type="button" onclick="saveAnswers()">下載作答文字</button><a href="放映頁碼對照.html">放映頁碼對照</a><a href="第一次使用.html">第一次使用</a></header><main class=""><div class="line">模組一　練習 03　講義第 18 頁　建議 10 分鐘</div><h1>SDLC 七階段練習單　分享的是哪份片單？</h1><div class="hint">小安只收藏《雨天練習曲》。搜尋「星際」後，畫面只剩《星際郵差》。她按下分享，應該看到什麼？接著她關閉視窗、移除唯一的收藏，再分享一次。</div><p><strong>3 分鐘</strong>　寫需求與第一輪預期。　<strong>4 分鐘</strong>　互查 MVC 與第二輪。　<strong>3 分鐘</strong>　審查 AI 假設並存檔。</p><p>先填分析、設計與測試，再做審查題。其他欄位選填。這是紙上推演，兩輪結果請標明「未實測」。</p><p class="noprint">你可以畫在紙上或直接輸入。此頁不會自動儲存，完成後請按「下載作答文字」。</p><table><thead><tr><th>階段</th><th class="prompt">討論題</th><th>作答區</th></tr></thead><tbody><tr><td class="key">1　規劃<small>Planning</small></td><td>這次要幫小安解決什麼？</td><td><textarea id="ans1" name="ans1" aria-label="規劃" rows="2" maxlength="320" spellcheck="false"></textarea><div class="printed" id="p1"></div></td></tr><tr><td class="key">2　分析<small>Analysis</small></td><td>搜尋後分享哪份資料？</td><td><textarea id="ans2" name="ans2" aria-label="分析" rows="2" maxlength="320" spellcheck="false"></textarea><div class="printed" id="p2"></div></td></tr><tr><td class="key">3　設計<small>Design</small></td><td>MVC 分別負責什麼？</td><td><textarea id="ans3" name="ans3" aria-label="設計" rows="2" maxlength="320" spellcheck="false"></textarea><div class="printed" id="p3"></div></td></tr><tr><td class="key">4　開發<small>Development</small></td><td>程式交出什麼結果？</td><td><textarea id="ans4" name="ans4" aria-label="開發" rows="2" maxlength="320" spellcheck="false"></textarea><div class="printed" id="p4"></div></td></tr><tr><td class="key">5　測試<small>Testing</small></td><td>寫下兩輪操作與預期。</td><td><textarea id="ans5" name="ans5" aria-label="測試" rows="3" maxlength="320" spellcheck="false"></textarea><div class="printed" id="p5"></div></td></tr><tr><td class="key">6　部署<small>Deployment</small></td><td>若準備上線，需確認什麼？</td><td><textarea id="ans6" name="ans6" aria-label="部署" rows="2" maxlength="320" spellcheck="false"></textarea><div class="printed" id="p6"></div></td></tr><tr><td class="key">7　維護<small>Maintenance</small></td><td>若又看到舊片名，要留什麼？</td><td><textarea id="ans7" name="ans7" aria-label="維護" rows="2" maxlength="320" spellcheck="false"></textarea><div class="printed" id="p7"></div></td></tr></tbody></table><h2>審查題　AI 建議分享《星際郵差》，你會同意嗎？</h2><label for="ans8">寫出決定、理由及回查階段。</label><textarea id="ans8" name="ans8" aria-label="審查題" rows="2" maxlength="320" spellcheck="false"></textarea><div class="printed" id="p8"></div><p class="bottom">參考 IBM 的 SDLC 七階段。案例沿用模組二「分享待看清單」。請保存作答，供交接時核對。<br>這張表不列入 MovieLab 的 10 項必做紀錄。</p><script>
-function syncAnswer(){
- for(let k=1;k<=8;k++)document.getElementById("p"+k).textContent=document.getElementById("ans"+k).value
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>模組一第 18 頁｜SDLC 七階段學生練習單</title><style>*{box-sizing:border-box}
+:root{color:#102f49;background:#eaf1f7;font:17px/1.56 "Microsoft JhengHei","Noto Sans TC",Arial,sans-serif;--navy:#123952;--blue:#165eaa;--orange:#9e4903;--violet:#653ca0;--green:#006958;--line:#c9d7e2;scroll-padding-top:90px}
+body,h1,h2,p,ol,li{margin:0;padding:0}button,textarea{font:inherit;color:inherit}b,strong,h1,h2,button{font-weight:700}
+a{color:#114e89;text-underline-offset:.18em}
+nav{position:sticky;z-index:3;top:0;background:var(--navy)}
+nav>div{display:flex;gap:12px;align-items:center;max-width:1090px;margin:auto;padding:12px}
+nav a{color:white;padding:3px;text-decoration:none;font-weight:bold;white-space:nowrap}
+nav a:last-of-type{margin-right:auto}button{padding:6px 13px;background:white;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+#download,#all{color:#034e41;background:#dff9f0}button:hover,button:focus-visible,#download:hover,#all:hover{background:#c9e7fa;color:#00365b}
+nav a:hover{text-decoration:underline}
+.screeninfo{text-align:center;padding:12px 14px;color:#21455b;font-size:15px}
+#status{position:fixed;top:78px;left:50%;transform:translateX(-50%);background:#143552;color:white;padding:11px 18px;border-radius:7px;z-index:4;max-width:95vw}
+#status:empty{display:none}
+article{max-width:1060px;margin:0 auto 22px;padding:32px 42px;background:white;box-shadow:0 3px 22px #16384c0c}
+.folio{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-weight:700;color:var(--blue);border-top:6px solid var(--blue);padding-top:11px}
+#verify .folio{color:var(--violet);border-color:var(--violet)}.staff .folio span:last-child{color:var(--green)}
+h1{font-size:29px;line-height:1.4;margin:10px 0 8px;color:var(--navy)}
+h1 em{display:inline-block;border-left:2px solid var(--line);padding-left:16px;margin-left:8px;font-size:.78em;font-style:normal;color:var(--blue)}
+#verify h1 em{color:var(--violet)}
+h2{font-size:21px;line-height:1.4;margin:14px 0 7px;color:var(--navy)}
+.brief{line-height:1.64}
+.pair,.flow,.requirements{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.pair{margin:15px 0 14px}.pair>div{padding:10px 15px;background:#eaf3ff;border-left:4px solid var(--blue)}
+.pair>div+div{background:#e5f6f1;border-color:var(--green)}
+.pair span,.flow span{display:block;font-size:.96em}
+.pair b{color:var(--blue);font-size:1.05em}.pair>div+div b{color:var(--green)}
+.flow{grid-template-columns:repeat(3,1fr);gap:12px}
+.flow>div{border-top:2px solid var(--line);padding:7px 10px 2px 0}
+.flow b{color:var(--blue)}.flow>div+div b{color:var(--orange)}.flow>div:last-child b{color:var(--violet)}
+.requirements{grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:5px 20px;list-style:none;font-size:.95em}
+.requirements li{display:flex;gap:9px;align-items:baseline}.requirements b{color:var(--blue);font:700 0.95em/1.3 Arial}
+.task,.receipt,.finish{background:#eaf3ff;padding:9px 14px;margin:14px 0 10px;line-height:1.48}
+.task b{color:var(--blue)}.task a{display:inline-block}
+.stage{display:grid;grid-template-columns:15% 1fr;align-items:start;border-bottom:1px solid var(--line);padding:10px 0;break-inside:avoid}
+.category{font-size:1.04em;color:var(--blue);padding-top:2px}
+.category small{display:block;font-size:.82em;font-weight:700}
+.phase3 .category,.phase4 .category{color:var(--orange)}
+.phase6 .category,.phase7 .category{color:var(--green)}
+.prompt{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:5px;font-weight:bold}
+.tag{white-space:nowrap;font-size:14px;color:#3d566a;font-weight:400}.tag.req{color:var(--violet);font-weight:bold}
+.entry,.sample,section{min-width:0}
+textarea{display:block;width:100%;resize:vertical;line-height:1.48;border:1px solid #83a4bf;background:white;border-radius:5px;padding:8px}
+textarea::placeholder{color:#5d7485}textarea:focus-visible{outline:2px solid #075fc0}
+.printed{display:none}
+.answer{white-space:pre-wrap;overflow-wrap:anywhere;color:#10423d}
+.staff .sample{border-left:3px solid #329d8a;background:#edf8f5;padding:7px 11px}
+.reveal{font-size:.86em;color:#09554b;border:0;background:transparent;padding:0;text-align:left;display:block;font-weight:700}
+.reveal[aria-expanded=true]{font-size:.8em;float:right;margin:3px 0 3px 10px;padding:0 4px;border:1px solid #9dbfb8}
+.reveal[aria-expanded=true] span{display:none}.sample:has(.reveal[aria-expanded=false]) .answer{display:none}
+.sample:after{content:"";display:block;clear:both}
+table{border-collapse:collapse;table-layout:fixed;width:100%;margin:14px 0 0}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{width:36%;font-weight:400}th+th{width:31%}
+thead th{background:var(--navy);color:white;font-weight:bold}thead th:nth-child(2){background:var(--violet)}thead th:last-child{background:var(--green)}
+tbody th{background:#f3f7fc}tbody th strong{color:var(--blue)}tbody th span,tbody th small{display:block}
+tbody th small{color:var(--blue);font-weight:700}
+td{border-left:1px solid var(--line)}td .inputline{font-size:.9em;color:var(--violet);margin-bottom:4px}
+td.observe .inputline{color:var(--green);font-weight:700}.mobile{display:none}
+.receipt{background:#f4effb;color:#392351}
+section h2{color:var(--violet)}section h2 span{font-size:.77em}
+.question{font-weight:700}.helper{margin-bottom:6px}
+.finish{background:#e8f6f0;color:#10483c}
+footer{color:var(--navy);margin-top:14px;padding-top:8px;font-size:.9em;font-weight:bold;border-top:2px solid var(--line)}
+dialog{background:white;max-width:min(680px,95vw);width:96%;border:1px solid #67809a;box-shadow:0 6px 35px #1426333a;border-radius:8px}
+dialog textarea{margin:8px 0}dialog::backdrop{background:#102e4899}
+@media screen and (max-width:930px){
+ article{padding:22px 24px}nav>div{flex-wrap:wrap;gap:9px}nav button{font-size:15px;padding:5px 8px}nav a{font-size:15px}.flow{font-size:.95em}
 }
-addEventListener('beforeprint',syncAnswer);addEventListener('input',syncAnswer)
-function saveAnswers(){
- let txt="模組一 SDLC 練習 03\r\n結果來源　紙筆推演，未實測\r\n";
- for(let e of document.querySelectorAll('textarea'))txt+="\r\n"+e.getAttribute('aria-label')+"\r\n"+(e.value.trim()||'未填')+"\r\n"
- let u=URL.createObjectURL(new Blob(['\uFEFF',txt],{type:'text/plain;charset=utf-8'}));let a=document.createElement('a');a.href=u;a.download='SDLC_分享待看片單_紙筆紀錄.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)
-}</script><p class="noprint"><a href="https://www.ibm.com/think/topics/sdlc" target="_blank" rel="noreferrer">IBM　Software Development Life Cycle</a></p></main></body></html>
+@media screen and (max-width:700px){
+ :root{font-size:16px;scroll-padding-top:108px}article{padding:14px 16px}.folio{font-size:12px}nav>div{gap:6px;padding:8px}nav a{font-size:14px}nav button{font-size:14px}.screeninfo{font-size:14px}
+ .pair,.requirements,.flow{grid-template-columns:1fr;grid-auto-flow:row;gap:7px}.flow>div{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0}
+ .stage{grid-template-columns:1fr;gap:4px}.category small{display:inline;margin-left:9px}.mobile{display:inline}
+ h1{font-size:23px}h1 em{display:block;padding:0;border:0;margin:2px 0}h2{font-size:19px}
+ thead{display:none}table,tbody,tbody tr,tbody th,tbody td{display:block;width:100%;border:none}tbody tr{border:1px solid var(--line);margin:10px 0}td{padding:7px 10px}
+}
+@page{size:A4 portrait;margin:10.5mm 12mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body,html{background:white;font-size:11pt;line-height:1.41}
+ nav,button,dialog,.screeninfo,textarea,#status,button.reveal,button.reveal[aria-expanded=true]{display:none!important}
+ article{box-shadow:none;padding:0;margin:0;width:100%;break-after:page;min-height:274mm;display:flex;flex-direction:column}
+ article:last-child{break-after:auto}
+ .folio{font-size:10pt;padding-top:1.7mm;border-top-width:1.2mm}
+ h1{font-size:17.5pt;margin:2mm 0 1.4mm;line-height:1.25}h1 em{font-size:13.4pt}
+ .brief{line-height:1.43}h2{font-size:12.6pt;margin:2.5mm 0 1.5mm}
+ .pair{gap:3mm;margin:2.5mm 0}.pair>div{padding:2.5mm 2.5mm;border-left-width:1mm}
+ .flow{gap:2mm}.flow>div{padding:1.3mm 1mm 0 0}
+ .requirements{gap:1.4mm 3mm;font-size:10.35pt}.requirements li{gap:1.4mm}
+ .task,.receipt,.finish{margin:2.5mm 0 1.8mm;padding:1.8mm 2.5mm}.task a{text-decoration:none;color:inherit}
+ .tag{font-size:9.5pt}.prompt{margin-bottom:1.3mm}
+ .stage{padding:2.5mm 0;grid-template-columns:16% 1fr}.category{padding-top:0;line-height:1.5}
+ .printed{display:block;border:1px solid #aec0d1;padding:1.3mm;min-height:15.5mm;text-wrap:wrap;overflow-wrap:anywhere;white-space:pre-wrap}
+ .tall .printed{min-height:23mm}.case .printed{min-height:15mm}
+ .sample .answer,.sample:has(.reveal[aria-expanded=false]) .answer{display:block}
+ .staff .sample{padding:1.7mm 2.2mm;border-width:.7mm}
+ .staff .stage{padding:2.65mm 0}
+ table{margin:2.5mm 0 0}td,th{padding:1.6mm 1.8mm;line-height:1.35}tr{break-inside:avoid}
+ td .inputline{margin-bottom:1.2mm}
+ .helper{margin:1mm 0 1.5mm}section{break-inside:avoid}
+ footer{font-size:9.5pt;padding:1.5mm 0 0;margin-top:auto;border-top-width:.4mm}
+ .staff #verify section,.staff #verify .finish{margin-top:3.5mm}
+ body.hastext article{min-height:auto}body.hastext footer{margin-top:3.5mm}
+}
+.coach{margin:14px 0 6px;padding:10px 13px;background:#fff3e7;color:#6a3305;line-height:1.48}
+@media print{.coach{padding:1.8mm 2.5mm;margin:2.7mm 0 1.4mm;font-size:10.7pt}}
+</style></head>
+<body class="learner"><nav><div><a href="#requirements">需求</a><a href="#verify">測試表</a><a href="#review">審查題</a><button id="copy">複製審查提問</button><button id="download">下載作答文字</button><button id="print">列印或存成 PDF</button></div></nav>
+<div class="screeninfo">輸入後請下載作答文字。這份離線表單不會自動儲存，也不會替你傳送資料給 AI。</div>
+<div id="status" role="status"></div>
+<main><article id="requirements"><div class="folio"><span>模組一　／　AI 與軟體工程　　練習 03　·　第 18 頁　·　10 分鐘</span><span>學生練習單　 1 / 2</span></div>
+<h1>SDLC 七階段練習單 <em>分享待看清單</em></h1>
+<p class="brief">小安想把收藏的電影推薦給朋友，每次都得重打片名。她想按「分享片單」後，自己複製片名、貼給朋友。請你負責驗收，依照規格，預測兩次分享會看到什麼。</p>
+<div class="pair"><div><b>8008　學生起始版</b><span>這裡沒有「分享片單」按鈕。請先操作電影清單，預測兩次分享的結果。</span></div><div><b>8009　講師完成版</b><span>由講師按「分享片單」。兩個網站的收藏各自獨立，講師會重建相同的清單。</span></div></div>
+<div class="flow"><div><b>3 分鐘　自己預測</b><span>先填分析 2 和第一輪 5B。</span></div><div><b>4 分鐘　同桌互查</b><span>核對設計 3，寫第二輪 5C。</span></div><div><b>3 分鐘　請 AI 審查</b><span>寫審查題，保存自己的答案。</span></div></div>
+<h2>分享功能的七項規格</h2>
+<ol class="requirements"><li><b>R01</b><span>待看區僅一個「分享片單」鈕，清空仍可按。</span></li><li><b>R02</b><span>只分享目前待看清單裡的電影。</span></li><li><b>R03</b><span>依加入順序列出片名，每行一部。</span></li><li><b>R04</b><span>搜尋或篩選不會改變分享內容。</span></li><li><b>R05</b><span>空清單時顯示「目前沒有待看電影」。</span></li><li><b>R06</b><span>每次按分享都重新讀取最新收藏。</span></li><li><b>R07</b><span>可選取、複製文字，不自動傳送。</span></li></ol>
+<div class="task"><b>先準備 B 的畫面</b>　在 <a href="http://127.0.0.1:8008/" target="_blank" rel="noopener">8008</a> 清空待看清單。在《雨天練習曲》按「加入待看清單」。<br>搜尋「星際」，比較中間的搜尋結果和左側的待看清單。</div>
+<div class="stages"><div class="stage phase1"><div class="category"><strong>1　規劃</strong><small>Planning</small></div>
+<div class="box"><div class="prompt"><label for="ans1">小安原本得做什麼？新功能能替她省下哪個步驟？</label><span class="tag">選填</span></div><div class="entry normal"><textarea maxlength="420" class="draft" rows="2" id="ans1" aria-label="1 規劃" placeholder="從使用者的困擾和想達成的目標寫起。" spellcheck="false"></textarea><div class="printed" aria-hidden="true"></div></div></div></div><div class="stage phase2"><div class="category"><strong>2　分析</strong><small>Analysis</small></div>
+<div class="box"><div class="prompt"><label for="ans2">搜尋後，分享時該讀哪一份資料？請引用一條規格。</label><span class="tag req">必填</span></div><div class="entry normal"><textarea maxlength="420" class="draft" rows="2" id="ans2" aria-label="2 分析" placeholder="我會讀＿＿，即使搜尋結果改變，仍然＿＿。依據是 R＿＿。" spellcheck="false"></textarea><div class="printed" aria-hidden="true"></div></div></div></div><div class="stage phase3"><div class="category"><strong>3　設計</strong><small>Design</small></div>
+<div class="box"><div class="prompt"><label for="ans3">用 MVC 交代誰管收藏、誰處理點擊、誰呈現結果。</label><span class="tag req">必填</span></div><div class="entry tall"><textarea maxlength="420" class="draft" rows="3" id="ans3" aria-label="3 設計" placeholder="M 管理＿＿。V 顯示＿＿。C 收到點擊後＿＿。" spellcheck="false"></textarea><div class="printed" aria-hidden="true"></div></div></div></div><div class="stage phase4"><div class="category"><strong>4　開發</strong><small>Development</small></div>
+<div class="box"><div class="prompt"><label for="ans4">工程師要交付哪些可操作的功能？</label><span class="tag">選填</span></div><div class="entry normal"><textarea maxlength="420" class="draft" rows="2" id="ans4" aria-label="4 開發" placeholder="請描述按鈕位置、點擊後的畫面與關閉方式。" spellcheck="false"></textarea><div class="printed" aria-hidden="true"></div></div></div></div></div>
+<p class="coach"><b>同桌互查</b>　請同學分別指出「搜尋結果」和「待看電影清單」。如果兩份資料剛好相同，要怎麼測出程式讀錯資料？用 5B 的例子說明。</p><footer>測試表在第 2 張。完成 2、3、5B、5C 和審查題，即可保存作答。其他欄位選填。</footer></article>
+<article id="verify"><div class="folio"><span>模組一　／　AI 與軟體工程　　練習 03　·　第 18 頁　·　10 分鐘</span><span>學生練習單　 2 / 2</span></div>
+<h1>5　測試 <em>先預測，再對照講師示範</em></h1>
+<p class="brief">A 是第 15 頁的例子。B 從一部收藏開始，C 接著 B 操作。請先填 5B、5C 的中間欄。右欄只記在講師畫面上看到的結果，不算自己實測分享。</p>
+<table><thead><tr><th>起始狀態與操作</th><th>按分享後的預期文字</th><th>講師示範時看到什麼</th></tr></thead><tbody><tr><th scope="row"><strong>A　兩部收藏</strong><span>先加入《星際郵差》，再加入《雨天練習曲》。開啟分享視窗。</span><small>R03</small></th>
+<td><div class="inputline"><span class="mobile">我的預期　</span><b>5A　選填</b></div><div class="entry case"><textarea maxlength="420" class="draft" rows="3" id="caseA" aria-label="5A 預期" placeholder="依順序寫兩行片名。" spellcheck="false"></textarea><div class="printed" aria-hidden="true"></div></div></td>
+<td class="observe"><div class="inputline"><span class="mobile">觀察　</span>第 15 頁　選填</div><div class="entry case"><textarea maxlength="420" class="draft" rows="3" id="seenA" aria-label="5A 觀察" placeholder="第 15 頁 看見什麼？未觀察可留白。" spellcheck="false"></textarea><div class="printed" aria-hidden="true"></div></div></td></tr><tr><th scope="row"><strong>B　搜尋變了</strong><span>清空後只加《雨天練習曲》。搜尋「星際」，中央列出《星際郵差》。</span><small>R02、R04</small></th>
+<td><div class="inputline"><span class="mobile">我的預期　</span><b>5B　必填</b></div><div class="entry case"><textarea maxlength="420" class="draft" rows="3" id="caseB" aria-label="5B 預期" placeholder="按分享後會列出哪一部？" spellcheck="false"></textarea><div class="printed" aria-hidden="true"></div></div></td>
+<td class="observe"><div class="inputline"><span class="mobile">觀察　</span>第 19 頁　選填</div><div class="entry case"><textarea maxlength="420" class="draft" rows="3" id="seenB" aria-label="5B 觀察" placeholder="第 19 頁 看見什麼？未觀察可留白。" spellcheck="false"></textarea><div class="printed" aria-hidden="true"></div></div></td></tr><tr><th scope="row"><strong>C　移除最後一部</strong><span>接續 B。講師關閉分享視窗，移除唯一收藏，不重整就再按分享。</span><small>R01、R05、R06</small></th>
+<td><div class="inputline"><span class="mobile">我的預期　</span><b>5C　必填</b></div><div class="entry case"><textarea maxlength="420" class="draft" rows="3" id="caseC" aria-label="5C 預期" placeholder="應出現什麼文字？還有舊片名嗎？" spellcheck="false"></textarea><div class="printed" aria-hidden="true"></div></div></td>
+<td class="observe"><div class="inputline"><span class="mobile">觀察　</span>第 19 頁　選填</div><div class="entry case"><textarea maxlength="420" class="draft" rows="3" id="seenC" aria-label="5C 觀察" placeholder="第 19 頁 看見什麼？未觀察可留白。" spellcheck="false"></textarea><div class="printed" aria-hidden="true"></div></div></td></tr></tbody></table>
+<p class="receipt"><b>第二輪 5C</b>　寫好 5B 後，在 8008 左側按「刪除待看電影」，不重整。5C 請依 R05 預測分享視窗的文字。左欄「尚無待看電影」是另一處提示。</p>
+<div class="stages"><div class="stage phase6"><div class="category"><strong>6　部署</strong><small>Deployment</small></div>
+<div class="box"><div class="prompt"><label for="ans6">若要發布，要確認什麼？出了問題怎麼退回？</label><span class="tag">選填</span></div><div class="entry normal"><textarea maxlength="420" class="draft" rows="2" id="ans6" aria-label="6 部署" placeholder="想想版本、驗收、核准與還原。" spellcheck="false"></textarea><div class="printed" aria-hidden="true"></div></div></div></div><div class="stage phase7"><div class="category"><strong>7　維護</strong><small>Maintenance</small></div>
+<div class="box"><div class="prompt"><label for="ans7">最後一部移除後還出現舊片名，要留下哪些證據？</label><span class="tag">選填</span></div><div class="entry normal"><textarea maxlength="420" class="draft" rows="2" id="ans7" aria-label="7 維護" placeholder="留下能讓另一個人重做問題的資料。" spellcheck="false"></textarea><div class="printed" aria-hidden="true"></div></div></div></div></div>
+<section id="review"><h2>AI 審查題　<span>必填</span></h2>
+<p class="question">若 AI 建議直接分享搜尋結果中的《星際郵差》，你同意嗎？請寫出決定、理由及應回查的 SDLC 階段。</p>
+<p class="helper">先自行作答。網頁版按「複製審查提問」，貼到 Copilot Ask。紙本可問「請用 R01～R07 檢查我的預測與 MVC 分工，指出遺漏，別代寫。」若未連線，請人工判讀。</p>
+<div class="entry tall"><textarea maxlength="420" class="draft" rows="3" id="ans8" aria-label="AI 審查題" placeholder="我＿＿。根據 R＿＿，因為＿＿。先回查＿＿，再用案例＿＿驗證。" spellcheck="false"></textarea><div class="printed" aria-hidden="true"></div></div></section>
+<p class="finish"><b>保存答案</b>　紙本保留原答，網頁版按「下載作答文字」。第 19 頁核對 B、C，補寫觀察後可再下載。沒看到的先留白。</p><footer>這張練習單另存，不計入課堂紀錄的 10 項。保留兩輪預期，供模組二驗收分享功能使用。</footer></article></main>
+<dialog><h2>複製審查提問</h2><p>按 Ctrl + C 複製，再貼到 Copilot Ask。</p><textarea rows="12" readonly aria-label="審查提問"></textarea><button id="close">關閉</button></dialog>
+<script>(()=>{
+'use strict';
+const $=selector=>document.querySelector(selector);
+const all=selector=>Array.from(document.querySelectorAll(selector));
+const teacher=document.body.classList.contains('staff');
+const edits=all('.draft');
+let statusID;
+function notify(message){
+ const status=$('#status');
+ status.textContent=message;
+ clearTimeout(statusID);
+ statusID=setTimeout(()=>{status.textContent='';},4800);
+}
+function sync(){
+ for(const e of edits)e.nextElementSibling.textContent=e.value;
+ document.body.classList.toggle('hastext',edits.some(e=>e.value.trim()));
+}
+function expose(button,show){
+ button.setAttribute('aria-expanded',String(show));
+ button.firstChild.nodeValue=show?'收合':'揭曉';
+}
+const rules=()=>all('.requirements li').map(e=>e.firstElementChild.textContent+'　'+e.lastElementChild.textContent).join('\n');
+const scenarios=()=>all('tbody th').map(e=>e.firstElementChild.textContent+'　'+e.querySelector('span').textContent).join('\n');
+const fieldName=e=>e.getAttribute('aria-label')||e.dataset.label;
+const value=e=>(teacher?e.textContent:e.value).trim()||(e.id.startsWith('seen')?'未記錄觀察':'未填');
+function exportText(){
+ const fields=teacher?all('.answer'):edits;
+ const doc=['模組一　第 18 頁　SDLC 七階段練習 03　分享待看清單',
+   teacher?'講師參考答案。列出示範時的核對重點，非學生實測紀錄。':'學生作答。8008 的練習不含分享功能。5A、5B、5C 的預期是推演，觀察來自 8009 講師示範，未自行實測分享。',
+   '\n規格',rules(),'\n案例',scenarios()];
+ for(const e of fields){
+   let name=fieldName(e);
+   if(e.id.startsWith('seen'))name=name.replace('觀察',teacher?'講評核對點':'講師示範觀察');
+   doc.push('\n'+name,value(e));
+ }
+ const blob=new Blob(['\ufeff',doc.join('\n').replace(/\r?\n/g,'\r\n')+'\r\n'],{type:'text/plain;charset=utf-8'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download=teacher?'SDLC_分享待看片單_講師解答.txt':'SDLC_分享待看片單_作答.txt';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),15000);
+ const missing=teacher?[]:['ans2','ans3','caseB','caseC','ans8'].map(id=>$('#'+id)).filter(e=>!e.value.trim()).map(fieldName);
+ notify(missing.length?'已匯出草稿。待補欄位有 '+missing.join('、')+'。':'請在瀏覽器的下載記錄確認 '+a.download);
+}
+async function reviewPrompt(){
+ const inputs=['ans2','ans3','caseB','caseC'].map(id=>$('#'+id));
+ const prompt=['我是第一次做 SDLC 驗收練習。請只用繁體中文審查以下草稿，不要讀檔、改檔、執行指令或寫程式碼。',
+   '學生的網站只有收藏、搜尋、移除功能。下列分享結果是預測，請勿聲稱已經實測。',
+   '需求',rules(),'情境',scenarios(),'我的草稿',
+   ...inputs.map(e=>fieldName(e)+'　'+value(e)),
+   '限三點。請指出資料來源、MVC 分工與兩輪預測是否一致。若有疑問，引用規格編號並提出追問。未填處只給提示，請勿代填或重寫答案。'].join('\n');
+ try{
+   await navigator.clipboard.writeText(prompt);
+   notify('已複製草稿和提問。貼到 VS Code 的 Copilot Ask 後，先檢查內容再送出。');
+ }catch{
+   const field=$('dialog textarea');
+   field.value=prompt;
+   $('dialog').showModal();field.focus();field.select();
+ }
+}
+$('#print').addEventListener('click',()=>{sync();window.print()});
+$('#download').addEventListener('click',exportText);
+if(teacher){
+ const buttons=all('.reveal');
+ for(const button of buttons)button.addEventListener('click',()=>expose(button,button.getAttribute('aria-expanded')!=='true'));
+ $('#all').addEventListener('click',()=>buttons.forEach(button=>expose(button,true)));
+ $('#mask').addEventListener('click',()=>buttons.forEach(button=>expose(button,false)));
+}else{
+ $('#copy').addEventListener('click',reviewPrompt);
+ $('#close').addEventListener('click',()=>$('dialog').close());
+ addEventListener('input',sync);addEventListener('beforeprint',sync);addEventListener('pageshow',sync);
+ sync();
+}
+})();</script></body></html>

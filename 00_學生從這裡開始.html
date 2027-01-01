@@ -50,20 +50,20 @@ footer{padding-top:18px}
 <style>a[download]{overflow-wrap:anywhere}</style></head>
 <body>
 <header id="top"><div>
-<p>AI 系統架構設計　／　七堂課，共 21 小時　／　v1.2.6　／　模組四 45 頁</p>
+<p>AI 系統架構設計　／　七堂課，共 21 小時　／　v1.2.7　／　模組四 45 頁</p>
 <h1>打開講義，開始使用 aisaclass</h1>
-<nav aria-label="快速導覽"><a href="#first">課前安裝</a><a href="#lab">講義與練習</a><a href="#merge">整合作品</a><a href="#test">作品驗收</a><a href="./學生講義/21小時_七堂課_學生課程表.pdf">學生課程表 PDF</a></nav>
+<nav aria-label="快速導覽"><a href="#first">課前安裝</a><a href="#lab">講義與練習</a><a href="#demo">分享示範</a><a href="#merge">整合作品</a><a href="#test">作品驗收</a><a href="./學生講義/21小時_七堂課_學生課程表.pdf">學生課程表 PDF</a></nav>
 </div></header>
 <main>
 <section id="first">
 <h2>1　第一至六堂的課前準備</h2>
-<p><strong>學生包 v1.2.6（模組四 45 頁）</strong>。 <code><a href="https://github.com/jeffery0629/jupyter_MVP_new/releases/download/aisaclass-v1.2.6/aisaclass-student-windows-v1.2.6.zip" download>aisaclass-student-windows-v1.2.6.zip</a></code> 內含四個模組的程式、講義和七堂課課表。只下載一次，不必安裝 Git。請使用能安裝軟體的 Windows 64 位元電腦。用上課的那台電腦連上網路，備妥自己的 GitHub 帳號。</p>
+<p><strong>學生包 v1.2.7（模組四 45 頁）</strong>。 <code><a href="https://github.com/jeffery0629/jupyter_MVP_new/releases/download/aisaclass-v1.2.7/aisaclass-student-windows-v1.2.7.zip" download>aisaclass-student-windows-v1.2.7.zip</a></code> 內含四個模組的程式、講義和七堂課課表。只下載一次，不必安裝 Git。請使用能安裝軟體的 Windows 64 位元電腦。用上課的那台電腦連上網路，備妥自己的 GitHub 帳號。</p>
 <a class="cta" href="./第一次使用.html">開啟環境安裝圖解</a>
 <a class="cta flat" href="./學生講義/課前準備通知.pdf">課前準備通知 PDF</a>
 <a class="cta flat" href="#lab">四個模組的講義與練習</a>
 <h3>第一次使用，照順序檢查</h3>
 <ol>
-<li>對 ZIP 按右鍵，選「全部解壓縮」，解壓到空資料夾，例如 <code>C:\AI\v126</code>。打開裡面的 <code>aisaclass</code>，確認 <code>ready.cmd</code>、<code>setup.cmd</code> 和 <code>classroom.cmd</code> 在同一層。已解壓可直接往下。</li>
+<li>對 ZIP 按右鍵，選「全部解壓縮」，解壓到空資料夾，例如 <code>C:\AI\v127</code>。打開裡面的 <code>aisaclass</code>，確認 <code>ready.cmd</code>、<code>setup.cmd</code> 和 <code>classroom.cmd</code> 在同一層。已解壓可直接往下。</li>
 <li>雙擊 <code>ready.cmd</code>。若缺 Python，照<a href="modules/M01/第一次使用.html#python">第 3 頁安裝圖解</a>安裝 3.12（64 位元），再開一次 <code>ready.cmd</code>。首次顯示缺少 JupyterLab 很正常。</li>
 <li>Python 通過後，若提示安裝共用環境，雙擊一次 <code>setup.cmd</code>，對照<a href="modules/M01/第一次使用.html#jupyter">第 4 頁安裝畫面</a>。等待時保留這個視窗，先照<a href="modules/M01/第一次使用.html#vscode">第 5 頁圖解安裝 VS Code，登入 GitHub</a>。選「Continue with GitHub」，在瀏覽器完成授權後切回 VS Code。</li>
 <li>等安裝完成，回到同一個 <code>aisaclass</code> 再雙擊 <code>ready.cmd</code>。已就緒就不用重裝。確認 Python 3.12（64 位元）、8008 可用，以及「課堂 JupyterLab 與核心已就緒」。</li>
@@ -75,6 +75,17 @@ footer{padding-top:18px}
 <details><summary>已經有上次使用的 workspace？</summary>
 <p>請保留完整舊資料夾，新版解壓至另一個空白位置。原副本的操作頁不會自動更新。模組一的操作步驟可查閱本頁或<a href="modules/M01/第一次使用.html">新版 M01 導覽</a>。請在自己的副本操作，勿直接編輯 modules。</p>
 <p>若沿用上期作品，先請講師確認同一份課程資料夾下有自己的 PromptLab 及新版 ContextLab。請先備份兩份作品，再看<a href="#merge">整合步驟</a>。</p></details>
+</section>
+<section id="demo" style="overflow-wrap:anywhere">
+<h2>模組一　對照兩個電影網站</h2>
+<p>先用 8008 寫下預測，再看 8009 的示範。兩站共用安裝環境，待看清單分開儲存。請在兩邊分別加入相同電影。</p>
+<p>在檔案總管開啟 <code>aisaclass\電影示範</code>。按兩下對應的啟動檔，保留開站視窗。兩個版本均使用固定資料，不需 API 金鑰。</p>
+<p><strong>01　學生起始版（8008）</strong>　可加入及移除電影，沒有「分享片單」。如果 MovieLab 已在 8008 執行，直接沿用該分頁。</p>
+<p><strong>02　分享完成版（8009）</strong>　雙擊 <code>02_啟動電影網站_含分享功能.cmd</code>。左欄會多一個「分享片單」按鈕，可選取並複製片名。</p>
+<p><a class="cta flat" href="modules/M01/SDLC七階段練習單.html" target="_blank" rel="noopener">第 18 頁練習單</a>
+<a class="cta flat" href="modules/M01/SDLC七階段練習單.pdf" target="_blank" rel="noopener">列印練習單</a>
+<a class="cta flat" href="電影示範/00_分享片單操作說明.txt" target="_blank" rel="noopener">查看按鈕和操作步驟</a></p>
+<p class="hint">請用 <code>classroom.cmd</code> 進入各模組的作業副本。示範版只供對照，不會代替模組二的分享作業。</p>
 </section>
 <section id="lab">
 <h2>2　各模組的講義與練習</h2>
@@ -88,7 +99,7 @@ footer{padding-top:18px}
 </div>
 <div id="m1" role="tabpanel" aria-labelledby="t1" tabindex="0" style="--theme:var(--b)">
 <h3>選 1，開啟 MovieLab</h3>
-<p><a class="cta flat" href="./學生講義/M01_AI與軟體工程.pdf" target="_blank" rel="noopener">開啟學生講義 PDF（58 頁）</a><a class="cta flat" href="modules/M01/第一次使用.html">新版圖解與逐頁導覽</a></p>
+<p><a class="cta flat" href="./學生講義/M01_AI與軟體工程.pdf" target="_blank" rel="noopener">開啟學生講義 PDF（58 頁）</a><a class="cta flat" href="modules/M01/第一次使用.html">新版圖解與逐頁導覽</a><a class="cta flat" href="modules/M01/SDLC七階段練習單.html" target="_blank" rel="noopener">第 18 頁練習單</a></p>
 <p>下列頁碼方便對照 58 頁講義。每堂預計講解與示範 112 分鐘、實作 48 分鐘、休息 20 分鐘。</p>
 <p class="hint">講師示範 Claude Code，學生用 VS Code 搭配 GitHub Copilot Free。建議練習時間包含開檔、等 AI、填表與排錯。離開前請先儲存進度。</p>
 <h3>讀懂電影網站與分享需求</h3>
@@ -97,7 +108,7 @@ footer{padding-top:18px}
 <li><b>第 6 頁　8 分鐘</b><div>雙擊 <code>classroom.cmd</code> 選 1。找到 <code>workspace\MovieLab</code> 的「第一次使用.html」和「課堂紀錄.html」。存好工作，重開選單按 V、Enter、1、Enter。照<a href="modules/M01/第一次使用.html#project">開專案圖解</a>找到 <code>movie</code> 的 <code>server/static/render.js</code>，Copilot 選 Ask，輸入「請只回答 OK」。</div></li>
 <li><b>第 9 頁　4 分鐘</b><div>照<a href="modules/M01/第一次使用.html#shell">資料夾圖解</a>回 <code>MovieLab</code> 雙擊 <code>start.cmd</code>。保留啟動視窗，確認<a href="http://127.0.0.1:8008/" target="_blank" rel="noopener">電影網站</a>有三張電影卡。搜尋「雨天」，找「加入待看清單」。</div></li>
 <li><b>第 10 頁　5 分鐘</b><div>附上 <code>render.js</code> 詢問 Ask，在程式核對 <code>buildMovieItem</code> 與按鈕。可另存回答。</div></li>
-<li><b>第 18 頁　10 分鐘</b><div>在 SDLC 七階段練習單寫出分享需求與驗收條件，分配 MVC 角色，跟同桌互查。保存答案，供交接時核對。</div></li>
+<li><b>第 18 頁　10 分鐘</b><div>在 8008 收藏、搜尋、刪除。先寫 <a href="modules/M01/SDLC七階段練習單.html" target="_blank" rel="noopener">SDLC 練習單</a>的 5B、5C 預測，與同桌互查 MVC，再用 Copilot Ask 審查。按「下載作答文字」保存。</div></li>
 <li><b>第 21 頁　5 分鐘</b><div>清空待看並重整，先加入待看再點片名，填紀錄 20，保留這個分頁。</div></li>
 <li><b>第 23 頁　1 分鐘</b><div>在原分頁按 F5，讀出待看、最近瀏覽的數字。</div></li>
 <li><b>第 26 頁　3 分鐘</b><div>在 VS Code 用「檔案 → 開啟資料夾」切到 <code>workspace\MovieLab\meeting</code>，用 Ask 讀會議通知，填紀錄 08。</div></li>

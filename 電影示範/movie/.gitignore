@@ -1,0 +1,20 @@
+# Python / Jupyter / local environment
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Local teaching server and verification output
+.classroom-server.log
+.classroom-server.pid
+.classroom-server.json
+.lesson-runs/
+
+# OS and Word temporary files
+.DS_Store
+Thumbs.db
+~$*

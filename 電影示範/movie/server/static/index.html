@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>電影推薦系統</title>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<div id="root">
+
+  <div class="page">
+
+    <!-- 左欄：待看清單 / 最近瀏覽（兩塊的內容都由 JS 填） -->
+    <div class="page-left">
+      <aside class="watchlist-block" id="watchlist-block"></aside>
+      <aside class="recent-block" id="recent-block"></aside>
+    </div>
+
+    <!-- 中欄：標題 / 篩選列 / 電影清單 -->
+    <div class="page-main">
+      <h1 class="page-title">全國電影整合系統</h1>
+      <p id="data-mode" class="data-mode" role="status">正在確認資料模式…</p>
+
+      <div class="category-filter">
+        <div class="category-filter-header">
+          <span class="category-filter-title">分類篩選</span>
+          <input type="text" class="movie-search" id="movie-search" placeholder="搜尋片名…">
+          <button type="button" class="key-btn" id="key-open">API 金鑰</button>
+        </div>
+        <div class="category-buttons" id="category-buttons"></div>
+        <!-- 下面兩個容器平常是空的（空 div 不佔高度也沒有邊框），
+             按下「類型」或某個排序鍵時才會被填進去 -->
+        <div id="genre-host"></div>
+        <div id="slider-host"></div>
+      </div>
+
+      <section class="cinema-section">
+        <div class="section-header">
+          <h2 class="section-title">電影</h2>
+        </div>
+        <div id="movie-area">
+          <ul class="movie-list" id="movie-list"></ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- 右欄：AI 聊天 -->
+    <aside class="chat-panel">
+      <div class="chat-header">
+        <span class="chat-title">電影推薦助手</span>
+        <span class="chat-hint" id="chat-hint">（等待電影資料…）</span>
+      </div>
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-quick-prompts" id="chat-quick"></div>
+      <div class="chat-input-row">
+        <input type="text" class="chat-input" id="chat-input" placeholder="輸入訊息…">
+        <button type="button" class="chat-send" id="chat-send">送出</button>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- 詳細資料視窗。overlay 是 position:fixed，所以放在 .page 外面
+       完全不影響版面，也不會多出一個 flex 項目 -->
+  <div id="modal-host"></div>
+
+  <!-- 金鑰設定視窗自己一個容器，才不會和電影詳細資料互相蓋掉 -->
+  <div id="key-modal-host"></div>
+
+</div>
+<script src="/assets/state.js" defer></script>
+<script src="/assets/data.js" defer></script>
+<script src="/assets/actions.js" defer></script>
+<script src="/assets/render.js" defer></script>
+<script src="/assets/keys.js" defer></script>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
